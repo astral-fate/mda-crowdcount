@@ -558,3 +558,16 @@ Measured against the CURRENT pick-2 recipe, hedge rule fixed before running.
 **v71hedge built** (scripts/build_v71hedge.py) = v70hedge + (b) on the 1,430 Saturday forecast rows: mean |delta| 0.27
 people, ratio p5-p95 0.992-1.011; Friday rows = v67s10final exactly; check ok. NOT yet submitted (user submits from
 final_sub/). Pick 2 = v71hedge; fallback v68hedge.
+
+### G79 second pooled fine-tuned TabPFN (v3.5, with neighbour columns) as 8th hidden member (2026-11-20, experiments/exp_ft_pooled_ne.py, Modal A100 x5, own credits) — NO
+Hedge rule fixed before running, against the pick-2 recipe combo7. Runs: 96-680 s each, peak 10.5 GB.
+| cell | combo7 | combo8 | ft v3.5 alone | plain v3.5 pooled | G68 ft v2 alone |
+|---|---|---|---|---|---|
+| B | 0.6145 | 0.6113 | 0.6852 | 0.6384 | 0.6363 |
+| F | 0.6616 | 0.6648 | 0.7604 | 0.6656 | 0.7049 |
+| C | 0.5366 | 0.5443 | 0.6622 | 0.6648 | 0.5625 |
+| Fri18 | 0.4980 | 0.5007 | 0.5623 | 0.7921 | 0.5580 |
+| mean | 0.5777 | 0.5803 | 0.6675 | 0.6902 | 0.6154 |
+combo8 vs combo7 **+0.0026, 1/4** -> NO. Fine-tuning helps v3.5 on the pool (0.690 -> 0.668) but the result is weaker
+than the fine-tuned v2 (0.615) and adds nothing to the ensemble. Pick 2 stays v71hedge. Modal apps stopped after the run.
+The pooled fine-tune direction is closed.

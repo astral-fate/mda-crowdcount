@@ -128,7 +128,7 @@ def fig_probes(k):
 def fig_saturday():
     t = pd.read_csv(DATA / "saturday_tests.csv")
     t = t.iloc[::-1].reset_index(drop=True)
-    fig, ax = plt.subplots(figsize=(9.6, 6.3))
+    fig, ax = plt.subplots(figsize=(9.6, 6.6))
     ax.axvspan(-0.05, -0.01, color=P["green2"], alpha=0.45, lw=0)
     ax.axvline(-0.01, color=P["green"], lw=1.6, ls="--")
     ax.axvline(0, color=P["ink"], lw=1)

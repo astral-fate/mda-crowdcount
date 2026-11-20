@@ -51,7 +51,7 @@ private board. Pick 1 keeps the Saturday rows last changed on 14 Nov; pick 2 dif
 [`docs/paper/data/public_chain.csv`](docs/paper/data/public_chain.csv), computed from
 [`docs/ablation_log.json`](docs/ablation_log.json) and the Kaggle export.
 
-### Saturday: one pre-registered test passed, eighteen did not
+### Saturday: one pre-registered test passed, nineteen did not
 
 <img src="docs/paper/figures/fig5_saturday_tests.png" alt="Saturday rehearsal tests: only G61 adopted; no other test reached the -0.01 bar; G45, G76, G77 and G78b are used in pick 2 only" width="860">
 

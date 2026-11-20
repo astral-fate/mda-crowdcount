@@ -1,0 +1,6 @@
+B ok v3.5 540s peak 10.5GB
+F ok v3.5 544s peak 10.5GB
+C ok v3.5 96s peak 10.5GB
+Fri18 ok v3.5 666s peak 10.2GB
+Sat ok v3.5 680s peak 10.2GB
+wrote ft_pooled_ne_pred_v3.5.pkl ['B', 'F', 'C', 'Fri18', 'Sat']

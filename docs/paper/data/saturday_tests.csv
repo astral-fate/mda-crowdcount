@@ -17,3 +17,4 @@ G76,hidden,G66 neighbour columns + G68 fine-tuned TabPFN combined,-0.0054,3,4,ab
 G77,forecast,TabPFN-TS-3 as 4th zero-shot member on the hedge recipe (v28_23d),-0.0045,7,8,ablation_log.md G77
 G78a,hidden,plain pooled TabPFN v2 as an 8th hidden member (vs pick-2 recipe),-0.0000,2,4,ablation_log.md G78
 G78b,forecast,second TabPFN-TS-3 variant as 5th zero-shot member (vs pick-2 recipe),-0.0016,6,8,ablation_log.md G78
+G79,hidden,second pooled fine-tune (TabPFN v3.5 + neighbour columns) as 8th member (vs pick-2 recipe),+0.0026,1,4,ablation_log.md G79
