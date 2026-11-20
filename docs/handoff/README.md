@@ -13,6 +13,7 @@ MDA Ethical AI (KAUST Academy) Kaggle competition without the old conversation. 
 | 5 | `05_experiments_and_models.md` | The model per hole kind, Saturday experiments, what worked and failed |
 | 6 | `06_next_steps.md` | Day-by-day plan to the deadline + open ideas + how to decide |
 | 7 | `07_files_map.md` | Where scripts, data, logs, submissions and older docs live |
+| 8 | [Saturday CPU experiments](08_saturday_cpu_experiments.md) | Measured screens, missing inputs, and production comparison protocol |
 
 Older, longer records (still valid, more history): `docs/HANDOFF.md`, `docs/ablation_log.md` (+ `.json`),
 `docs/saturday_scorecard.md`, `docs/competition_facts.md`, `docs/MADINAH_HANDBOOK.md`.
