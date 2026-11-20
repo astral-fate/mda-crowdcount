@@ -82,8 +82,12 @@ format check).
 - `tabpfn_ft_g68/ckpt_<rehearsal>/` — TabPFN v2 fine-tuned on the pooled hidden-camera table of one camera D
   rehearsal (experiment G68): interval + best checkpoints (`tabpfn.finetuning` format) and `final_state_dict.pt`.
   Result (2026-11-20): fine-tuning lowered the pooled model 0.643 -> 0.615 on the 4 camera D rehearsals, but as a 7th
-  member next to the six TabPFN generations it gained only 0.0024 (bar 0.01) -> NOT used in any submission.
+  member next to the six TabPFN generations it gained only 0.0024 (bar 0.01) -> not used in pick 1.
   `<rehearsal>.pkl` = its rehearsal predictions (log1p).
+- `tabpfn_ft_g68/ckpt_v69_Sat/` — the same fine-tune run for the REAL Saturday (19 Sep; pool of 17,597 rows, Saturday
+  camera D never in it): `checkpoint_17K_best.pth` and `final_state_dict.pt`. It is the 7th member of the Saturday
+  camera D hidden rows of the hedge pick `v69hedge` (experiment G76: 0.5777 vs 0.5831 on rehearsals, below the 0.01
+  bar, so pick 2 only). Built by `scripts/build_v69hedge.py`.
 
 ## Licences and attribution (read before any reuse)
 
