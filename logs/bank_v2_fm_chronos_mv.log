@@ -1,0 +1,12 @@
+Loading weights:   0%|          | 0/170 [00:00<?, ?it/s]Loading weights:  55%|█████▌    | 94/170 [00:00<00:00, 939.77it/s]Loading weights: 100%|██████████| 170/170 [00:00<00:00, 965.98it/s]
+A 66 tasks
+B 77 tasks
+C 77 tasks
+D 66 tasks
+E 66 tasks
+F 77 tasks
+S1 16 tasks
+S2 18 tasks
+S3 12 tasks
+S4 12 tasks
+wrote D:\Madinah Ethical AI Competition\data\cache\fm_chronos_mv_replica.pkl

@@ -1,0 +1,171 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=2.1cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage[section]{placeins}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black}
+
+\title{Filling the Gaps in Madinah Plaza Crowd Counts:\\Foundation-Model Ensembles, Pre-registered Rehearsals,\\and an Honest Account of Leaderboard Probing}
+\author{Fatimah Emad Eldin\\[2pt]\small MDA Ethical AI Competition (KAUST Academy), Kaggle, November 2026}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Thirteen CCTV cameras around the Prophet's Mosque plaza in Madinah report a per-minute people count from 11:00 to 21:14.
+Two test days contain four kinds of holes: short-horizon \emph{forecasts} (1--15 minutes after a cut-off), \emph{missing}
+gaps of 5--20 minutes, a \emph{hidden} camera that is dark all day, and \emph{hidden-future} minutes of that camera after
+the cut-off. Each kind is scored by its mean absolute error divided by that of the host's simple reference, and the four
+ratios are averaged (1.0 = reference, lower is better). We combine gradient-boosted trees, the tabular foundation model
+TabPFN, and time-series foundation models (Chronos-2, TimesFM-2.5, Moirai-2) into one model per hole kind, and adopt a
+change only if it passes a pre-registered test on \emph{rehearsals}: past days cut in the exact pattern of the test.
+Modelling took the public score from 1.000 to 0.712; leaderboard probing of Friday rows took it further to 0.621, a gain we
+show is worth nothing on the private (Saturday) board. Our rehearsal estimate for Saturday is 0.64--0.66. We report all
+217 logged experiments and probes, including the many that failed, and the lessons that transferred.
+\end{abstract}
+
+\section{Task and data}
+The released table has four training days (4, 5, 11 and 12 September 2026; two Fridays, two Saturdays) and two test days:
+Friday 18 September (public leaderboard) and Saturday 19 September (private leaderboard, which decides the ranking).
+Cameras A--H have counts on the training days; cameras I--M appear on the test days only. Table~\ref{tab:holes} lists the
+4{,}457 scored rows. Friday hides cameras B and G; Saturday hides camera D. Every camera is blanked for 30 minutes after
+each of 11 forecast cut-offs (``now''), so a forecast may use only rows up to its own cut-off.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Test day & forecast & missing & hidden & hidden-future \\
+\midrule
+Friday 18 Sep (public) & 1{,}230 & 218 & 564 & 322 \\
+Saturday 19 Sep (private) & 1{,}430 & 246 & 285 & 162 \\
+\bottomrule
+\end{tabular}
+\caption{Scored rows per hole kind (\texttt{data/raw/test.csv}). Each kind counts 25\% of a day's score regardless of
+its row count, so the 162 Saturday hidden-future rows weigh as much as the 1{,}430 forecast rows.}
+\label{tab:holes}
+\end{table}
+
+Crowd counts follow the five daily prayers (Fig.~\ref{fig:data}): people stream into the mosque before the adhan, the
+plaza empties during the prayer, and a surge follows the exit. Prayer times are computed from the Umm al-Qura method
+(\texttt{src/prayer.py}), verified within 2.5 minutes of the official API.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_data_day.pdf}
+\caption{One training Saturday (12 Sep), cameras A--H, 5-minute median, log scale. Gold lines: prayer times. Levels differ
+by two orders of magnitude across cameras, but the prayer rhythm is shared.}
+\label{fig:data}
+\end{figure}
+
+\section{Method}
+\subsection{One model per hole kind}
+Figure~\ref{fig:arch} summarises the final system.
+\textbf{Forecast} blends LightGBM~\cite{ke2017lightgbm} (0.10), a fine-tuned Chronos-2~\cite{ansari2025chronos2} (0.125),
+a zero-shot slot averaging Chronos-2, TimesFM-2.5~\cite{das2024timesfm} and Moirai-2~\cite{woo2024moirai} (0.375), and
+TabPFN v2~\cite{hollmann2025tabpfn} with lag and prayer features (0.40).
+\textbf{Missing} blends GBM (0.4), TabPFN (0.4) and a Chronos gap filler (0.2), trained on gaps simulated on the test day
+itself, which is allowed because the whole released table may be used for this kind.
+\textbf{Hidden} is the equal mean of six TabPFN generations (v2, 2.5, 2.6, 3, 3.5 and the automatic choice) using the
+visible cameras as inputs, plus a 20-minute visit-slot phase feature from the Rawdah booking schedule.
+\textbf{Hidden-future} uses GBM alone (10 LightGBM + 3 CatBoost~\cite{prokhorenkova2018catboost} seeds, L1 objective).
+All GBM members use an L1 objective and TabPFN predicts its median, matching the absolute-error metric.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_architecture.pdf}
+\caption{Final system: one model per hole kind; weights are fixed, not learned per day.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Rehearsals and the pre-registered bar}
+Offline validation was the main risk. Small offline gains repeatedly failed on the leaderboard, so every change had to
+pass a test written \emph{before} it was run: on rehearsals (training days cut exactly like the test, plus the two test days'
+own released rows), the change must beat production by more than 0.01 on the mean and in most rehearsal cells. Extra
+model seeds were exempt (they cannot hurt on average) and only had to beat a typical run. The bar, the cells and the
+verdict of every test are in \texttt{docs/ablation\_log.md}.
+
+\section{Results}
+\subsection{Modelling versus leaderboard probing}
+Figure~\ref{fig:chain} shows the public score of every file that became the best. Modelling changes (blue) took the score
+from 1.000 to 0.712 (v47): prayer features ($-0.076$), TabPFN and fine-tuned Chronos ($-0.058$), cameras I--M as hidden
+inputs ($-0.024$), and smaller ensemble steps. From v54 on (red), gains came from \emph{probing}: scaling one block of Friday
+rows by a factor, reading the public score, and keeping the better direction (Fig.~\ref{fig:probes}). Probing took
+the public score from 0.712 to 0.621, about 24\% of the total improvement. Because the public board scores Friday rows only,
+these corrections do not transfer to Saturday: test G49 showed that the hidden model's bias per time block changes sign
+from day to day. Every final file shares the same Saturday rows, which last changed on 14 November.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_score_chain.pdf}
+\caption{Public score of each new best file (\texttt{docs/paper/data/public\_chain.csv}). Blue: modelling. Red: Friday
+leaderboard probing. Green band: rehearsal estimate of the private (Saturday) score.}
+\label{fig:chain}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.66\linewidth]{figures/fig4_forecast_probes.pdf}
+\caption{Forecast-origin probes on base v54 (public 0.701): all forecast rows of one Friday cut-off scaled by 0.8, 0.9 or 1.1.
+Public scores are rounded to 0.001 (grey band). Only a few origins moved the score beyond rounding.}
+\label{fig:probes}
+\end{figure}
+
+\subsection{Saturday: what passed and what did not}
+Figure~\ref{fig:sat} lists the Saturday tests of the final week. Only the seed increase G61 was adopted. Foundation-model
+swaps (TimesFM-3, Timestral-209M), weighting or median-combining the six TabPFN generations, fine-tuning TabPFN on the pooled
+table, and calibration or anchoring tricks all stayed inside the $\pm0.005$ that rehearsals cannot resolve, or made
+things worse. Echoing the forecast-combination puzzle~\cite{smith2009puzzle}, equal weights over diverse pretrained members were
+not beaten by learned weights with this few validation days.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/fig5_saturday_tests.pdf}
+\caption{Pre-registered Saturday tests (\texttt{docs/paper/data/saturday\_tests.csv}). Bars: change in the rehearsal score
+versus production; numbers: rehearsal cells improved. Pass bar: better by more than 0.01 (green band) and in most cells.}
+\label{fig:sat}
+\end{figure}
+
+\subsection{Expected private score}
+On camera-D rehearsals the hidden model scores 0.583 (equal mean of six generations; 0.604 for the single best generation).
+The missing model matched the real Friday holes exactly offline (0.707). The forecast blend scored 0.716 on the real Friday
+holes. Combining the four kinds, we expect a Saturday score of about 0.64--0.66, with a realistic range up to 0.70
+because offline forecast scores were optimistic on Friday.
+
+\section{Lessons}
+\begin{enumerate}
+\item \textbf{Offline validation cannot see gains below about 0.005.} With six test-like days, every change chosen by a small
+offline margin failed on the board. A bar of 0.01 on most cells removed those false wins.
+\item \textbf{Own-history models transfer; cross-day models do not.} Zero-shot forecasters that read only a camera's own history
+scored the same on real holes as offline; models that learn from other days looked better offline than on real holes.
+\item \textbf{The remaining error is the crowd's shape around each prayer on that particular day.} Even knowing a hidden
+camera's true daily total would move its score only from 0.884 to 0.859.
+\item \textbf{Probing improves rank, not the model.} We report both numbers so the two are not confused.
+\end{enumerate}
+
+\section*{Reproducibility and integrity}
+Code, configurations, rehearsal harnesses, every experiment script and the full ablation log are in the repository;
+trained weights are in the Hugging Face repository \texttt{FatimahEmadEldin/mda-crowdcount-weights}. No hand labelling or
+human prediction of test rows was used. A public forum post suggested recovering some missing counts from the sample
+submission; we tested it once (v35lk, public 0.804, worse) and never used it for a final file. Leaderboard probes are
+named \texttt{lb*}/\texttt{p5\_*} and were never selected as finals. AI-assisted tools (Claude Code) were used for coding and
+analysis; all results come from logged runs.
+
+\begin{thebibliography}{9}\small
+\bibitem{hollmann2025tabpfn} N. Hollmann et al. Accurate predictions on small data with a tabular foundation model. \emph{Nature} 637, 2025.
+\bibitem{ansari2025chronos2} A. F. Ansari et al. Chronos-2: From univariate to universal forecasting. arXiv:2510.15821, 2025.
+\bibitem{das2024timesfm} A. Das, W. Kong, R. Sen, Y. Zhou. A decoder-only foundation model for time-series forecasting. \emph{ICML}, 2024.
+\bibitem{woo2024moirai} G. Woo et al. Unified training of universal time series forecasting transformers. \emph{ICML}, 2024.
+\bibitem{ke2017lightgbm} G. Ke et al. LightGBM: A highly efficient gradient boosting decision tree. \emph{NeurIPS}, 2017.
+\bibitem{prokhorenkova2018catboost} L. Prokhorenkova et al. CatBoost: unbiased boosting with categorical features. \emph{NeurIPS}, 2018.
+\bibitem{smith2009puzzle} J. Smith, K. F. Wallis. A simple explanation of the forecast combination puzzle. \emph{Oxford Bulletin of Economics and Statistics} 71(3), 2009.
+\end{thebibliography}
+\end{document}

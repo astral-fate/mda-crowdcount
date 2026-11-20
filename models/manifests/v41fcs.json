@@ -1,0 +1,17 @@
+{
+ "name": "v41fcs",
+ "recipe": "v36shr; Friday forecast .85 blend + .15 host reference",
+ "parents": {
+  "v36shr": "1d13f1a098181ada",
+  "sample_submission.csv": "22e1d6a23de7095c"
+ },
+ "existing_csv_sha": "0e2d5274e57607aa",
+ "rebuild_csv_sha": "0e2d5274e57607aa",
+ "max_abs_diff": 0.0,
+ "reproduced": true,
+ "rows_changed_vs_v27ms": {
+  "20260918_1100/forecast": 1228,
+  "20260918_1100/hidden": 564,
+  "20260918_1100/hidden-future": 322
+ }
+}

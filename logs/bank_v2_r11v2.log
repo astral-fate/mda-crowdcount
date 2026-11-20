@@ -1,0 +1,41 @@
+[C] running all
+[D] running all
+[E] running all
+[F] running all
+[S1] running all
+[S2] running all
+[S3] running all
+[S4] running all
+r11v2@C                score 0.6834 | forecast 0.6008 hidden 0.5593 hidden-future 0.6443 missing 0.9290
+r11v2@D                score 0.6834 | forecast 0.5665 hidden 0.6356 hidden-future 0.6485 missing 0.8833
+r11v2@E                score 0.6449 | forecast 0.4804 hidden 0.8091 hidden-future 0.6036 missing 0.6866
+r11v2@F                score 0.6640 | forecast 0.5178 hidden 0.6964 hidden-future 0.7360 missing 0.7057
+r11v2@S1               score 0.7575 | forecast 0.7766 hidden 0.7315 hidden-future 0.5563 missing 0.9656
+r11v2@S2               score 0.9653 | forecast 0.9853 hidden 0.8789 hidden-future 1.0141 missing 0.9830
+r11v2@S3               score 0.6976 | forecast 0.6321 hidden 0.9837 hidden-future 0.2923 missing 0.8824
+r11v2@S4               score 1.1396 | forecast 1.8935 hidden 0.7184 hidden-future 0.7589 missing 1.1874
+Traceback (most recent call last):
+  File "D:\Madinah Ethical AI Competition\scripts\replica.py", line 33, in <module>
+    score_replica.main(name, cols=True)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\Madinah Ethical AI Competition\scripts\score_replica.py", line 125, in main
+    res["pooled"] = score(T, T.set_index("id").pred)
+                    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Madinah Ethical AI Competition\scripts\score_replica.py", line 71, in score
+    T = T.assign(p=T.id.map(pred))
+                   ~~~~~~~~^^^^^^
+  File "C:\Users\Toooo\AppData\Roaming\Python\Python314\site-packages\pandas\core\series.py", line 4675, in map
+    new_values = self._map_values(func, na_action=na_action)
+  File "C:\Users\Toooo\AppData\Roaming\Python\Python314\site-packages\pandas\core\base.py", line 1020, in _map_values
+    return arr.map(mapper, na_action=na_action)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Toooo\AppData\Roaming\Python\Python314\site-packages\pandas\core\arrays\arrow\array.py", line 1827, in map
+    return super().map(mapper, na_action)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Toooo\AppData\Roaming\Python\Python314\site-packages\pandas\core\arrays\base.py", line 2745, in map
+    return map_array(self, mapper, na_action=na_action)
+  File "C:\Users\Toooo\AppData\Roaming\Python\Python314\site-packages\pandas\core\algorithms.py", line 1704, in map_array
+    indexer = mapper.index.get_indexer(arr)
+  File "C:\Users\Toooo\AppData\Roaming\Python\Python314\site-packages\pandas\core\indexes\base.py", line 3728, in get_indexer
+    raise InvalidIndexError(self._requires_unique_msg)
+pandas.errors.InvalidIndexError: Reindexing only valid with uniquely valued Index objects

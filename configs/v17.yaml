@@ -1,0 +1,12 @@
+# v17 is composed from v16full + a cached hidden expert (Modal was unavailable for more seeds)
+name: v17
+composed_from:
+  all kinds: v16full
+  hidden: 0.6 * v16full hidden + 0.4 * fine-tuned full-day cross-day Chronos-2 hidden
+    expert (experiments/exp_chronos_hidden.py, run hidf1, single seed)
+evidence: '2-way LODO on the bank: hidden 0.6549 -> 0.6409, better on 3/4 days (0919
+  worse 0.583 -> 0.598); single seed, chosen after trying several variants -> lower
+  confidence than v16'
+submit:
+  message: 'v17: v16full + 0.4 fine-tuned cross-day Chronos-2 hidden expert (single
+    seed, LODO hidden 0.655->0.641)'

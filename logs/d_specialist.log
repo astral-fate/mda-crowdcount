@@ -1,0 +1,82 @@
+Fri18: train rows 1826 from 6 recordings (partner 20260912_1100, 610 rows), test rows 241, visible 10 cams
+  Fri18  base   v2      0.5447  (7s)
+  Fri18  base   latest  0.5064  (21s)
+  Fri18  base   gbm     0.6246  (22s)
+  Fri18  week   v2      0.5563  (28s)
+  Fri18  week   latest  0.5322  (40s)
+  Fri18  week   gbm     0.6391  (40s)
+  Fri18  week3  v2      0.5574  (52s)
+  Fri18  week3  latest  0.5277  (64s)
+  Fri18  week3  gbm     0.6827  (65s)
+  Fri18  donor  v2      0.5301  (72s)
+  Fri18  donor  latest  0.5167  (84s)
+  Fri18  donor  gbm     0.6086  (84s)
+  Fri18  all    v2      0.5379  (96s)
+  Fri18  all    latest  0.5274  (108s)
+  Fri18  all    gbm     0.6385  (109s)
+B: train rows 1475 from 6 recordings (partner 20260911_1100, 612 rows), test rows 187, visible 7 cams
+  B      base   v2      0.7201  (116s)
+  B      base   latest  0.6314  (127s)
+  B      base   gbm     0.6580  (127s)
+  B      week   v2      0.7224  (134s)
+  B      week   latest  0.6119  (144s)
+  B      week   gbm     0.6333  (145s)
+  B      week3  v2      0.6454  (158s)
+  B      week3  latest  0.6253  (176s)
+  B      week3  gbm     0.6213  (177s)
+  B      donor  v2      0.7053  (184s)
+  B      donor  latest  0.6262  (194s)
+  B      donor  gbm     0.6470  (195s)
+  B      all    v2      0.6697  (208s)
+  B      all    latest  0.6228  (226s)
+  B      all    gbm     0.6189  (228s)
+C: train rows 1473 from 6 recordings (partner 20260912_1100, 610 rows), test rows 202, visible 7 cams
+  C      base   v2      0.5698  (234s)
+  C      base   latest  0.5779  (245s)
+  C      base   gbm     0.7704  (246s)
+  C      week   v2      0.5824  (252s)
+  C      week   latest  0.5837  (262s)
+  C      week   gbm     0.7074  (263s)
+  C      week3  v2      0.5811  (276s)
+  C      week3  latest  0.5774  (293s)
+  C      week3  gbm     0.7660  (294s)
+  C      donor  v2      0.5611  (300s)
+  C      donor  latest  0.5793  (311s)
+  C      donor  gbm     0.7037  (312s)
+  C      all    v2      0.6021  (325s)
+  C      all    latest  0.5699  (343s)
+  C      all    gbm     0.7140  (344s)
+F: train rows 1475 from 6 recordings (partner 20260911_1100, 612 rows), test rows 235, visible 7 cams
+  F      base   v2      0.7157  (352s)
+  F      base   latest  0.7127  (362s)
+  F      base   gbm     0.7856  (363s)
+  F      week   v2      0.7621  (369s)
+  F      week   latest  0.7120  (380s)
+  F      week   gbm     0.7768  (380s)
+  F      week3  v2      0.6935  (393s)
+  F      week3  latest  0.7048  (411s)
+  F      week3  gbm     0.7700  (412s)
+  F      donor  v2      0.7349  (419s)
+  F      donor  latest  0.7156  (430s)
+  F      donor  gbm     0.7761  (430s)
+  F      all    v2      0.6926  (444s)
+  F      all    latest  0.6930  (462s)
+  F      all    gbm     0.7891  (464s)
+
+rehearsal           B      C      F  Fri18   mean
+variant model                                    
+all     latest  0.623  0.570  0.693  0.527  0.603
+base    latest  0.631  0.578  0.713  0.506  0.607
+donor   latest  0.626  0.579  0.716  0.517  0.609
+week3   latest  0.625  0.577  0.705  0.528  0.609
+week    latest  0.612  0.584  0.712  0.532  0.610
+week3   v2      0.645  0.581  0.693  0.557  0.619
+all     v2      0.670  0.602  0.693  0.538  0.626
+donor   v2      0.705  0.561  0.735  0.530  0.633
+base    v2      0.720  0.570  0.716  0.545  0.638
+week    v2      0.722  0.582  0.762  0.556  0.656
+donor   gbm     0.647  0.704  0.776  0.609  0.684
+week    gbm     0.633  0.707  0.777  0.639  0.689
+all     gbm     0.619  0.714  0.789  0.639  0.690
+base    gbm     0.658  0.770  0.786  0.625  0.710
+week3   gbm     0.621  0.766  0.770  0.683  0.710

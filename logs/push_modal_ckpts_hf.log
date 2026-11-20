@@ -1,0 +1,20 @@
+C:\Users\Toooo\AppData\Roaming\Python\Python314\site-packages\modal\_utils\async_utils.py:43: DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+C:\Users\Toooo\AppData\Roaming\Python\Python314\site-packages\modal\_utils\async_utils.py:43: DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+61 final checkpoints on the volume
+[1/61] uploaded chronos2_ft/ft_mixup_s1/20260918_1100 (0.45 GB, 87s)
+[2/61] uploaded chronos2_ft/ft_mixup_s1/20260919_1100 (0.45 GB, 175s)
+[3/61] uploaded chronos2_ft/ft_mixup_s2/20260918_1100 (0.45 GB, 261s)
+[4/61] uploaded chronos2_ft/ft_mixup_s2/20260919_1100 (0.45 GB, 345s)
+[5/61] uploaded chronos2_ft/ft_mixup_s3/20260918_1100 (0.45 GB, 437s)
+[6/61] uploaded chronos2_ft/ft_mixup_s3/20260919_1100 (0.45 GB, 523s)
+[7/61] uploaded chronos2_ft/ft_mixup/20260918_1100 (0.45 GB, 595s)
+[8/61] uploaded chronos2_ft/ft_mixup/20260919_1100 (0.45 GB, 677s)
+Traceback (most recent call last):
+  File "D:\Madinah Ethical AI Competition\scripts\push_modal_ckpts_hf.py", line 62, in <module>
+    main()
+    ~~~~^^
+  File "D:\Madinah Ethical AI Competition\scripts\push_modal_ckpts_hf.py", line 46, in main
+    src = next(p.parent for p in files if p.name == "model.safetensors")
+StopIteration

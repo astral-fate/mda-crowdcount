@@ -1,0 +1,16 @@
+A: pool rows 14055 (1184 from the test day, 2689 of the targets), truth rows 424
+  A     cam_B prod      0.8290 (10s)
+  A     cam_B pool      1.0081 (180s)
+  A     cam_G prod      1.0032 (184s)
+  A     cam_G pool      0.9025 (356s)
+E: pool rows 14256 (1385 from the test day, 2689 of the targets), truth rows 448
+  E     cam_B prod      0.7887 (365s)
+  E     cam_B pool      0.9067 (537s)
+  E     cam_G prod      0.8358 (542s)
+  E     cam_G pool      0.7050 (713s)
+
+rehearsal      A             E          mean
+cam        cam_B  cam_G  cam_B  cam_G       
+variant                                     
+prod       0.829  1.003  0.789  0.836  0.864
+pool       1.008  0.903  0.907  0.705  0.881

@@ -1,0 +1,8 @@
+# Fallback if the host rules out pretrained models: v8's GBM predictions without the Chronos-2 blend.
+# Build with:  python run.py blend --config configs/v8_nochronos.yaml   (no retraining)
+name: v8_nochronos
+gbm_from: v8
+chronos:
+  enabled: false
+submit:
+  message: "v8_nochronos: v8 GBM ensembles + same-day missing training, no pretrained models"

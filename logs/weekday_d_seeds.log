@@ -1,0 +1,44 @@
+B: pool rows 14247 (1445 from the test day, 1475 of the targets), truth rows 187
+  B     seed 0 prod     0.6627
+  B     seed 0 wd_x3    0.6420
+  B     seed 1 prod     0.6516
+  B     seed 1 wd_x3    0.6476
+  B     seed 2 prod     0.6310
+  B     seed 2 wd_x3    0.6159
+F: pool rows 14437 (1635 from the test day, 1475 of the targets), truth rows 235
+  F     seed 0 prod     0.6965
+  F     seed 0 wd_x3    0.6894
+  F     seed 1 prod     0.6932
+  F     seed 1 wd_x3    0.7179
+  F     seed 2 prod     0.6830
+  F     seed 2 wd_x3    0.6845
+C: pool rows 14294 (1423 from the test day, 1473 of the targets), truth rows 202
+  C     seed 0 prod     0.5587
+  C     seed 0 wd_x3    0.5759
+  C     seed 1 prod     0.5554
+  C     seed 1 wd_x3    0.5864
+  C     seed 2 prod     0.5446
+  C     seed 2 wd_x3    0.5776
+Fri18: pool rows 17338 (1668 from the test day, 1826 of the targets), truth rows 241
+  Fri18 seed 0 prod     0.4973
+  Fri18 seed 0 wd_x3    0.5199
+  Fri18 seed 1 prod     0.4977
+  Fri18 seed 1 wd_x3    0.5301
+  Fri18 seed 2 prod     0.4995
+  Fri18 seed 2 wd_x3    0.5226
+variant           prod   wd_x3   delta
+rehearsal seed                        
+B         0     0.6627  0.6420 -0.0207
+          1     0.6516  0.6476 -0.0041
+          2     0.6310  0.6159 -0.0151
+C         0     0.5587  0.5759  0.0171
+          1     0.5554  0.5864  0.0310
+          2     0.5446  0.5776  0.0330
+F         0     0.6965  0.6894 -0.0071
+          1     0.6932  0.7179  0.0247
+          2     0.6830  0.6845  0.0015
+Fri18     0     0.4973  0.5199  0.0226
+          1     0.4977  0.5301  0.0324
+          2     0.4995  0.5226  0.0232
+Saturday 09-12 (masks B, F = ONE source day): mean delta -0.0035 | seeds improved 4 of 6
+Friday controls (C, Fri18): mean delta 0.0265

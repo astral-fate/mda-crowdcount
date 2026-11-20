@@ -1,0 +1,21 @@
+D:\Madinah Ethical AI Competition\experiments\exp_bridge_fc.py:51: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  zs = b[["chronos_zs", "timesfm", "moirai"]].mean(1)
+bridge coverage per fold: {'20260918_1100': 0.906, '20260919_1100': 0.932, 'A': 1.0, 'B': 1.0, 'C': 1.0, 'D': 1.0, 'E': 1.0, 'F': 0.896}
+                  n   v22fm  bridge   w0.25    w0.5   w0.75    ramp   ramp2
+fold                                                                       
+A               825  0.6522  0.7371  0.6512  0.6684  0.6981  0.6457  0.6667
+B               915  0.6596  1.0808  0.7281  0.8293  0.9480  0.7586  0.8504
+C               930  0.6386  0.7902  0.6606  0.6952  0.7392  0.6579  0.6905
+D               810  0.6258  1.0678  0.7017  0.8106  0.9358  0.7247  0.8310
+E               810  0.5326  0.8230  0.5648  0.6359  0.7205  0.5769  0.6427
+F              1005  0.6172  0.8653  0.6681  0.7277  0.7934  0.6881  0.7434
+20260918_1100  3818  0.6584  0.8957  0.6789  0.7297  0.8002  0.6877  0.7359
+20260919_1100  4359  0.6313  0.9109  0.6698  0.7395  0.8218  0.6839  0.7499
+v22fm     0.6269
+bridge    0.8963
+w0.25     0.6654
+w0.5      0.7296
+w0.75     0.8071
+ramp      0.6779
+ramp2     0.7388
+VERDICT G69 best=w0.25 vs v22fm +0.0385, better in 1/8 folds, both test-day folds: False -> FAIL

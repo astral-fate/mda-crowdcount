@@ -1,0 +1,107 @@
+[2026-11-01 21:00:53 UTC] overnight autopilot started
+[2026-11-01 21:17:35 UTC] decision: tabpfn target_smooth = {'forecast': 3}
+[2026-11-01 21:17:35 UTC] $ C:\Python314\python.exe run.py all --config configs/v11.yaml
+[2026-11-01 21:25:25 UTC] exit 0
+trained+saved forecast_20260918_1100 (219745 rows, 55s)
+  gbm done for 20260918_1100
+  trained+saved forecast_20260919_1100 (216015 rows, 57s)
+  gbm done for 20260919_1100
+wrote D:\Madinah Ethical AI Competition\data\preds\v11\gbm.csv (4457/4457 holes predicted)
+$ C:\Python314\python.exe -m modal run modal_app/tabpfn_hidden.py --payload D:\Madinah Ethical AI Competition\data\preds\v11\tabpfn_payload.pkl --out D:\Madinah Ethical AI Competition\data\preds\v11\tabpfn_v2.pkl --version v2
+$ C:\Python314\python.exe -m modal run modal_app/tabpfn_hidden.py --payload D:\Madinah Ethical AI Competition\data\preds\v11\tabpfn_payload.pkl --out D:\Madinah Ethical AI Competition\data\preds\v11\tabpfn_latest.pkl --version latest
+wrote D:\Madinah Ethical AI Competition\data\preds\v11\tabpfn.csv (4457 holes, versions ['v2', 'latest'])
+chronos: averaged 4 fine-tunes
+wrote D:\Madinah Ethical AI Competition\data\preds\v11\chronos.csv (2660/2660 forecast holes)
+blend forecast      {'gbm': 0.1, 'chronos': 0.5, 'tabpfn_v2': 0.4}  (rows with all models: 2660/2660)
+blend hidden        {'tabpfn_v2': 0.5, 'tabpfn_latest': 0.5}  (rows with all models: 849/849)
+blend hidden-future {'gbm': 0.334, 'tabpfn_v2': 0.333, 'tabpfn_latest': 0.333}  (rows with all models: 484/484)
+blend missing       {'gbm': 0.6, 'tabpfn_v2': 0.2, 'tabpfn_latest': 0.2}  (rows with all models: 464/464)
+wrote D:\Madinah Ethical AI Competition\submissions\v11.csv; 0 holes fell back to the reference baseline
+check OK: D:\Madinah Ethical AI Competition\submissions\v11.csv
+                count   mean   min     max
+kind                                      
+forecast       2660.0  92.77  2.66  976.69
+hidden          849.0  22.54  4.54   70.30
+hidden-future   484.0  19.60  3.18   67.91
+missing         464.0  88.82  4.93  459.37
+[2026-11-01 21:25:25 UTC] v11 vs v10 relative mean change by kind: {'forecast': 0.012, 'hidden': 0.0, 'hidden-future': 0.001, 'missing': 0.0}
+[2026-11-01 21:25:25 UTC] waiting 157 min for the Kaggle daily quota reset (00:00 UTC)
+[2026-11-02 00:02:00 UTC] $ C:\Python314\python.exe run.py submit --config configs/v11.yaml
+[2026-11-02 00:02:10 UTC] exit 0
+Submission ref: 57887526
+4 submissions remaining today.
+Successfully submitted to Madinah Ethical AI Competitioncheck OK: D:\Madinah Ethical AI Competition\submissions\v11.csv
+                count   mean   min     max
+kind                                      
+forecast       2660.0  92.77  2.66  976.69
+hidden          849.0  22.54  4.54   70.30
+hidden-future   484.0  19.60  3.18   67.91
+missing         464.0  88.82  4.93  459.37
+
+  0%|          | 0.00/144k [00:00<?, ?B/s]
+ 11%|█         | 16.0k/144k [00:00<00:05, 25.9kB/s]
+ 78%|███████▊  | 112k/144k [00:00<00:00, 199kB/s]  
+100%|██████████| 144k/144k [00:01<00:00, 111kB/s]
+[2026-11-02 00:02:30 UTC] $ C:\Python314\python.exe run.py submit --config configs/v10.yaml
+[2026-11-02 00:02:40 UTC] exit 0
+Submission ref: 57887630
+3 submissions remaining today.
+Successfully submitted to Madinah Ethical AI Competitioncheck OK: D:\Madinah Ethical AI Competition\submissions\v10.csv
+                count   mean   min     max
+kind                                      
+forecast       2660.0  92.45  2.60  969.42
+hidden          849.0  22.54  4.54   70.29
+hidden-future   484.0  19.60  3.18   67.91
+missing         464.0  88.82  4.93  459.38
+
+  0%|          | 0.00/144k [00:00<?, ?B/s]
+ 11%|█         | 16.0k/144k [00:00<00:05, 22.4kB/s]
+ 78%|███████▊  | 112k/144k [00:00<00:00, 178kB/s]  
+100%|██████████| 144k/144k [00:01<00:00, 104kB/s]
+[2026-11-02 00:03:00 UTC] $ C:\Python314\python.exe run.py submit --config configs/v9.yaml
+[2026-11-02 00:03:09 UTC] exit 0
+Submission ref: 57887705
+2 submissions remaining today.
+Successfully submitted to Madinah Ethical AI Competitioncheck OK: D:\Madinah Ethical AI Competition\submissions\v9.csv
+                count   mean   min     max
+kind                                      
+forecast       2660.0  92.19  2.32  958.30
+hidden          849.0  21.93  4.74   68.61
+hidden-future   484.0  19.60  3.18   67.91
+missing         464.0  88.93  4.82  457.58
+
+  0%|          | 0.00/144k [00:00<?, ?B/s]
+ 11%|█         | 16.0k/144k [00:00<00:05, 24.1kB/s]
+ 78%|███████▊  | 112k/144k [00:00<00:00, 188kB/s]  
+100%|██████████| 144k/144k [00:01<00:00, 104kB/s]
+[2026-11-02 00:03:29 UTC] $ C:\Python314\python.exe -m kaggle competitions submissions MDA-Ethical-AI-KAUST-Academy
+[2026-11-02 00:03:32 UTC] exit 0
+ref  fileName        date                        description                                                                                                                status                     publicScore  privateScore  
+--------  --------------  --------------------------  -------------------------------------------------------------------------------------------------------------------------  -------------------------  -----------  ------------  
+57887705  v9.csv          2026-11-02 00:03:06.753000  v9: GBM ensembles + same-day missing + TabPFN (v2+latest) hidden/hidden-future + 4-seed TSMixup Chronos-2                  SubmissionStatus.COMPLETE  0.752                      
+57887630  v10.csv         2026-11-02 00:02:37.550000  v10: v9 + same-day corr features (missing) + TabPFN forecaster (10/50/40 GBM/Chronos/TabPFN) + I-M cams for hidden TabPFN  SubmissionStatus.COMPLETE  0.728                      
+57887526  v11.csv         2026-11-02 00:02:07.193000  v11: v10 + 5-bag TabPFN forecast + 3-min-median labels for GBM forecast and TabPFN forecast                                SubmissionStatus.COMPLETE  0.730                      
+57879415  ens_v6_chr.csv  2026-11-01 17:45:53.917000  ens_v6_chr: v5 + hidden lead/lag+plaza feats + 50% fine-tuned Chronos-2 on forecast holes                                  SubmissionStatus.COMPLETE  0.810                      
+57879124  ens_v5.csv      2026-11-01 17:32:47.593000  ens_v5: v4 ensemble + missing correction shrunk 0.5; 8-fold test-day CV ~0.77                                              SubmissionStatus.COMPLETE  0.819                      
+57878331  ens_v4.csv      2026-11-01 16:58:43.173000  ens_v4: tuned 3-seed LGBM + CatBoost per kind, 6x missing sims; CV 0.717                                                   SubmissionStatus.COMPLETE  0.818                      
+57877878  lgbm_v3.csv     2026-11-01 16:36:01.677000  lgbm_v3: + prayer-time features, train on train + other test day; CV(train-only) 0.796                                     SubmissionStatus.COMPLETE  0.809                      
+57877710  lgbm_v1.csv     2026-11-01 16:27:38.947000  lgbm_v1: per-kind LightGBM (log-L1), CV 0.823                                                                              SubmissionStatus.COMPLETE  0.885
+[2026-11-02 00:03:32 UTC] $ C:\Python314\python.exe -m kaggle competitions leaderboard MDA-Ethical-AI-KAUST-Academy --show
+[2026-11-02 00:03:35 UTC] exit 0
+teamId  teamName                                        submissionDate              score  
+--------  ----------------------------------------------  --------------------------  -----  
+17247070  Fatimah Emd Eldin                               2026-11-02 00:03:06.753000  0.728  
+17247984  ☞￣ᴥ￣☞    𝕿𝖔𝖓𝖞  𝕶𝖊𝖓𝖌𝖆                            2026-11-01 20:50:02.580000  0.771  
+17247173  Mohammed Alsaleh                                2026-11-01 19:06:22.173000  0.773  
+17247890  Zahma Zero (زحمة صفر)                           2026-11-02 00:03:02.720000  0.783  
+17246997  [Deleted] 291606ae-8b7f-42cd-b6d8-0246e64cb1f5  2026-11-01 17:41:36.936000  0.794  
+17245993  amjad alqasemi                                  2026-11-01 16:39:45.963000  0.811  
+17248359  Ahmed AlDhuraibi                                2026-11-01 23:38:20.656000  0.816  
+17245393  Gradient Boosting                               2026-11-01 11:05:01.110000  0.827  
+17246911  Abdullah AlMohammedi                            2026-11-01 16:41:17.626000  0.874  
+17247064  Discipulab                                      2026-11-01 18:28:47.393000  0.936  
+17247836  Rouya Alahmadi                                  2026-11-01 20:36:25.600000  0.974  
+17245459  Reference Baseline                              2026-11-01 11:25:59.896000  1.000  
+17247766  [Deleted] 2c528ba9-2316-4039-8b49-d5bda6d3fcb4  2026-11-01 18:57:24.990000  4.539
+[2026-11-02 00:03:35 UTC] report written: D:\Madinah Ethical AI Competition\docs\overnight_report.md
+[2026-11-02 00:03:35 UTC] overnight autopilot finished

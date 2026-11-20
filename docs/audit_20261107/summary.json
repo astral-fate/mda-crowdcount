@@ -1,0 +1,31 @@
+{
+  "files": 436,
+  "text_files": 197,
+  "submissions": 62,
+  "invalid_submissions": [],
+  "bank_rows": 28733,
+  "source_map": {
+    "20260918_1100": "20260918_1100",
+    "20260919_1100": "20260919_1100",
+    "A": "20260911_1100",
+    "B": "20260912_1100",
+    "C": "20260911_1100",
+    "D": "20260912_1100",
+    "E": "20260911_1100",
+    "F": "20260912_1100",
+    "S1": "short",
+    "S2": "short",
+    "S3": "short",
+    "S4": "short"
+  },
+  "scorer_missing_prediction_demo": {
+    "complete": 1.0,
+    "one_missing": 0.5,
+    "all_missing": 0.0
+  },
+  "missing_v27ms_predictions": 0,
+  "error_logs": [
+    "logs/bank_v2_r11v2.log",
+    "logs/chronos_seeds.log"
+  ]
+}

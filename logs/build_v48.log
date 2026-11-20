@@ -1,0 +1,10 @@
+fc|20260918_1100: 1230 holes, rebuilt features match the production payload: True
+  control: v2 mean |diff| 0.267 (level 111.5), auto 0.028
+ms|20260918_1100: 218 holes, rebuilt features match the production payload: True
+  control: v2 mean |diff| 0.085 (level 111.0), auto 0.030
+fc|20260919_1100: 1430 holes, rebuilt features match the production payload: True
+  control: v2 mean |diff| 0.079 (level 70.8), auto 0.020
+ms|20260919_1100: 246 holes, rebuilt features match the production payload: True
+  control: v2 mean |diff| 0.064 (level 68.8), auto 0.028
+v48ms: 464 missing rows changed, mean |shift| 0.52 people, stray 0, check ok
+v49fc: 2653 forecast rows changed, mean |shift| 1.14 people, stray 0, check ok

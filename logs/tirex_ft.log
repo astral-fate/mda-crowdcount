@@ -1,0 +1,26 @@
+20260918_1100 136 training series
+  step 100/1000 loss 0.1021 (49s)
+  step 200/1000 loss 0.0872 (97s)
+  step 300/1000 loss 0.0789 (145s)
+  step 400/1000 loss 0.0735 (196s)
+  step 500/1000 loss 0.0759 (242s)
+  step 600/1000 loss 0.0656 (293s)
+  step 700/1000 loss 0.0651 (344s)
+  step 800/1000 loss 0.0651 (392s)
+  step 900/1000 loss 0.0684 (438s)
+  step 1000/1000 loss 0.0626 (490s)
+20260919_1100 128 training series
+  step 100/1000 loss 0.0972 (55s)
+  step 200/1000 loss 0.0856 (105s)
+  step 300/1000 loss 0.0838 (149s)
+  step 400/1000 loss 0.0711 (200s)
+  step 500/1000 loss 0.0666 (252s)
+  step 600/1000 loss 0.0686 (302s)
+  step 700/1000 loss 0.0618 (357s)
+  step 800/1000 loss 0.0719 (403s)
+  step 900/1000 loss 0.0651 (449s)
+  step 1000/1000 loss 0.0679 (496s)
+wrote D:\Madinah Ethical AI Competition\data\cache\fm_tirex_ft.pkl
+rows 8177 | last value 1.0 | TiRex fine-tuned 0.9623 | Chronos fine-tuned 0.6006 | 50/50 0.7095
+  20260918_1100 TiRex-ft 1.0554 Chronos-ft 0.626 50/50 0.754
+  20260919_1100 TiRex-ft 0.8399 Chronos-ft 0.5671 50/50 0.651

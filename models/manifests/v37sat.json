@@ -1,0 +1,17 @@
+{
+ "name": "v37sat",
+ "recipe": "Friday = v36shr, Saturday = v33sat",
+ "parents": {
+  "v36shr": "1d13f1a098181ada",
+  "v33sat.csv": "aaab3e8a3e5bd2d9"
+ },
+ "existing_csv_sha": "0b194570a5422dcb",
+ "rebuild_csv_sha": "0b194570a5422dcb",
+ "max_abs_diff": 0.0,
+ "reproduced": true,
+ "rows_changed_vs_v27ms": {
+  "20260918_1100/hidden": 564,
+  "20260918_1100/hidden-future": 322,
+  "20260919_1100/hidden-future": 162
+ }
+}

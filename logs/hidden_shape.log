@@ -1,0 +1,43 @@
+A: pool rows 14055 (1184 from the test day, 2689 of the targets), truth rows 424
+  A     cam_B prod    0.8362  (test NaN share 0.29, masked rows 1115, 19s)
+  A     cam_B fill    0.8400  (test NaN share 0.29, masked rows 1115, 32s)
+  A     cam_B mask2   0.9077  (test NaN share 0.29, masked rows 1115, 61s)
+  A     cam_B mask2f  0.8895  (test NaN share 0.29, masked rows 1115, 89s)
+  A     cam_G prod    0.9502  (test NaN share 0.30, masked rows 1001, 104s)
+  A     cam_G fill    0.9054  (test NaN share 0.30, masked rows 1001, 118s)
+  A     cam_G mask2   0.9825  (test NaN share 0.30, masked rows 1001, 170s)
+  A     cam_G mask2f  0.9636  (test NaN share 0.30, masked rows 1001, 223s)
+E: pool rows 14256 (1385 from the test day, 2689 of the targets), truth rows 448
+  E     cam_B prod    0.8217  (test NaN share 0.25, masked rows 1115, 248s)
+  E     cam_B fill    0.8607  (test NaN share 0.25, masked rows 1115, 282s)
+  E     cam_B mask2   0.8809  (test NaN share 0.25, masked rows 1115, 353s)
+  E     cam_B mask2f  0.9058  (test NaN share 0.25, masked rows 1115, 417s)
+  E     cam_G prod    0.7698  (test NaN share 0.24, masked rows 1001, 437s)
+  E     cam_G fill    0.7205  (test NaN share 0.24, masked rows 1001, 450s)
+  E     cam_G mask2   0.8030  (test NaN share 0.24, masked rows 1001, 491s)
+  E     cam_G mask2f  0.7602  (test NaN share 0.24, masked rows 1001, 516s)
+D: pool rows 14008 (1206 from the test day, 2723 of the targets), truth rows 401
+  D     cam_B prod    0.6108  (test NaN share 0.28, masked rows 1117, 537s)
+  D     cam_B fill    0.6249  (test NaN share 0.28, masked rows 1117, 552s)
+  D     cam_B mask2   0.5639  (test NaN share 0.28, masked rows 1117, 599s)
+  D     cam_B mask2f  0.5586  (test NaN share 0.28, masked rows 1117, 648s)
+  D     cam_G prod    0.6882  (test NaN share 0.29, masked rows 1039, 668s)
+  D     cam_G fill    0.6776  (test NaN share 0.29, masked rows 1039, 694s)
+  D     cam_G mask2   0.6794  (test NaN share 0.29, masked rows 1039, 762s)
+  D     cam_G mask2f  0.6914  (test NaN share 0.29, masked rows 1039, 862s)
+Sat19: pool rows 17118 (1748 from the test day, 3428 of the targets), truth rows 449
+  Sat19 cam_B prod    0.5722  (test NaN share 0.43, masked rows 1685, 890s)
+  Sat19 cam_B fill    0.5860  (test NaN share 0.43, masked rows 1685, 909s)
+  Sat19 cam_B mask2   0.5952  (test NaN share 0.43, masked rows 1685, 969s)
+  Sat19 cam_B mask2f  0.5984  (test NaN share 0.43, masked rows 1685, 1029s)
+  Sat19 cam_G prod    0.7413  (test NaN share 0.43, masked rows 1565, 1053s)
+  Sat19 cam_G fill    0.7338  (test NaN share 0.43, masked rows 1565, 1081s)
+  Sat19 cam_G mask2   0.7455  (test NaN share 0.43, masked rows 1565, 1176s)
+  Sat19 cam_G mask2f  0.7526  (test NaN share 0.43, masked rows 1565, 1262s)
+rehearsal      A             D             E         Sat19          mean
+cam        cam_B  cam_G  cam_B  cam_G  cam_B  cam_G  cam_B  cam_G       
+variant                                                                 
+fill       0.840  0.905  0.625  0.678  0.861  0.720  0.586  0.734  0.744
+prod       0.836  0.950  0.611  0.688  0.822  0.770  0.572  0.741  0.749
+mask2f     0.889  0.964  0.559  0.691  0.906  0.760  0.598  0.753  0.765
+mask2      0.908  0.982  0.564  0.679  0.881  0.803  0.595  0.745  0.770

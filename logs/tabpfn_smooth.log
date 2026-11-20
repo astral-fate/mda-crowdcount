@@ -1,0 +1,11 @@
+B: train rows 59185 (5162 windows) from 7 recordings; test rows 915/915
+  B      raw     {'raw seed0': np.float64(0.5246), 'raw seed1': np.float64(0.5319), 'raw seed2': np.float64(0.4963), 'raw mean of 3': np.float64(0.5125)} (144s)
+  B      smooth  {'smooth seed0': np.float64(0.5239), 'smooth seed1': np.float64(0.5395), 'smooth seed2': np.float64(0.4909), 'smooth mean of 3': np.float64(0.5144)} (279s)
+Sat19: train rows 72212 (5508 windows) from 7 recordings; test rows 4359/4359
+  Sat19  raw     {'raw seed0': np.float64(0.5431), 'raw seed1': np.float64(0.5601), 'raw mean of 2': np.float64(0.5465)} (709s)
+  Sat19  smooth  {'smooth seed0': np.float64(0.5507), 'smooth seed1': np.float64(0.553), 'smooth mean of 2': np.float64(0.5485)} (1116s)
+
+       bank (prod)  raw seed0  raw seed1  raw seed2  raw mean of 3  smooth seed0  smooth seed1  smooth seed2  smooth mean of 3  raw mean of 2  smooth mean of 2
+test                                                                                                                                                           
+B           0.5374     0.5246     0.5319     0.4963         0.5125        0.5239        0.5395        0.4909            0.5144            NaN               NaN
+Sat19       0.5402     0.5431     0.5601        NaN            NaN        0.5507        0.5530           NaN               NaN         0.5465            0.5485

@@ -1,0 +1,8 @@
+pool rows 17597 (1927 from the test day); query minutes 615
+  v2 seed 0 done
+  v2 seed 1 done
+  v2 seed 2 done
+  latest seed 0 done
+  latest seed 1 done
+  latest seed 2 done
+v38gpool: 280 Friday hidden cam_G rows changed, mean |shift| 0.58 people (mean v36shr 9.8, mean model 9.7, mean pooled 10.1, mean ref 9.8); checked

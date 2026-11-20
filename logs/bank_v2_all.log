@@ -1,0 +1,9 @@
+STEP chronos_ft start 11:52
+STEP chronos_ft ok 13:38
+STEP r11v2 start 13:38
+STEP r11v2 FAILED 15:07 (logs/bank_v2_r11v2.log)
+  File "C:\Users\Toooo\AppData\Roaming\Python\Python314\site-packages\pandas\core\algorithms.py", line 1704, in map_array
+    indexer = mapper.index.get_indexer(arr)
+  File "C:\Users\Toooo\AppData\Roaming\Python\Python314\site-packages\pandas\core\indexes\base.py", line 3728, in get_indexer
+    raise InvalidIndexError(self._requires_unique_msg)
+pandas.errors.InvalidIndexError: Reindexing only valid with uniquely valued Index objects

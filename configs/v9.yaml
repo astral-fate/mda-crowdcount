@@ -1,0 +1,30 @@
+# v9 = v8 + TabPFN for hidden/hidden-future + 4-seed Chronos + more same-day missing data.
+# Ratios are test-day-fold CV (reference = 1, lower is better); "real" = the cameras actually hidden in test (B, G, D).
+name: v9
+
+gbm:
+  forecast:      {size: BIG,   weight: none}
+  hidden:        {size: SMALL, weight: none}          # GBM real B/G/D 0.995 -> replaced by TabPFN below
+  hidden_future: {size: SMALL, weight: sqrt, via_forecast: 0.3}
+  missing:
+    size: SMALL
+    weight: sqrt
+    rounds: 6
+    shrink: 1.0
+    same_day: {enabled: true, rounds: 12, gaps: 300, multiplier: 3}   # 6x150 0.868 -> 12x300 0.838
+
+tabpfn:                          # pretrained in-context regressor on Modal; v2 via HF_TOKEN, latest via TABPFN_TOKEN
+  enabled: true
+  versions: [v2, latest]         # averaged
+  hidden:        {weight: 1.0}   # real B/G/D: gbm 0.995, v2 0.778, latest 0.612, avg 0.624 | all cams: avg 0.533
+  hidden_future: {weight: 0.667} # = GBM, v2, latest in equal thirds: all 0.639 -> 0.559, real 0.551 -> 0.575
+
+chronos:
+  enabled: true
+  pred: data/cache/chronos_ft_pred_mixup.pkl
+  extra_preds: [data/cache/chronos_ft_pred_mixup_s1.pkl, data/cache/chronos_ft_pred_mixup_s2.pkl,
+                data/cache/chronos_ft_pred_mixup_s3.pkl]   # 4-seed mean: 50/50 0.5708 -> 0.5685, far less seed luck
+  weight: 0.5
+
+submit:
+  message: "v9: GBM ensembles + same-day missing + TabPFN (v2+latest) hidden/hidden-future + 4-seed TSMixup Chronos-2"

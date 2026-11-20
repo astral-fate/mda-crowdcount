@@ -1,0 +1,11 @@
+[A] running all
+[B] running all
+D:\Madinah Ethical AI Competition\scripts\score_replica.py:75: RuntimeWarning: invalid value encountered in scalar divide
+  out[k] = np.abs(g.p - g.truth).sum() / np.abs(g.ref - g.truth).sum()
+r11@A                  score 0.7823 | forecast 0.5628 hidden 0.8728 hidden-future 0.7477 missing 0.9460
+r11@B                  score 0.6764 | forecast 0.5712 hidden 0.6628 hidden-future 0.5763 missing 0.8953
+r11 pooled             score 0.7358 | forecast 0.5658 hidden 0.7861 hidden-future 0.6665 missing 0.9247
+  gbm alone            score 0.7525 | forecast 0.5736 hidden 0.9093 hidden-future 0.5942 missing 0.9328
+  tabpfn_latest alone  score 0.7400 | forecast 0.5681 hidden 0.7757 hidden-future 0.6756 missing 0.9406
+  tabpfn_v2 alone      score 0.7828 | forecast 0.5091 hidden 0.8170 hidden-future 0.8027 missing 1.0024
+  chronos alone        score nan | forecast 0.6913 hidden nan hidden-future nan missing nan

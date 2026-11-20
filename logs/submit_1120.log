@@ -1,0 +1,13 @@
+﻿=== start 2026-11-20T03:02:02.7967420+03:00
+--- v67s10final 2026-11-20T03:02:02.8558685+03:00
+hidden          849.0  22.36  4.08   72.84
+hidden-future   484.0  20.16  4.19   67.79
+missing         464.0  89.84  4.77  499.90
+--- scores 2026-11-20T03:04:07.5022906+03:00
+     ref  fileName            date                        description                                                              status                     publicScore  privateScore  
+--------  ------------------  --------------------------  -----------------------------------------------------------------------  -------------------------  -----------  ------------  
+58584664  v67s10final.csv     2026-11-20 00:02:09.887000  v67s10final: v66 + forecast 15:55 x0.80 + gap K1636 x1.20; Saturday G61  SubmissionStatus.COMPLETE  0.621                      
+58550998  lbm_D_dn.csv        2026-11-19 08:29:20.453000  lbm_D_dn                                                                 SubmissionStatus.COMPLETE  0.703                      
+58550994  lbm_D_up.csv        2026-11-19 08:29:13.547000  lbm_D_up                                                                 SubmissionStatus.COMPLETE  0.702                      
+58550990  lbf_1403_x80.csv    2026-11-19 08:29:06.693000  lbf_1403_x80                                                             SubmissionStatus.COMPLETE  0.704                      
+=== done 2026-11-20T03:04:10.3893184+03:00

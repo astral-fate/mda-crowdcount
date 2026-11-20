@@ -1,0 +1,8 @@
+B: pool rows 14247 (1445 from the test day, 1475 of the targets), truth rows 187
+  seed 4 B cam_D done (56s)
+F: pool rows 14437 (1635 from the test day, 1475 of the targets), truth rows 235
+  seed 4 F cam_D done (124s)
+C: pool rows 14294 (1423 from the test day, 1473 of the targets), truth rows 202
+  seed 4 C cam_D done (199s)
+Fri18: pool rows 17338 (1668 from the test day, 1826 of the targets), truth rows 241
+  seed 4 Fri18 cam_D done (242s)

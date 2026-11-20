@@ -1,0 +1,13 @@
+seeds: [np.int64(0), np.int64(1), np.int64(2), np.int64(3), np.int64(4)]
+rehearsal  seed0  typical_single  single_min  single_max   bag3  bag_all
+        B 0.6240          0.6191      0.6150      0.6240 0.6202   0.6190
+        F 0.6591          0.6569      0.6527      0.6622 0.6563   0.6565
+        C 0.5443          0.5429      0.5382      0.5462 0.5429   0.5423
+    Fri18 0.5049          0.5026      0.5004      0.5049 0.5037   0.5023
+seed0             0.5831
+typical_single    0.5804
+single_min        0.5766
+single_max        0.5843
+bag3              0.5808
+bag_all           0.5800
+VERDICT G67 bag5 vs typical single-seed run -0.0003, better in 4/4 D cells -> FAIL (bar: < -0.001 and >= 3/4)

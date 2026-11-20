@@ -1,0 +1,25 @@
+A: pool rows 14055 (1184 from the test day, 2689 of the targets), truth rows 424
+  A     cam_B prod 0.836 cp2 1.252 prod+cp2 0.948 cp3 1.020 prod+cp3 0.841 cp4 0.887 prod+cp4 0.806 ridge_t 0.999 prod+ridge_t 0.877 prod+cp3+ridge_t 0.842 (18s)
+  A     cam_G prod 0.950 cp2 1.195 prod+cp2 1.044 cp3 1.143 prod+cp3 0.998 cp4 1.161 prod+cp4 1.021 ridge_t 0.976 prod+ridge_t 0.957 prod+cp3+ridge_t 0.981 (32s)
+E: pool rows 14256 (1385 from the test day, 2689 of the targets), truth rows 448
+  E     cam_B prod 0.822 cp2 1.092 prod+cp2 0.898 cp3 1.142 prod+cp3 0.857 cp4 0.854 prod+cp4 0.786 ridge_t 0.974 prod+ridge_t 0.874 prod+cp3+ridge_t 0.842 (52s)
+  E     cam_G prod 0.770 cp2 0.941 prod+cp2 0.823 cp3 0.899 prod+cp3 0.782 cp4 0.905 prod+cp4 0.786 ridge_t 0.816 prod+ridge_t 0.783 prod+cp3+ridge_t 0.782 (66s)
+D: pool rows 14008 (1206 from the test day, 2723 of the targets), truth rows 401
+  D     cam_B prod 0.611 cp2 1.033 prod+cp2 0.776 cp3 1.020 prod+cp3 0.760 cp4 0.931 prod+cp4 0.719 ridge_t 0.661 prod+ridge_t 0.619 prod+cp3+ridge_t 0.715 (86s)
+  D     cam_G prod 0.688 cp2 0.858 prod+cp2 0.757 cp3 0.800 prod+cp3 0.720 cp4 0.814 prod+cp4 0.730 ridge_t 0.673 prod+ridge_t 0.663 prod+cp3+ridge_t 0.690 (100s)
+Sat19: pool rows 17118 (1748 from the test day, 3428 of the targets), truth rows 449
+  Sat19 cam_B prod 0.572 cp2 0.769 prod+cp2 0.606 cp3 0.741 prod+cp3 0.600 cp4 0.643 prod+cp4 0.582 ridge_t 0.572 prod+ridge_t 0.572 prod+cp3+ridge_t 0.577 (124s)
+  Sat19 cam_G prod 0.741 cp2 0.785 prod+cp2 0.726 cp3 0.767 prod+cp3 0.725 cp4 0.754 prod+cp4 0.722 ridge_t 0.741 prod+ridge_t 0.741 prod+cp3+ridge_t 0.723 (140s)
+rehearsal             A             D             E         Sat19          mean wins
+cam               cam_B  cam_G  cam_B  cam_G  cam_B  cam_G  cam_B  cam_G            
+variant                                                                             
+prod              0.836  0.950  0.611  0.688  0.822  0.770  0.572  0.741  0.749    0
+prod+ridge_t      0.877  0.957  0.619  0.663  0.874  0.783  0.572  0.741  0.761    1
+prod+cp3+ridge_t  0.842  0.981  0.715  0.690  0.842  0.782  0.577  0.723  0.769    1
+prod+cp4          0.806  1.021  0.719  0.730  0.786  0.786  0.582  0.722  0.769    3
+prod+cp3          0.841  0.998  0.760  0.720  0.857  0.782  0.600  0.725  0.785    1
+ridge_t           0.999  0.976  0.661  0.673  0.974  0.816  0.572  0.741  0.802    1
+prod+cp2          0.948  1.044  0.776  0.757  0.898  0.823  0.606  0.726  0.822    1
+cp4               0.887  1.161  0.931  0.814  0.854  0.905  0.643  0.754  0.869    0
+cp3               1.020  1.143  1.020  0.800  1.142  0.899  0.741  0.767  0.942    0
+cp2               1.252  1.195  1.033  0.858  1.092  0.941  0.769  0.785  0.991    0

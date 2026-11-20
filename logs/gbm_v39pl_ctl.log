@@ -1,0 +1,4 @@
+  gbm done for 20260918_1100
+  trained+saved missing_20260919_1100 (30971 rows, 7s)
+  gbm done for 20260919_1100
+wrote D:\Madinah Ethical AI Competition\data\preds\v39pl_ctl\gbm.csv (4457/4457 holes predicted)

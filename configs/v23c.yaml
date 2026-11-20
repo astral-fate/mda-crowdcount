@@ -1,0 +1,59 @@
+# v23c: v22fm with the FM forecast weight raised 0.5 -> 0.65 (gbm .05, TabPFN .30). Inputs composed by scripts/build_fm_subs.py; do not rerun the chronos stage.
+blend:
+  forecast:
+    gbm: 0.05
+    chronos: 0.65
+    tabpfn_v2: 0.3
+  hidden:
+    tabpfn_latest: 0.5
+    tabpfn_v2: 0.5
+  hidden_future:
+    gbm: 0.334
+    tabpfn_latest: 0.333
+    tabpfn_v2: 0.333
+  missing:
+    gbm: 0.6
+    tabpfn_latest: 0.2
+    tabpfn_v2: 0.2
+chronos:
+  enabled: true
+  extra_preds:
+  - data/cache/chronos_ft_pred_mixup_s1.pkl
+  - data/cache/chronos_ft_pred_mixup_s2.pkl
+  - data/cache/chronos_ft_pred_mixup_s3.pkl
+  pred: data/cache/chronos_ft_pred_mixup.pkl
+gbm:
+  forecast:
+    size: BIG
+    weight: none
+  hidden:
+    size: SMALL
+    weight: none
+  hidden_future:
+    size: SMALL
+    via_forecast: 0.3
+    weight: sqrt
+  missing:
+    features: v2
+    rounds: 6
+    same_day:
+      enabled: true
+      gaps: 300
+      multiplier: 3
+      rounds: 12
+    shrink: 1.0
+    size: SMALL
+    weight: sqrt
+name: v23c
+submit:
+  message: 'v23c: v22fm with the FM forecast weight raised 0.5 -> 0.65 (gbm .05, TabPFN
+    .30)'
+tabpfn:
+  enabled: true
+  forecast: true
+  forecast_context: 10000
+  hidden_use_IM: true
+  missing: true
+  versions:
+  - v2
+  - latest

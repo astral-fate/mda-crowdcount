@@ -1,0 +1,20 @@
+  20260918_1100 round 0: gbm .5 + latest .5 0.8039 | gbm .5 + equal6 .5 0.8171 | latest alone 0.8433 | equal6 alone 0.8645 (126s)
+  20260918_1100 round 1: gbm .5 + latest .5 0.8764 | gbm .5 + equal6 .5 0.8783 | latest alone 0.9192 | equal6 alone 0.9183 (687s)
+  20260918_1100 round 2: gbm .5 + latest .5 0.7852 | gbm .5 + equal6 .5 0.7863 | latest alone 0.8150 | equal6 alone 0.8241 (966s)
+  20260918_1100 round 3: gbm .5 + latest .5 0.7391 | gbm .5 + equal6 .5 0.7383 | latest alone 0.7607 | equal6 alone 0.7641 (1109s)
+  20260919_1100 round 0: gbm .5 + latest .5 0.7478 | gbm .5 + equal6 .5 0.7476 | latest alone 0.7755 | equal6 alone 0.7746 (1700s)
+  20260919_1100 round 1: gbm .5 + latest .5 0.7662 | gbm .5 + equal6 .5 0.7653 | latest alone 0.7947 | equal6 alone 0.7920 (1832s)
+  20260919_1100 round 2: gbm .5 + latest .5 0.7433 | gbm .5 + equal6 .5 0.7423 | latest alone 0.7665 | equal6 alone 0.7632 (2216s)
+  20260919_1100 round 3: gbm .5 + latest .5 0.7307 | gbm .5 + equal6 .5 0.7278 | latest alone 0.7520 | equal6 alone 0.7443 (2814s)
+
+FINAL (sum|err| / sum|ref err| over all rounds):
+  gbm .5 + equal6 .5     0.7278
+  gbm .5 + latest .5     0.7307
+  equal6 alone           0.7443
+  v2.6 alone             0.7506
+  latest alone           0.7520
+  v3.5 alone             0.7521
+  v2 alone               0.7559
+  v2.5 alone             0.7581
+  v3 alone               0.7801
+rounds where gbm+equal6 beats gbm+latest: 6 of 8

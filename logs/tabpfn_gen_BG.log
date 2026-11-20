@@ -1,0 +1,24 @@
+A: pool rows 14055 (1184 from the test day, 2689 of the targets), truth rows 424
+  A     cam_B v2 0.829 v2.5 0.873 v2.6 0.919 v3 0.814 v3.5 0.858 auto 0.858 prod(v2+auto) 0.836 equal_all 0.844 median_all 0.848 (45s)
+  A     cam_G v2 1.003 v2.5 0.922 v2.6 1.014 v3 0.918 v3.5 0.919 auto 0.919 prod(v2+auto) 0.950 equal_all 0.936 median_all 0.913 (90s)
+E: pool rows 14256 (1385 from the test day, 2689 of the targets), truth rows 448
+  E     cam_B v2 0.789 v2.5 0.864 v2.6 0.925 v3 0.844 v3.5 0.876 auto 0.876 prod(v2+auto) 0.822 equal_all 0.847 median_all 0.849 (147s)
+  E     cam_G v2 0.836 v2.5 0.719 v2.6 0.842 v3 0.736 v3.5 0.727 auto 0.727 prod(v2+auto) 0.770 equal_all 0.750 median_all 0.731 (185s)
+D: pool rows 14008 (1206 from the test day, 2723 of the targets), truth rows 401
+  D     cam_B v2 0.646 v2.5 0.613 v2.6 0.620 v3 0.592 v3.5 0.596 auto 0.596 prod(v2+auto) 0.611 equal_all 0.597 median_all 0.604 (264s)
+  D     cam_G v2 0.708 v2.5 0.705 v2.6 0.711 v3 0.670 v3.5 0.676 auto 0.676 prod(v2+auto) 0.688 equal_all 0.683 median_all 0.685 (312s)
+Sat19: pool rows 17118 (1748 from the test day, 3428 of the targets), truth rows 449
+  Sat19 cam_B v2 0.566 v2.5 0.512 v2.6 0.593 v3 0.597 v3.5 0.611 auto 0.611 prod(v2+auto) 0.572 equal_all 0.563 median_all 0.557 (356s)
+  Sat19 cam_G v2 0.794 v2.5 0.779 v2.6 0.714 v3 0.747 v3.5 0.713 auto 0.713 prod(v2+auto) 0.741 equal_all 0.730 median_all 0.726 (442s)
+rehearsal          A             D             E         Sat19          mean wins
+cam            cam_B  cam_G  cam_B  cam_G  cam_B  cam_G  cam_B  cam_G            
+variant                                                                          
+median_all     0.848  0.913  0.604  0.685  0.849  0.731  0.557  0.726  0.739    6
+v3             0.814  0.918  0.592  0.670  0.844  0.736  0.597  0.747  0.740    5
+equal_all      0.844  0.936  0.597  0.683  0.847  0.750  0.563  0.730  0.744    6
+auto           0.858  0.919  0.596  0.676  0.876  0.727  0.611  0.713  0.747    5
+v3.5           0.858  0.919  0.596  0.676  0.876  0.727  0.611  0.713  0.747    5
+v2.5           0.873  0.922  0.613  0.705  0.864  0.719  0.512  0.779  0.748    3
+prod(v2+auto)  0.836  0.950  0.611  0.688  0.822  0.770  0.572  0.741  0.749    0
+v2             0.829  1.003  0.646  0.708  0.789  0.836  0.566  0.794  0.771    3
+v2.6           0.919  1.014  0.620  0.711  0.925  0.842  0.593  0.714  0.792    1

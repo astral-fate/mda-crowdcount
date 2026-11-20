@@ -1,0 +1,19 @@
+('20260918_1100', ('cam_D',), 'cam_D') other test day in context: False (30s)
+('20260918_1100', ('cam_A',), 'cam_A') other test day in context: True (57s)
+('20260918_1100', ('cam_C',), 'cam_C') other test day in context: True (82s)
+('20260918_1100', ('cam_E',), 'cam_E') other test day in context: True (100s)
+('20260918_1100', ('cam_F',), 'cam_F') other test day in context: True (127s)
+('20260918_1100', ('cam_H',), 'cam_H') other test day in context: True (154s)
+('20260919_1100', ('cam_B', 'cam_G'), 'cam_B') other test day in context: False (173s)
+('20260919_1100', ('cam_B', 'cam_G'), 'cam_G') other test day in context: False (191s)
+('20260919_1100', ('cam_A',), 'cam_A') other test day in context: True (218s)
+('20260919_1100', ('cam_C',), 'cam_C') other test day in context: True (244s)
+('20260919_1100', ('cam_E',), 'cam_E') other test day in context: True (262s)
+('20260919_1100', ('cam_F',), 'cam_F') other test day in context: True (287s)
+('20260919_1100', ('cam_H',), 'cam_H') other test day in context: True (316s)
+
+all          {'base': np.float64(0.5522), 'share': np.float64(1.6716), 'share_week': np.float64(1.5652), 'base+share': np.float64(1.0143)}
+fold 20260918 {'base': np.float64(0.485), 'share': np.float64(2.1375), 'share_week': np.float64(1.9876), 'base+share': np.float64(1.2098)}
+real B/G/D   {'base': np.float64(0.7801), 'share': np.float64(0.8383), 'share_week': np.float64(0.8383), 'base+share': np.float64(0.7632)}
+other cams   {'base': np.float64(0.5303), 'share': np.float64(1.7515), 'share_week': np.float64(1.6349), 'base+share': np.float64(1.0384)}
+fold 20260919 {'base': np.float64(0.6501), 'share': np.float64(0.992), 'share_week': np.float64(0.949), 'base+share': np.float64(0.7292)}

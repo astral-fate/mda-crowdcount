@@ -1,0 +1,19 @@
+('20260918_1100', ('cam_D',), 'cam_D') other test day in context: False (55s)
+('20260918_1100', ('cam_A',), 'cam_A') other test day in context: True (99s)
+('20260918_1100', ('cam_C',), 'cam_C') other test day in context: True (140s)
+('20260918_1100', ('cam_E',), 'cam_E') other test day in context: True (171s)
+('20260918_1100', ('cam_F',), 'cam_F') other test day in context: True (212s)
+('20260918_1100', ('cam_H',), 'cam_H') other test day in context: True (256s)
+('20260919_1100', ('cam_B', 'cam_G'), 'cam_B') other test day in context: False (284s)
+('20260919_1100', ('cam_B', 'cam_G'), 'cam_G') other test day in context: False (309s)
+('20260919_1100', ('cam_A',), 'cam_A') other test day in context: True (354s)
+('20260919_1100', ('cam_C',), 'cam_C') other test day in context: True (396s)
+('20260919_1100', ('cam_E',), 'cam_E') other test day in context: True (427s)
+('20260919_1100', ('cam_F',), 'cam_F') other test day in context: True (470s)
+('20260919_1100', ('cam_H',), 'cam_H') other test day in context: True (515s)
+
+all          {'base': np.float64(0.5522), 'dup3': np.float64(0.6317), 'week': np.float64(0.4911), 'week3': np.float64(0.5774)}
+fold 20260918 {'base': np.float64(0.485), 'dup3': np.float64(0.5699), 'week': np.float64(0.4671), 'week3': np.float64(0.5174)}
+real B/G/D   {'base': np.float64(0.7801), 'dup3': np.float64(0.7801), 'week': np.float64(0.7801), 'week3': np.float64(0.7801)}
+other cams   {'base': np.float64(0.5303), 'dup3': np.float64(0.6175), 'week': np.float64(0.4633), 'week3': np.float64(0.558)}
+fold 20260919 {'base': np.float64(0.6501), 'dup3': np.float64(0.7219), 'week': np.float64(0.526), 'week3': np.float64(0.665)}

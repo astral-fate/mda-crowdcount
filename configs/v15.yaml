@@ -1,0 +1,36 @@
+# v15 = v14 with forecast gate v2 (test-shaped TabPFN expert); preds assembled in data/preds/v15
+name: v15
+chronos:
+  enabled: true
+tabpfn:
+  enabled: true
+  versions:
+  - v2
+  - latest
+sources:
+  forecast models: GBM + 4-seed Chronos-2 from v11; TabPFN v2/latest from v12 (test-shaped
+    5-bag context)
+  hidden / hidden-future / missing models: v12 run (test-shaped training rows, test-like
+    gaps, Chronos two-way gap fill)
+gate:
+  forecast: models/expert/forecast_gate_v2.json
+blend:
+  forecast:
+    gbm: 0.1
+    chronos: 0.5
+    tabpfn_v2: 0.4
+  hidden:
+    tabpfn_latest: 0.8
+    tabpfn_v2: 0.1
+    gbm: 0.1
+  hidden_future:
+    gbm: 0.9
+    tabpfn_latest: 0.1
+  missing:
+    gbm: 0.55
+    tabpfn_v2: 0.1
+    tabpfn_latest: 0.15
+    chronos_ms: 0.2
+submit:
+  message: 'v15: gated forecast expert v2 (TabPFN expert = test-shaped 5-bag TabPFN;
+    LODO 4 days 0.551->0.528) + v13 hidden/hidden-future/missing'

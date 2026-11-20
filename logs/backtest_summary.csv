@@ -1,0 +1,5 @@
+check,copies,recipes,pairs_right,pairs_total,spearman,offset_to_public
+test days only,2,8,4,5,0.730552019767088,0.11670686149174832
+"old: 4 days (A, B + test days)",4,8,4,5,0.730552019767088,0.04629175079192048
+new: all copies,12,8,4,5,0.6826469692905576,0.02554691179047841
+new without short pieces,8,8,4,5,0.730552019767088,0.0685251061594617

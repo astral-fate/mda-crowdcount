@@ -1,0 +1,48 @@
+kind,prediction set (submissions sharing it),public vs v27ms
+forecast,lgbm_v1,
+forecast,lgbm_v3,
+forecast,"ens_v4, ens_v5",
+forecast,ens_v6_chr,
+forecast,v9,
+forecast,"v10, v21hx",0.020000000000000018
+forecast,v11,
+forecast,v12,
+forecast,"v16full, v20",
+forecast,v21zs,0.04400000000000004
+forecast,v21fg,0.10400000000000009
+forecast,"v22fm, v27ms",0.0
+forecast,v23a,0.028000000000000025
+forecast,v23c,0.04800000000000004
+forecast,v26,0.0040000000000000036
+forecast,v28_23d,0.0
+hidden,lgbm_v1,
+hidden,lgbm_v3,
+hidden,"ens_v4, ens_v5",
+hidden,ens_v6_chr,
+hidden,v9,
+hidden,"v10, v21zs, v21fg, v22fm, v23a, v23c, v26, v27ms, v28_23d",0.0
+hidden,v11,
+hidden,v12,
+hidden,v16full,
+hidden,v20,
+hidden,v21hx,0.052000000000000046
+hidden-future,lgbm_v1,
+hidden-future,lgbm_v3,
+hidden-future,"ens_v4, ens_v5, ens_v6_chr",
+hidden-future,v9,
+hidden-future,"v10, v21zs, v21hx, v21fg, v22fm, v23a, v23c, v26, v27ms, v28_23d",0.0
+hidden-future,v11,
+hidden-future,v12,
+hidden-future,v16full,
+hidden-future,v20,
+missing,lgbm_v1,
+missing,lgbm_v3,
+missing,ens_v4,
+missing,"ens_v5, ens_v6_chr",
+missing,v9,
+missing,"v10, v21zs, v21hx, v21fg, v22fm, v23a, v23c, v26",0.020000000000000018
+missing,v11,
+missing,v12,
+missing,v16full,
+missing,v20,
+missing,"v27ms, v28_23d",0.0

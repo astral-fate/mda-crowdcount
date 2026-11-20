@@ -1,0 +1,58 @@
+name: v63bfinal
+built_by: scripts/build_v63.py
+gbm:
+  forecast:
+    size: BIG
+    weight: none
+  hidden:
+    size: SMALL
+    weight: none
+  hidden_future:
+    size: SMALL
+    weight: sqrt
+    via_forecast: 0.3
+  missing:
+    size: SMALL
+    weight: sqrt
+    features: v2
+    rounds: 6
+    shrink: 1.0
+    same_day:
+      enabled: true
+      rounds: 12
+      gaps: 300
+      multiplier: 3
+tabpfn:
+  enabled: true
+  versions:
+  - v2
+  - latest
+  forecast: true
+  forecast_context: 10000
+  hidden_use_IM: true
+  missing: true
+chronos:
+  enabled: true
+  pred: data/cache/chronos_ft_pred_mixup.pkl
+  extra_preds:
+  - data/cache/chronos_ft_pred_mixup_s1.pkl
+  - data/cache/chronos_ft_pred_mixup_s2.pkl
+  - data/cache/chronos_ft_pred_mixup_s3.pkl
+blend:
+  forecast:
+    gbm: 0.1
+    chronos: 0.5
+    tabpfn_v2: 0.4
+  hidden:
+    tabpfn_v2: 0.5
+    tabpfn_latest: 0.5
+  hidden_future:
+    gbm: 0.334
+    tabpfn_v2: 0.333
+    tabpfn_latest: 0.333
+  missing:
+    gbm: 0.4
+    tabpfn_latest: 0.4
+    chronos_ms_ft: 0.2
+submit:
+  message: 'v63bfinal: v62final with Friday missing camera F x0.93 -> x0.90'

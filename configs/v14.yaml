@@ -1,0 +1,35 @@
+# v14: preds assembled in data/preds/v14 (forecast models from v11, others from v12); run.py blend applies weights + gate
+name: v14
+chronos:
+  enabled: true
+tabpfn:
+  enabled: true
+  versions:
+  - v2
+  - latest
+sources:
+  forecast models: v11 run (GBM smoothed labels, 4-seed TSMixup Chronos-2, 5-bag TabPFN)
+  hidden / hidden-future / missing models: v12 run (test-shaped training rows, test-like
+    gaps, Chronos two-way gap fill)
+gate:
+  forecast: models/expert/forecast_gate.json
+blend:
+  forecast:
+    gbm: 0.1
+    chronos: 0.5
+    tabpfn_v2: 0.4
+  hidden:
+    tabpfn_latest: 0.8
+    tabpfn_v2: 0.1
+    gbm: 0.1
+  hidden_future:
+    gbm: 0.9
+    tabpfn_latest: 0.1
+  missing:
+    gbm: 0.55
+    tabpfn_v2: 0.1
+    tabpfn_latest: 0.15
+    chronos_ms: 0.2
+submit:
+  message: 'v14: gated forecast expert (camera group x level -> TabPFN for busy cams,
+    Chronos for quiet/medium, LODO 4 days 0.554->0.535) + v13 hidden/hidden-future/missing'

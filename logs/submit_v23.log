@@ -1,0 +1,27 @@
+﻿=== start 2026-11-04T03:02:01.1206266+03:00
+--- v23a 2026-11-04T03:02:01.1349852+03:00
+hidden          849.0  22.54  4.54   70.29
+hidden-future   484.0  19.60  3.18   67.91
+missing         464.0  88.82  4.93  459.38
+--- v23c 2026-11-04T03:02:30.4420342+03:00
+hidden          849.0  22.54  4.54   70.29
+hidden-future   484.0  19.60  3.18   67.91
+missing         464.0  88.82  4.93  459.38
+--- v27ms 2026-11-04T03:02:59.6170568+03:00
+hidden          849.0  22.54  4.54   70.29
+hidden-future   484.0  19.60  3.18   67.91
+missing         464.0  89.31  4.77  462.87
+--- v26 2026-11-04T03:03:29.8852762+03:00
+hidden          849.0  22.54  4.54   70.29
+hidden-future   484.0  19.60  3.18   67.91
+missing         464.0  88.82  4.93  459.38
+--- scores 2026-11-04T03:05:30.1849591+03:00
+     ref  fileName        date                        description                                                                                                                                                                                    status                     publicScore  privateScore  
+--------  --------------  --------------------------  ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------  -------------------------  -----------  ------------  
+57963943  v26.csv         2026-11-04 00:03:37.277000  v26: v22fm with 7 forecasters averaged: fine-tuned + zero-shot Chronos-2, TimesFM-2.5, Moirai-2, TiRex, Toto, multivariate Chronos-2                                                           SubmissionStatus.COMPLETE  0.724                      
+57963885  v27ms.csv       2026-11-04 00:03:06.353000  v27ms: v22fm + missing 0.4 GBM / 0.4 TabPFN-latest / 0.2 Chronos-2 gap filler; picked by every leave-one-day-out fit, better than v10 on 4/4 days                                              SubmissionStatus.COMPLETE  0.718                      
+57963817  v23c.csv        2026-11-04 00:02:36.907000  v23c: v22fm with the FM forecast weight raised 0.5 -> 0.65 (gbm .05, TabPFN .30)                                                                                                               SubmissionStatus.COMPLETE  0.735                      
+57963730  v23a.csv        2026-11-04 00:02:07.610000  v23a: v22fm with 7 forecasters averaged (+ Chronos-Bolt, Moirai-1.1 large, Moirai-MoE)                                                                                                         SubmissionStatus.COMPLETE  0.730                      
+57939186  v22fm.csv       2026-11-03 07:56:10.633000  v22fm: v10 with the forecast foundation-model slot = mean of fine-tuned Chronos-2, zero-shot Chronos-2, TimesFM-2.5, Moirai-2                                                                  SubmissionStatus.COMPLETE  0.723                      
+57938404  v21fg.csv       2026-11-03 07:37:06.143000  v21fg: v10 + forecast gate v2 only                                                                                                                                                             SubmissionStatus.COMPLETE  0.749                      
+=== done 2026-11-04T03:05:32.6531855+03:00

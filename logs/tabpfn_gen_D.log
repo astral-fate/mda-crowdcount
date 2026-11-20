@@ -1,0 +1,20 @@
+B: pool rows 14247 (1445 from the test day, 1475 of the targets), truth rows 187
+  B     cam_D v2 0.720 v2.5 0.633 v2.6 0.647 v3 0.615 v3.5 0.631 auto 0.631 prod(v2+auto) 0.663 equal_all 0.624 median_all 0.627 (80s)
+F: pool rows 14437 (1635 from the test day, 1475 of the targets), truth rows 235
+  F     cam_D v2 0.716 v2.5 0.665 v2.6 0.710 v3 0.632 v3.5 0.713 auto 0.713 prod(v2+auto) 0.697 equal_all 0.659 median_all 0.665 (150s)
+C: pool rows 14294 (1423 from the test day, 1473 of the targets), truth rows 202
+  C     cam_D v2 0.570 v2.5 0.512 v2.6 0.593 v3 0.581 v3.5 0.578 auto 0.578 prod(v2+auto) 0.559 equal_all 0.544 median_all 0.546 (218s)
+Fri18: pool rows 17338 (1668 from the test day, 1826 of the targets), truth rows 241
+  Fri18 cam_D v2 0.545 v2.5 0.530 v2.6 0.583 v3 0.512 v3.5 0.506 auto 0.506 prod(v2+auto) 0.497 equal_all 0.505 median_all 0.504 (262s)
+rehearsal          B      C      F  Fri18   mean wins
+cam            cam_D  cam_D  cam_D  cam_D            
+variant                                              
+equal_all      0.624  0.544  0.659  0.505  0.583    3
+median_all     0.627  0.546  0.665  0.504  0.585    3
+v3             0.615  0.581  0.632  0.512  0.585    2
+v2.5           0.633  0.512  0.665  0.530  0.585    3
+prod(v2+auto)  0.663  0.559  0.697  0.497  0.604    0
+auto           0.631  0.578  0.713  0.506  0.607    1
+v3.5           0.631  0.578  0.713  0.506  0.607    1
+v2.6           0.647  0.593  0.710  0.583  0.633    1
+v2             0.720  0.570  0.716  0.545  0.638    0

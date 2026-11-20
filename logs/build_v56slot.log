@@ -1,0 +1,2 @@
+control (no slot features): auto vs production mean |diff| 0.011
+v56slot: rows changed vs v54 {('20260919_1100', 'hidden', 'cam_D'): 284}; mean |shift| 0.32 people (level 27.8); check ok

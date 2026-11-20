@@ -1,0 +1,59 @@
+# v28_23c: v23c forecast + v27ms missing weights (gbm .4 / TabPFN-latest .4 / Chronos-2 gap filler .2). Inputs = data/preds/v23c + chronos_ms_ft.csv from v24ms; do not rerun model stages.
+blend:
+  forecast:
+    gbm: 0.05
+    chronos: 0.65
+    tabpfn_v2: 0.3
+  hidden:
+    tabpfn_latest: 0.5
+    tabpfn_v2: 0.5
+  hidden_future:
+    gbm: 0.334
+    tabpfn_latest: 0.333
+    tabpfn_v2: 0.333
+  missing:
+    gbm: 0.4
+    tabpfn_latest: 0.4
+    chronos_ms_ft: 0.2
+chronos:
+  enabled: true
+  extra_preds:
+  - data/cache/chronos_ft_pred_mixup_s1.pkl
+  - data/cache/chronos_ft_pred_mixup_s2.pkl
+  - data/cache/chronos_ft_pred_mixup_s3.pkl
+  pred: data/cache/chronos_ft_pred_mixup.pkl
+gbm:
+  forecast:
+    size: BIG
+    weight: none
+  hidden:
+    size: SMALL
+    weight: none
+  hidden_future:
+    size: SMALL
+    via_forecast: 0.3
+    weight: sqrt
+  missing:
+    features: v2
+    rounds: 6
+    same_day:
+      enabled: true
+      gaps: 300
+      multiplier: 3
+      rounds: 12
+    shrink: 1.0
+    size: SMALL
+    weight: sqrt
+name: v28_23c
+submit:
+  message: 'v28_23c: v23c forecast + v27ms missing weights (gbm .4 / TabPFN-latest
+    .4 / Chronos-2 gap filler .2)'
+tabpfn:
+  enabled: true
+  forecast: true
+  forecast_context: 10000
+  hidden_use_IM: true
+  missing: true
+  versions:
+  - v2
+  - latest

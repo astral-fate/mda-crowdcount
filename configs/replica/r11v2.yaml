@@ -1,0 +1,62 @@
+# replica config r11v2 = r11 for the bank v2 copies (Chronos = per-copy fine-tunes, scripts/replica_v2_models.py)
+name: r11v2
+gbm:
+  forecast:
+    size: BIG
+    weight: none
+    target_smooth: 3
+  hidden:
+    size: SMALL
+    weight: none
+  hidden_future:
+    size: SMALL
+    weight: sqrt
+    via_forecast: 0.3
+  missing:
+    size: SMALL
+    weight: sqrt
+    features: v2
+    rounds: 6
+    shrink: 1.0
+    same_day:
+      enabled: true
+      rounds: 12
+      gaps: 300
+      multiplier: 3
+tabpfn:
+  enabled: true
+  versions:
+  - v2
+  - latest
+  forecast: true
+  forecast_context: 10000
+  hidden_use_IM: false
+  missing: true
+  forecast_bags: 5
+  target_smooth:
+    forecast: 3
+chronos:
+  enabled: true
+  pred: data/replica/chronos_{rep}_s0.pkl
+  extra_preds:
+  - data/replica/chronos_{rep}_s1.pkl
+  - data/replica/chronos_{rep}_s2.pkl
+  - data/replica/chronos_{rep}_s3.pkl
+blend:
+  forecast:
+    gbm: 0.1
+    chronos: 0.5
+    tabpfn_v2: 0.4
+  hidden:
+    tabpfn_v2: 0.5
+    tabpfn_latest: 0.5
+  hidden_future:
+    gbm: 0.334
+    tabpfn_v2: 0.333
+    tabpfn_latest: 0.333
+  missing:
+    gbm: 0.6
+    tabpfn_v2: 0.2
+    tabpfn_latest: 0.2
+submit:
+  message: replica only

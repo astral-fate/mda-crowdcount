@@ -1,0 +1,31 @@
+B: pool rows 14247 (1445 from the test day, 1475 of the targets), truth rows 187
+  B     seed 0 prod         0.6627 (84s)
+  B     seed 0 +slot phase  0.6464 (235s)
+  B     seed 1 prod         0.6516 (333s)
+  B     seed 1 +slot phase  0.6376 (561s)
+F: pool rows 14437 (1635 from the test day, 1475 of the targets), truth rows 235
+  F     seed 0 prod         0.6965 (653s)
+  F     seed 0 +slot phase  0.6787 (863s)
+  F     seed 1 prod         0.6932 (989s)
+  F     seed 1 +slot phase  0.6816 (1321s)
+C: pool rows 14294 (1423 from the test day, 1473 of the targets), truth rows 202
+  C     seed 0 prod         0.5587 (1425s)
+   seed 0 +slot phase  0.5465 (771s)
+  C     seed 1 prod         0.5554 (893s)
+  C     seed 1 +slot phase  0.5544 (1171s)
+Fri18: pool rows 17338 (1668 from the test day, 1826 of the targets), truth rows 241
+  Fri18 seed 0 prod         0.4973 (1885s)
+  Fri18 seed 0 +slot phase  0.4936 (2052s)
+  Fri18 seed 1 prod         0.4977 (2078s)
+  Fri18 seed 1 +slot phase  0.4964 (2099s)
+variant         +slot phase    prod   delta
+rehearsal seed                             
+B         0          0.6464  0.6627 -0.0164
+          1          0.6376  0.6516 -0.0140
+C         0          0.5465  0.5587 -0.0122
+          1          0.5544  0.5554 -0.0010
+F         0          0.6787  0.6965 -0.0178
+          1          0.6816  0.6932 -0.0116
+Fri18     0          0.4936  0.4973 -0.0037
+          1          0.4964  0.4977 -0.0013
+mean delta -0.0097; cells better 8/8

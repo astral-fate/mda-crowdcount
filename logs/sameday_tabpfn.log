@@ -1,0 +1,10 @@
+  20260918_1100: 60 origins, 3664 scored rows (1055s)
+  20260919_1100: 62 origins, 4201 scored rows (1925s)
+sameday alone            all 0.973 {'0918': np.float64(1.017), '0919': np.float64(0.928)} | early third 1.004 {'0918': np.float64(1.018), '0919': np.float64(0.99)} | later 0.960 {'0918': np.float64(1.017), '0919': np.float64(0.903)}
+v22fm                    all 0.639 {'0918': np.float64(0.648), '0919': np.float64(0.631)} | early third 0.622 {'0918': np.float64(0.703), '0919': np.float64(0.541)} | later 0.631 {'0918': np.float64(0.595), '0919': np.float64(0.667)}
+v22fm gbm->sameday       all 0.672 {'0918': np.float64(0.678), '0919': np.float64(0.665)} | early third 0.663 {'0918': np.float64(0.73), '0919': np.float64(0.596)} | later 0.661 {'0918': np.float64(0.629), '0919': np.float64(0.694)}
+v22fm .8 + sameday .2    all 0.685 {'0918': np.float64(0.7), '0919': np.float64(0.67)} | early third 0.677 {'0918': np.float64(0.755), '0919': np.float64(0.598)} | later 0.673 {'0918': np.float64(0.647), '0919': np.float64(0.699)}
+v22fm zs-slot -> sameday all 0.637 {'0918': np.float64(0.663), '0919': np.float64(0.612)} | early third 0.631 {'0918': np.float64(0.712), '0919': np.float64(0.551)} | later 0.626 {'0918': np.float64(0.616), '0919': np.float64(0.637)}
+v22fm zs-slot -> half zs / half sameday all 0.635 {'0918': np.float64(0.65), '0919': np.float64(0.619)} | early third 0.625 {'0918': np.float64(0.706), '0919': np.float64(0.544)} | later 0.623 {'0918': np.float64(0.597), '0919': np.float64(0.649)}
+cross-day gbm alone      all 0.632 {'0918': np.float64(0.664), '0919': np.float64(0.6)} | early third 0.663 {'0918': np.float64(0.717), '0919': np.float64(0.608)} | later 0.605 {'0918': np.float64(0.612), '0919': np.float64(0.597)}
+zero-shot mean           all 0.963 {'0918': np.float64(0.963), '0919': np.float64(0.964)} | early third 0.967 {'0918': np.float64(0.974), '0919': np.float64(0.961)} | later 0.959 {'0918': np.float64(0.952), '0919': np.float64(0.966)}

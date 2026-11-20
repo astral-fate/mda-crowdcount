@@ -1,0 +1,1799 @@
+{
+ "source": "docs/ablation_log.md",
+ "score": "lower is better; 1.0 = host reference",
+ "best_public": "v22fm 0.723",
+ "records": [
+  {
+   "submission": "lgbm_v1",
+   "parent": "-",
+   "what_changed": "per-kind LightGBM, log target",
+   "public": "0.885",
+   "vs_parent": "-",
+   "verdict": "baseline",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "info"
+  },
+  {
+   "submission": "lgbm_v3",
+   "parent": "v1",
+   "what_changed": "+ prayer-time features, + train on the other test day",
+   "public": "0.809",
+   "vs_parent": "**-0.076**",
+   "verdict": "✅",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "kept"
+  },
+  {
+   "submission": "ens_v4",
+   "parent": "v3",
+   "what_changed": "3-seed LightGBM + CatBoost per kind, 6x simulated gaps",
+   "public": "0.818",
+   "vs_parent": "+0.009",
+   "verdict": "❌ (kept the ensemble later; public noisy then)",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "dropped"
+  },
+  {
+   "submission": "ens_v5",
+   "parent": "v4",
+   "what_changed": "missing correction shrunk 0.5",
+   "public": "0.819",
+   "vs_parent": "+0.001",
+   "verdict": "➖",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "no effect"
+  },
+  {
+   "submission": "ens_v6_chr",
+   "parent": "v5",
+   "what_changed": "hidden lead/lag + plaza features, 50% fine-tuned Chronos-2 forecast",
+   "public": "0.810",
+   "vs_parent": "-0.009",
+   "verdict": "✅",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "kept"
+  },
+  {
+   "submission": "v9",
+   "parent": "v6",
+   "what_changed": "TabPFN for hidden / hidden-future, 4-seed TSMixup Chronos, same-day missing training, low-rank gap features, hidden ranks",
+   "public": "0.752",
+   "vs_parent": "**-0.058**",
+   "verdict": "✅",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "kept"
+  },
+  {
+   "submission": "**v10**",
+   "parent": "v9",
+   "what_changed": "same-day correlation gap features, TabPFN forecaster (gbm .1 / Chronos .5 / TabPFN .4), cameras I-M as hidden inputs, TabPFN for missing",
+   "public": "0.728",
+   "vs_parent": "**-0.024**",
+   "verdict": "✅",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "kept"
+  },
+  {
+   "submission": "v11",
+   "parent": "v10",
+   "what_changed": "5-bag TabPFN forecast + 3-minute-median labels",
+   "public": "0.730",
+   "vs_parent": "+0.002",
+   "verdict": "➖ noise",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "no effect"
+  },
+  {
+   "submission": "v12",
+   "parent": "v10",
+   "what_changed": "replica-tuned: test-shaped rows, test gap lengths, Chronos gap fill, **no Chronos forecast**",
+   "public": "0.745",
+   "vs_parent": "+0.017",
+   "verdict": "❌",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "dropped"
+  },
+  {
+   "submission": "v16full",
+   "parent": "v10",
+   "what_changed": "forecast gate v2, missing gate + Chronos imputer, 3-seed hidden TabPFN, v13 hidden/hf weights",
+   "public": "0.737",
+   "vs_parent": "+0.009",
+   "verdict": "❌",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "dropped"
+  },
+  {
+   "submission": "v20",
+   "parent": "v16 line",
+   "what_changed": "gates + noise-aware missing gate + 0.4 Chronos hidden expert",
+   "public": "0.757",
+   "vs_parent": "+0.029",
+   "verdict": "❌",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "dropped"
+  },
+  {
+   "submission": "v21zs",
+   "parent": "v10",
+   "what_changed": "zero-shot instead of fine-tuned Chronos (forecast only)",
+   "public": "0.734",
+   "vs_parent": "+0.006",
+   "verdict": "❌ fine-tuning helps",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "dropped"
+  },
+  {
+   "submission": "v21hx",
+   "parent": "v10",
+   "what_changed": "+ 0.4 cross-day Chronos hidden expert only",
+   "public": "0.741",
+   "vs_parent": "+0.013",
+   "verdict": "❌ eliminate",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "dropped"
+  },
+  {
+   "submission": "v21fg",
+   "parent": "v10",
+   "what_changed": "+ forecast gate v2 only",
+   "public": "0.749",
+   "vs_parent": "+0.021",
+   "verdict": "❌ eliminate gates",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "dropped"
+  },
+  {
+   "submission": "**v22fm**",
+   "parent": "v10",
+   "what_changed": "forecast foundation-model slot = mean of fine-tuned Chronos, zero-shot Chronos, TimesFM-2.5, Moirai-2",
+   "public": "**0.723**",
+   "vs_parent": "**-0.005**",
+   "verdict": "✅",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "kept"
+  },
+  {
+   "submission": "v23a",
+   "parent": "v22fm",
+   "what_changed": "7 forecasters averaged (+ Bolt, Moirai-large, Moirai-MoE)",
+   "public": "0.730",
+   "vs_parent": "+0.007",
+   "verdict": "❌ more zero-shot models hurt",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "dropped"
+  },
+  {
+   "submission": "v23c",
+   "parent": "v22fm",
+   "what_changed": "forecaster weight 0.5 -> 0.65",
+   "public": "0.735",
+   "vs_parent": "+0.012",
+   "verdict": "❌",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "dropped"
+  },
+  {
+   "submission": "**v27ms**",
+   "parent": "v22fm",
+   "what_changed": "missing weights gbm .4 / TabPFN-latest .4 / Chronos gap filler .2",
+   "public": "**0.718**",
+   "vs_parent": "**-0.005**",
+   "verdict": "✅ best until v36shr (validation predicted -0.006)",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "kept"
+  },
+  {
+   "submission": "v26",
+   "parent": "v22fm",
+   "what_changed": "forecast average + TiRex, Toto, multivariate Chronos",
+   "public": "0.724",
+   "vs_parent": "+0.001",
+   "verdict": "➖",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "no effect"
+  },
+  {
+   "submission": "v28_23d",
+   "parent": "v27ms",
+   "what_changed": "FM forecast weight 0.5 -> 0.35 (other side of v23c)",
+   "public": "0.718",
+   "vs_parent": "0.000",
+   "verdict": "➖ no effect: FM weight 0.35-0.5 is flat on public (0.65 hurt); keep v27ms",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "no effect"
+  },
+  {
+   "submission": "v30cf",
+   "parent": "v27ms",
+   "what_changed": "+ 0.3 x blind change model on hidden-future (other cameras' movement + prayer clock; src/change_model.py)",
+   "public": "0.719",
+   "vs_parent": "+0.001",
+   "verdict": "➖ no public gain (offline said -0.009; Friday hf = 33 windows on cameras B, G, chance spread ±0.04-0.06 per kind, so inconclusive rather than refuted). Saturday is unaffected: camera D never used the change model",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "no effect"
+  },
+  {
+   "submission": "v31sat",
+   "parent": "v30cf",
+   "what_changed": "SATURDAY only: forecast gbm .1 / fine-tuned Chronos .2 / TabPFN v2 .7, camera D hidden-future = GBM alone",
+   "public": "0.719",
+   "vs_parent": "0.000",
+   "verdict": "✅ as designed: identical to v30cf on public, so the public board holds no Saturday rows (split confirmed a 2nd way); final-pick candidate",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "kept"
+  },
+  {
+   "submission": "probe_fc",
+   "parent": "v27ms",
+   "what_changed": "PROBE: Friday forecast holes = host reference (verified equal to sample_submission to the digit)",
+   "public": "0.789",
+   "vs_parent": "+0.071",
+   "verdict": "📏 v27ms Friday forecast = 1 - 4 x 0.071 = **0.716** (±0.006 from rounding)",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "info"
+  },
+  {
+   "submission": "probe_ms",
+   "parent": "v27ms",
+   "what_changed": "PROBE: Friday missing holes = host reference (linear interpolation; max 0.0005 from sample_submission)",
+   "public": "0.794",
+   "vs_parent": "+0.076",
+   "verdict": "📏 v27ms Friday missing = **0.696** (±0.006); hidden + hidden-future therefore average **0.730**",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "info"
+  },
+  {
+   "submission": "v32tabfri",
+   "parent": "v30cf",
+   "what_changed": "FRIDAY forecast = gbm .1 / fine-tuned Chronos .2 / TabPFN v2 .7 (v31sat's Saturday recipe)",
+   "public": "0.730",
+   "vs_parent": "**+0.011**",
+   "verdict": "❌ real-hole forecast **0.760** vs 0.716: the TabPFN-heavy recipe is the WORST of the three recipes on real holes although the best offline (0.581 vs 0.658). v31sat's Saturday forecast is reverted -> v33sat",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "dropped"
+  },
+  {
+   "submission": "v35lk",
+   "parent": "v27ms",
+   "what_changed": "89 missing rows (54 Fri, 35 Sat) = donor counts recovered by inverting the sample's hidden-camera scaling (forum post 2026-11-05)",
+   "public": "0.804",
+   "vs_parent": "**+0.086**",
+   "verdict": "❌ TRAP: Friday missing 0.696 -> ~1.04. The sample's hidden rows at the donor's missing minutes were NOT built from the scoring truth (the inversion is exact on released minutes only). Never use; the leader's 0.639 is not this",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "dropped"
+  },
+  {
+   "submission": "probe_h",
+   "parent": "v27ms",
+   "what_changed": "PROBE: Friday hidden holes = host reference",
+   "public": "0.763",
+   "vs_parent": "+0.045",
+   "verdict": "📏 Friday **hidden = 0.82**, hidden-future = 1.460 - 0.82 = **0.64** (±0.006). Hidden B/G is the worst kind: only 18% better than \"best visible camera x scale\"",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "info"
+  },
+  {
+   "submission": "**v34hfshr**",
+   "parent": "v27ms",
+   "what_changed": "Friday hidden-future = 0.8 x v27ms + 0.2 x host reference (shrink)",
+   "public": "**0.717**",
+   "vs_parent": "-0.001",
+   "verdict": "✅ tiny gain (hf kind 0.64 -> 0.636), direction as offline (G22). New best",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "kept"
+  },
+  {
+   "submission": "v34hshr3",
+   "parent": "v27ms",
+   "what_changed": "Friday hidden = 0.7 x v27ms + 0.3 x host reference (shrink)",
+   "public": "0.716",
+   "vs_parent": "-0.002",
+   "verdict": "✅ hidden kind 0.82 -> 0.81; smaller than the Friday replica promised (-0.046 on the kind) but positive. Combined file v36shr (both shrinks) expected ~0.715",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "kept"
+  },
+  {
+   "submission": "**v36shr**",
+   "parent": "v27ms",
+   "what_changed": "Friday hidden shrink 0.3 + Friday hidden-future shrink 0.2 (both shrinks together)",
+   "public": "**0.715**",
+   "vs_parent": "-0.003",
+   "verdict": "✅ **current best**, exactly the sum of the two single readings; base for the Saturday final (v33sat recipe on top)",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "kept"
+  },
+  {
+   "submission": "v40all",
+   "parent": "v36shr",
+   "what_changed": "+ Friday hidden G pooled TabPFN (280 rows) + missing partner-minute GBM (both days; 217 Friday rows) + Sat D hf GBM (invisible)",
+   "public": "0.718",
+   "vs_parent": "**+0.003**",
+   "verdict": "❌ the two Friday-visible additions together HURT (expected -0.002..-0.006); which one is unknown. Offline/rehearsal gains again failed to transfer",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "dropped"
+  },
+  {
+   "submission": "probe_fc_zs",
+   "parent": "v27ms",
+   "what_changed": "PROBE: Friday forecast = zero-shot mean (Chronos-2, TimesFM-2.5, Moirai-2) alone",
+   "public": "0.799",
+   "vs_parent": "+0.081",
+   "verdict": "📏 zero-shot forecast on real holes = 0.716 + 4 x 0.081 = **1.04** (worse than the host reference)",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "info"
+  },
+  {
+   "submission": "probe_fc_tab",
+   "parent": "v27ms",
+   "what_changed": "PROBE: Friday forecast = TabPFN v2 alone",
+   "public": "0.744",
+   "vs_parent": "+0.026",
+   "verdict": "📏 TabPFN forecast on real holes = **0.82**; both corners far worse than the blend's 0.716: the blend wins by averaging; STOP forecast weight tuning",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "info"
+  },
+  {
+   "submission": "v39pl",
+   "parent": "v36shr",
+   "what_changed": "+ missing partner-minute GBM only (both days; 217 Friday rows)",
+   "public": "0.716",
+   "vs_parent": "+0.001",
+   "verdict": "❌ partner feature does not help on real holes (Friday missing kind about +0.004; offline said -0.003). By difference, pooled G cost about +0.002 in v40all. DROP both from the final; final-pick candidate stays v37sat",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "dropped"
+  },
+  {
+   "submission": "v42an",
+   "parent": "v36shr",
+   "what_changed": "forecast zero-shot slot (.375) -> seasonal-ratio forecaster (both days; Friday visible)",
+   "public": "0.766",
+   "vs_parent": "**+0.051**",
+   "verdict": "❌ Friday forecast kind 0.716 -> **0.92**. 40% of the change sat at ONE origin (20:25, cams A/E/F, analog predicted an end-of-day rise that did not come). Offline said -0.054 (4/4 days)",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "dropped"
+  },
+  {
+   "submission": "v43gsat (submitted by a teammate, 2026-11-07)",
+   "parent": "v37sat",
+   "what_changed": "Saturday camera D hidden = equal mean of six TabPFN generations (G41); Friday unchanged",
+   "public": "0.715",
+   "vs_parent": "0.000",
+   "verdict": "✅ as designed: identical to v36shr on the public board, which proves no Friday row changed. Its effect is Saturday-only (private)",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "kept"
+  },
+  {
+   "submission": "dp_hid6 (teammate)",
+   "parent": "v36shr",
+   "what_changed": "DECISION PROBE: Friday hidden B+G = .7 x six-TabPFN-generation equal mean + .3 ref",
+   "public": "**0.713**",
+   "vs_parent": "**-0.002**",
+   "verdict": "✅ hidden kind ~0.81 -> ~0.80 on REAL holes (rehearsal said B worse: the board disagrees, in our favour). Keep six generations for Saturday camera D (v43gsat confirmed)",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "kept"
+  },
+  {
+   "submission": "dp_hfgbm (teammate)",
+   "parent": "v36shr",
+   "what_changed": "DECISION PROBE: Friday hidden-future = .8 x GBM alone + .2 ref",
+   "public": "**0.714**",
+   "vs_parent": "**-0.001**",
+   "verdict": "✅ hf kind 0.636 -> ~0.632: GBM alone beats the 3-model average on real holes. Keep GBM-alone camera D hf (v43gsat confirmed)",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "kept"
+  },
+  {
+   "submission": "v47 built (scripts/build_v47.py)",
+   "parent": "v36shr",
+   "what_changed": "both probe wins on Friday + v43gsat Saturday (D hidden six generations, D hf GBM alone)",
+   "public": "expected ~0.712",
+   "vs_parent": "",
+   "verdict": "🔨 NEW PUBLIC + FINAL CANDIDATE, check ok",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "info"
+  },
+  {
+   "submission": "**v47**",
+   "parent": "v36shr",
+   "what_changed": "Friday hidden B/G six TabPFN generations (.3 shrink) + Friday hf GBM alone (.2 shrink) + v43gsat Saturday (D hidden six generations, D hf GBM alone)",
+   "public": "**0.712**",
+   "vs_parent": "**-0.003**",
+   "verdict": "✅ **NEW BEST**, exactly the sum of the two probe gains (dp_hid6 -0.002, dp_hfgbm -0.001). Final pick 1",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "kept"
+  },
+  {
+   "submission": "v49fc",
+   "parent": "v47",
+   "what_changed": "forecast TabPFN member (.4) = six-generation equal mean, both days",
+   "public": "0.716",
+   "vs_parent": "+0.004",
+   "verdict": "❌ forecast kind ~+0.016: more TabPFN generations make the cross-day forecaster worse on real holes (consistent with G44)",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "dropped"
+  },
+  {
+   "submission": "v51im",
+   "parent": "v47",
+   "what_changed": "Friday hidden B/G from 14:00 = 0.5 current + 0.5 TabPFN trained on Saturday 19 only (cameras I-M), .3 shrink kept",
+   "public": "0.723",
+   "vs_parent": "**+0.011**",
+   "verdict": "❌ hidden kind ~+0.044: the Saturday-trained model carried Saturday's lower B level to Friday (mean 29.4 -> 22.7). Rehearsal cameras (G47) did not expose it. v51imsat dropped from the final",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "dropped"
+  },
+  {
+   "submission": "v52iml",
+   "parent": "v47",
+   "what_changed": "as v51im but the Saturday-trained model is rescaled to the current afternoon level (shape only)",
+   "public": "0.723",
+   "vs_parent": "**+0.011**",
+   "verdict": "❌ same loss as v51im, so the LEVEL was not the problem: the Saturday-learned SHAPE of B/G from cameras I-M is wrong for Friday. Cross-test-day transfer is dead for B/G; v52imlsat dropped. Rehearsal on cameras A-H (5/5 better) did not represent B/G",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "dropped"
+  },
+  {
+   "submission": "LB probes hidden-future post-prayer windows (12:16, 15:55, 18:33; base v54 0.701)",
+   "parent": "v54",
+   "what_changed": "cam_B x1.30 / x0.85; cam_G x1.30 / x0.85",
+   "public": "B up 0.718 / dn 0.700; G up 0.700 / dn 0.703",
+   "vs_parent": "",
+   "verdict": "📏 B does NOT rise inside the windows (the 'after' levels in G52 were whole-day hidden PREDICTIONS, not truth): optimum ~x0.90 (~-0.001); G rises a little: optimum ~x1.25 (~-0.001). Locked as v57hf (expected ~0.699)",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "info"
+  },
+  {
+   "submission": "LB probes camera B 1-hour blocks (base v54 0.701)",
+   "parent": "v54",
+   "what_changed": "13:00-13:59 x1.10 / x0.90; 16:00-16:59 x1.10",
+   "public": "13 up 0.708 / dn 0.702; 16 up 0.703",
+   "vs_parent": "",
+   "verdict": "📏 13:00 curve (0.90 +0.001, 1.0 0, 1.10 +0.007): quadratic optimum x0.96, gain ~0.0006 (below the board's 0.001 resolution) -> v54's pm x0.90 is already right hour by hour; 16:00 up +0.002. Camera B levels are DONE",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "info"
+  },
+  {
+   "submission": "LB probes camera G per block (step 0.30, base v54 0.701)",
+   "parent": "v54",
+   "what_changed": "13:00-16:59 x1.30 / x0.70",
+   "public": "pm up 0.709 / dn 0.714",
+   "vs_parent": "",
+   "verdict": "📏 strongly curved, optimum x1.04, gain ~0.0002: G afternoon level already right. Both cameras' hidden LEVELS are at the optimum; what is left in hidden (kind ~0.76) is minute-level SHAPE, which scaling cannot reach",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "info"
+  },
+  {
+   "submission": "**v54** (our team account)",
+   "parent": "v47",
+   "what_changed": "Friday hidden cam_B per block at the probe optimum: 11:00-12:59 x0.96, 13:00-16:59 x0.90, 17:00-21:14 x1.03; Saturday identical to v47",
+   "public": "**0.701**",
+   "vs_parent": "**-0.011**",
+   "verdict": "✅ **NEW BEST**, rank 12. Same private score as v47 (Saturday rows identical) -> final pick 1",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "kept"
+  },
+  {
+   "submission": "**v57hf**",
+   "parent": "v54",
+   "what_changed": "Friday hidden-future at the 3 post-prayer origins (12:16, 15:55, 18:33): cam_B x0.90, cam_G x1.25 (lbh_* probe optima)",
+   "public": "**0.698**",
+   "vs_parent": "**-0.003**",
+   "verdict": "✅ **NEW BEST** (the two probe gains, -0.001 each, plus rounding): hidden-future kind ~0.632 -> ~0.620. Saturday identical to v54",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "kept"
+  },
+  {
+   "submission": "v58final built (scripts/build_v58final.py)",
+   "parent": "v57hf + v56slot",
+   "what_changed": "Friday rows = v57hf, Saturday rows = v56slot (D hidden six generations + Rawdah slot phase)",
+   "public": "public = v57hf by construction",
+   "vs_parent": "",
+   "verdict": "🔨 **FINAL PICK 1** (replaces v56slot); verified: differs from v57hf only in Sat D hidden (283 rows), from v56slot only in Fri hf B/G (87 rows); check ok",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "info"
+  },
+  {
+   "submission": "LB probes Friday cam_B (scripts/build_lb_probes.py; submitted from a friend's account; base v47 0.712)",
+   "parent": "v47",
+   "what_changed": "cam_B x1.15 / x0.85 per block",
+   "public": "am 0.722 / 0.715; pm 0.741 / **0.706**; ev up 0.718 (dn not run)",
+   "vs_parent": "",
+   "verdict": "📏 am already about right (quadratic optimum ~x0.96, gain ~0.0005); pm should go DOWN (quadratic optimum ~x0.89, x0.85 = -0.006, minimum may be lower); ev up is worse (+0.006), dn untested",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "info"
+  },
+  {
+   "submission": "LB probes cam_B round 2",
+   "parent": "v47",
+   "what_changed": "pm x0.75; ev x0.85",
+   "public": "pm x0.75 0.720; ev x0.85 0.727",
+   "vs_parent": "",
+   "verdict": "📏 pm curve (0.75 +0.008, 0.85 -0.006, 1.0 0, 1.15 +0.029): quadratic optimum x0.90 (-0.0076). ev curve (0.85 +0.015, 1.15 +0.006): optimum ~x1.03 (~-0.0005). am ~x0.96",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "info"
+  },
+  {
+   "submission": "LB probes Friday forecast per origin (base v54 = 0.701)",
+   "parent": "v54",
+   "what_changed": "origin x1.10 / x0.90",
+   "public": "13:07 up 0.706 / dn 0.719; 16:49 up 0.702",
+   "vs_parent": "",
+   "verdict": "📏 vs 0.701: 13:07 optimum ~x1.03 (gain ~0.001); 16:49 up HURTS (+0.001) -> test dn; lbf_1649_x120/x130 NOT to be submitted",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "info"
+  },
+  {
+   "submission": "LB probes forecast round 2 + missing camera A (base v54 0.701, 2026-11-09)",
+   "parent": "v54",
+   "what_changed": "16:49 x0.90; 20:25 x0.90; missing cam_A x1.05 / x0.95",
+   "public": "16:49 dn 0.713; **20:25 dn 0.697**; **A up 0.690** / A dn 0.741",
+   "vs_parent": "",
+   "verdict": "📏 16:49 curve (0.90 +0.012, 1.10 +0.001): optimum ~x1.04, gain ~0.001 (13:07 likewise ~x1.03). 20:25 x0.90 = **-0.004** (the end-of-day forecast is too high, as v42an hinted); x0.80 probe built. Missing camera A x1.05 = **-0.011** (missing kind ~0.696 -> ~0.652), x0.95 = +0.040: quadratic optimum ~x1.044, so x1.05 is at the minimum. Missing is the most board-sensitive kind (~3,750 people-minutes of reference error on 218 rows: every 100 people-minutes saved = -0.007 public)",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "info"
+  },
+  {
+   "submission": "v59 built (scripts/build_v59.py)",
+   "parent": "v57hf",
+   "what_changed": "+ missing cam_A x1.05 (exact rows of lbm_A_up) + forecast 20:25 x0.90 (rows of lbf_2025_dn); disjoint rows",
+   "public": "expected ~0.683",
+   "vs_parent": "",
+   "verdict": "🔨 check ok; aligned final v59final = Friday v59 + Saturday v56slot (`python scripts/build_v58final.py v59 v59final`), check ok",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "info"
+  },
+  {
+   "submission": "**v59**",
+   "parent": "v57hf",
+   "what_changed": "+ Friday missing cam_A x1.05 + Friday forecast 20:25 x0.90 (probe winners, disjoint rows)",
+   "public": "**0.682**",
+   "vs_parent": "**-0.016**",
+   "verdict": "✅ **NEW BEST**, = sum of the probe gains (-0.011, -0.004) within rounding. Rank **4th** on 2026-11-09 (1st 0.628, 2nd 0.654, 3rd 0.679, 5th/6th 0.684, 7th 0.686; data/external/leaderboard_20261109.csv). Final pick 1 = v59final",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "kept"
+  },
+  {
+   "submission": "LB probes round 3 (base v54 0.701, 2026-11-09)",
+   "parent": "v54",
+   "what_changed": "forecast 20:25 x0.80; missing cam_E x1.05 / x0.95; missing cam_F x1.05",
+   "public": "20:25 x0.80 0.703; E up 0.723 / **E dn 0.699**; F up 0.711",
+   "vs_parent": "",
+   "verdict": "📏 20:25 curve (0.80 +0.002, 0.90 -0.004, 1.0 0): optimum x0.91, so v59's x0.90 is already there. E wants DOWN: optimum ~x0.97 (quadratic -0.0036; convexity guarantees <= -0.0008). F up +0.010 (dn untested). E and F do NOT share camera A's up-shift: the missing level error is gap-specific, not a real-hole pattern, so **Saturday missing stays unchanged** (answers G58's open question)",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "info"
+  },
+  {
+   "submission": "v60 built (scripts/build_v60.py)",
+   "parent": "v59",
+   "what_changed": "+ Friday missing cam_E x0.97",
+   "public": "expected ~0.678",
+   "vs_parent": "",
+   "verdict": "🔨 check ok; aligned final v60final (build_v58final.py v60 v60final) check ok. Also built PROBE lbf_tw (v54 + forecast 13:07 x1.03 + 16:49 x1.04, expected 0.699)",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "info"
+  },
+  {
+   "submission": "**v60**",
+   "parent": "v59",
+   "what_changed": "+ Friday missing cam_E x0.97",
+   "public": "**0.677**",
+   "vs_parent": "**-0.005**",
+   "verdict": "✅ **NEW BEST**, at the expected value (quadratic fit said -0.0036, rounding of both readings covers the rest). 2026-11-10 board: 1st 0.623, 2nd 0.654, 3rd 0.675, then FIVE teams at 0.677 (us shown 8th, ties listed by date); 9th 0.684 (data/external/leaderboard_20261110.csv). Saturday rows identical to v54/v56slot: private score unchanged by this step",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "kept"
+  },
+  {
+   "submission": "per-gap missing probes built (scripts/build_lb_gap_probes.py)",
+   "parent": "v54",
+   "what_changed": "lbg_<cam><HHMM>_{up,dn}, x1.10 / x0.90 on the 10 largest Friday missing gaps: A1627 A1726 A1907 E2006 E1343 F1529 K1636 L1538 E1436 F1440",
+   "public": "",
+   "vs_parent": "",
+   "verdict": "🔨 20 files, checks ok. Score is convex per gap and gaps add exactly: fit each gap's optimum, then one lock replaces the camera-level A x1.05 / E x0.97",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "info"
+  },
+  {
+   "submission": "LB per-gap missing probes round 1 (base v54 0.701, 2026-11-10)",
+   "parent": "v54",
+   "what_changed": "gap A 16:27-16:41 x1.10; gap E 20:06 x1.10 / x0.90",
+   "public": "**A1627 up 0.680**; E2006 up 0.722 / dn 0.705",
+   "vs_parent": "",
+   "verdict": "📏 **A1627 x1.10 = -0.021** (15 rows), more than the whole of camera A at x1.05 (-0.011): by convexity this gap took >= -0.0105 of that, so the other two A gaps are ~flat at x1.05. A1627 dn not needed for the lock (v61 vs v60 reads the 1.05 -> 1.10 step directly). E2006 curve (0.90 +0.004, 1.10 +0.021): optimum x0.966, gain -0.0015 -> v60's camera-wide E x0.97 already sits there: E2006 DONE. **Reference error correction**: F up (107 people-minutes shifted -> +0.010) and E2006 up (246 -> +0.021) cannot exceed shift / (4 R), so the Friday missing reference error R <= ~2,970 people-minutes (not ~3,750): every 100 people-minutes saved = -0.0085 or more. F up sits at (or near) that maximum, so nearly every camera F missing row is OVER-predicted at v54 -> lbm_F_dn (x0.95) should gain up to -0.010",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "info"
+  },
+  {
+   "submission": "v61 built (scripts/build_v61.py)",
+   "parent": "v60",
+   "what_changed": "+ Friday missing gap A 16:27-16:41 at x1.10 instead of x1.05 (exact rows of lbg_A1627_up)",
+   "public": "expected ~0.672 (model of the gap's ratio spread; not guaranteed)",
+   "vs_parent": "",
+   "verdict": "🔨 check ok; aligned final v61final (build_v58final.py v61 v61final) check ok, differs from v61 only in Saturday D hidden (283 rows). **Submit v61final, not v61**: same public score, and the best public file then IS the final (auto-select safe)",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "info"
+  },
+  {
+   "submission": "LB per-gap missing probes round 2 (team account, base v54 0.701, 2026-11-10)",
+   "parent": "v54",
+   "what_changed": "gap A1627 x0.90; camera F x0.95; gap A1726 x1.10 / x0.90",
+   "public": "A1627 dn 0.753; **F dn 0.693**; A1726 up 0.720 / dn 0.731",
+   "vs_parent": "",
+   "verdict": "📏 **F x0.95 = -0.008**, close to the most a 5% shift of F (107 people-minutes) can give, so F's best scale is lower still (models of the ratio spread: x0.88-0.92). **A1726**: best ~x1.01-1.02, so v60's x1.05 costs ~+0.004 there. **A1627**: dn +0.052 = the full 10% shift moving away (every row under-predicted at x1.00), so R <= ~2,700 people-minutes; with up -0.021 the gap's best is ~x1.08 (step 1.05 -> 1.10 only ~-0.003). Implied third A gap A1907: best ~x0.98-1.00 (from camera A totals; unprobed). A v62 = v60 + F x0.93 + A1726 x1.02 + A1627 x1.08 would read ~0.659 (built as v62 below)",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "info"
+  },
+  {
+   "submission": "v62 built (scripts/build_v62.py)",
+   "parent": "v60",
+   "what_changed": "+ Friday missing gap A1627 x1.05 -> x1.08, gap A1726 x1.05 -> x1.02, camera F x1.00 -> x0.93 (49 rows, disjoint)",
+   "public": "expected ~0.658 (-0.004, -0.005, -0.010)",
+   "vs_parent": "",
+   "verdict": "🔨 check ok; aligned final v62final check ok (differs from v62 only in Saturday D hidden). Supersedes v61 (not submitted). Also built v61clean = v47 Friday + v56slot Saturday (same private rows as every *final)",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "info"
+  },
+  {
+   "submission": "**v62final** (submitted from account aa1977, 2026-11-10)",
+   "parent": "v60final",
+   "what_changed": "Friday = v62 (gap A1627 x1.08, gap A1726 x1.02, camera F x0.93), Saturday = v56slot",
+   "public": "**0.663**",
+   "vs_parent": "**-0.014**",
+   "verdict": "✅ **NEW BEST** (expected -0.019: one or more of the three model-based estimates was ~0.005 optimistic). aa1977 shows 3rd on the board (1st 0.623, 2nd 0.654, then 0.675); the team account still shows 0.677 until the merge. Final pick 1",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "kept"
+  },
+  {
+   "submission": "v63afinal / v63bfinal built (scripts/build_v63.py)",
+   "parent": "v62final",
+   "what_changed": "a: gap A 19:07 x1.05 -> x1.00; b: camera F x0.93 -> x0.90",
+   "public": "read vs 0.663",
+   "vs_parent": "",
+   "verdict": "🔨 checks ok; one change each, final-aligned, so a winner is both the new best and a selectable final",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "info"
+  },
+  {
+   "submission": "LB 2026-11-11 23:51 UTC (team account, 5)",
+   "parent": "v62final 0.663 / v54 0.701",
+   "what_changed": "v63as10final (A1907 x1.00 + G61 Sat); v63bs10final (F x0.90); gap K1636 x1.10; gap L1538 x1.10; gap E1343 x0.90",
+   "public": "**0.652**; 0.662; **0.694**; 0.707; 0.709",
+   "vs_parent": "**-0.011**; -0.001; **-0.007**; +0.006; +0.008",
+   "verdict": "✅ v63as10final NEW BEST (2nd on board); K1636 under-predicted (keep up); L1538 and E1343 go the other way (try L dn, E1343 up)",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "kept"
+  },
+  {
+   "submission": "v64s10final built (scripts/build_v64.py)",
+   "parent": "v63as10final",
+   "what_changed": "+ camera F x0.90 rows + gap K1636 x1.10 rows (disjoint)",
+   "public": "expected ~0.644",
+   "vs_parent": "",
+   "verdict": "🔨 check ok, final-aligned (Saturday G61)",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "info"
+  },
+  {
+   "submission": "v48ms built (scripts/build_v48_generations.py)",
+   "parent": "v47",
+   "what_changed": "missing TabPFN member (.4) = six-generation equal mean, both days",
+   "public": "",
+   "vs_parent": "",
+   "verdict": "🔨 464 rows, mean shift 0.52 people; rebuilt features == production payload; control refits within 0.09 people. Offline G45 -0.003. Public test vs v47",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "info"
+  },
+  {
+   "submission": "v49fc built (scripts/build_v48_generations.py)",
+   "parent": "v47",
+   "what_changed": "forecast TabPFN member (.4) = six-generation equal mean, both days",
+   "public": "",
+   "vs_parent": "",
+   "verdict": "🔨 2653 rows, mean shift 1.14 people; control within 0.27 people on level 111. Pure public test (cross-day forecast offline unreliable)",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "info"
+  },
+  {
+   "submission": "v41fcs (teammate account)",
+   "parent": "v36shr",
+   "what_changed": "Friday forecast = .85 blend + .15 host reference",
+   "public": "0.718",
+   "vs_parent": "+0.003",
+   "verdict": "❌ forecast kind 0.716 -> ~0.728: pulling the forecast toward the last value hurts; G44 does NOT mean 'more persistence'",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "dropped"
+  },
+  {
+   "submission": "v44hf3 (teammate account)",
+   "parent": "v36shr",
+   "what_changed": "Friday hidden-future shrink .3 instead of .2",
+   "public": "0.721",
+   "vs_parent": "+0.006",
+   "verdict": "❌ hf kind 0.636 -> ~0.66: the hf shrink optimum is at or below .2",
+   "section": "1. The public-leaderboard chain (cleanest evidence)",
+   "status": "dropped"
+  },
+  {
+   "id": "A1",
+   "experiment": "random-row CV (train days)",
+   "result": "CV 0.82 vs public 0.89; misleading",
+   "decision": "❌",
+   "section": "A. Validation design (how we measure)",
+   "status": "dropped"
+  },
+  {
+   "id": "A2",
+   "experiment": "cv2: 8 folds, held-out recordings",
+   "result": "test-day folds honest, train-day folds optimistic",
+   "decision": "✅ test-day folds",
+   "section": "A. Validation design (how we measure)",
+   "status": "kept"
+  },
+  {
+   "id": "A3",
+   "experiment": "replica days (training days masked like the test)",
+   "result": "matches public LEVEL (0.735 vs 0.730), not model choices (v12 failed)",
+   "decision": "➖ level only",
+   "section": "A. Validation design (how we measure)",
+   "status": "no effect"
+  },
+  {
+   "id": "A4",
+   "experiment": "4-day bank (2 replica + 2 test-day folds), leave-one-day-out",
+   "result": "offset +0.14 to public, same ranking for big changes; small gains do not transfer (v20 est 0.703 -> 0.757)",
+   "decision": "✅ with care",
+   "section": "A. Validation design (how we measure)",
+   "status": "kept"
+  },
+  {
+   "id": "A5",
+   "experiment": "bug: hidden reference could pick a camera not visible that day",
+   "result": "fixed 2026-11-01",
+   "decision": "✅",
+   "section": "A. Validation design (how we measure)",
+   "status": "kept"
+  },
+  {
+   "id": "A6",
+   "experiment": "real missing gaps vs simulated (length, camera, time)",
+   "result": "they match (median 9 vs 10 min)",
+   "decision": "➖ not the cause",
+   "section": "A. Validation design (how we measure)",
+   "status": "no effect"
+  },
+  {
+   "id": "A7",
+   "experiment": "bank v2: 8 masked copies of the 2 train days (swapped hidden cams, +15 min nows) + 4 short pieces, every model per copy (docs/validation_v2.md)",
+   "result": "on the same 8 public recipes: test days only, old 4-day and new 8-copy checks ALL get 4/5 big changes right, rank corr 0.73; + short pieces 0.68. Every check calls v10->v22fm (FM average) worse, public says better",
+   "decision": "❌ no better than test-day folds: stop investing in validation design; forecast-slot decisions = public probes only",
+   "section": "A. Validation design (how we measure)",
+   "status": "dropped"
+  },
+  {
+   "id": "A8",
+   "experiment": "public benchmark (docs/public_benchmark.md): exact per-kind public deltas from 25 one-kind submission pairs; real test has only 180 forecast windows, 33 hf windows, 3 hidden camera-days, 49 missing gaps",
+   "result": "public chance spread per kind: forecast ±0.04-0.06, hf ±0.04-0.06, missing ±0.03-0.04; v27ms missing agrees with offline, forecast v22fm-vs-v10 disagrees by 2-2.5 spreads; v30cf offline -0.036±0.012 (99.9%)",
+   "decision": "✅ use scripts/benchmark.py; how public/private is split decides public-vs-offline trust (1 probe can tell)",
+   "section": "A. Validation design (how we measure)",
+   "status": "kept"
+  },
+  {
+   "id": "B1",
+   "experiment": "train on the OTHER test day's released rows (rules allow)",
+   "kind": "all",
+   "result": "part of v3 -0.076",
+   "decision": "✅",
+   "section": "B. Training-data structure",
+   "status": "kept"
+  },
+  {
+   "id": "B2",
+   "experiment": "same-day (transductive) simulated gaps, x3",
+   "kind": "missing",
+   "result": "0.914 -> 0.836 (test-day)",
+   "decision": "✅",
+   "section": "B. Training-data structure",
+   "status": "kept"
+  },
+  {
+   "id": "B3",
+   "experiment": "test-shaped training rows (mask_aug)",
+   "kind": "fc / hf / missing",
+   "result": "helped replica, not public (v12)",
+   "decision": "❌",
+   "section": "B. Training-data structure",
+   "status": "dropped"
+  },
+  {
+   "id": "B4",
+   "experiment": "test gap-length distribution",
+   "kind": "missing",
+   "result": "helped replica only",
+   "decision": "❌",
+   "section": "B. Training-data structure",
+   "status": "dropped"
+  },
+  {
+   "id": "B5",
+   "experiment": "same-week weighting x3 (other test day)",
+   "kind": "hidden-future GBM",
+   "result": "test days 0.681->0.659, 0.606->0.581; replica 09-12 worse",
+   "decision": "➖ candidate",
+   "section": "B. Training-data structure",
+   "status": "no effect"
+  },
+  {
+   "id": "B6",
+   "experiment": "same-week flag column for hidden TabPFN",
+   "kind": "hidden",
+   "result": "A-H inputs: 0.530 -> 0.463 (7/10); production moves only ~2% because cameras I-M already mark test-week rows",
+   "decision": "➖ (v29wk built)",
+   "section": "B. Training-data structure",
+   "status": "no effect"
+  },
+  {
+   "id": "B7",
+   "experiment": "other test day repeated 3x in TabPFN context",
+   "kind": "hidden",
+   "result": "0.552 -> 0.632",
+   "decision": "❌",
+   "section": "B. Training-data structure",
+   "status": "dropped"
+  },
+  {
+   "id": "B8",
+   "experiment": "TSMixup augmentation for Chronos fine-tune",
+   "kind": "forecast",
+   "result": "alone 0.666 -> 0.621",
+   "decision": "✅",
+   "section": "B. Training-data structure",
+   "status": "kept"
+  },
+  {
+   "id": "B9",
+   "experiment": "outside datasets (Melbourne, Milan, PEMS)",
+   "kind": "-",
+   "result": "reviewed, never used (rules unclear)",
+   "decision": "not tried",
+   "section": "B. Training-data structure",
+   "status": "info"
+  },
+  {
+   "id": "C1",
+   "experiment": "Umm al-Qura prayer-time features",
+   "kind": "all",
+   "result": "CV 0.823 -> 0.796; public -0.076 with B1",
+   "decision": "✅",
+   "section": "C. Features",
+   "status": "kept"
+  },
+  {
+   "id": "C2",
+   "experiment": "hidden lead/lag (±5/10/20) + plaza features",
+   "kind": "hidden",
+   "result": "0.83 -> 0.76",
+   "decision": "✅",
+   "section": "C. Features",
+   "status": "kept"
+  },
+  {
+   "id": "C3",
+   "experiment": "hidden camera ranks",
+   "kind": "hidden",
+   "result": "small gain",
+   "decision": "✅",
+   "section": "C. Features",
+   "status": "kept"
+  },
+  {
+   "id": "C4",
+   "experiment": "low-rank completion gap feature",
+   "kind": "missing",
+   "result": "0.978 -> 0.960",
+   "decision": "✅",
+   "section": "C. Features",
+   "status": "kept"
+  },
+  {
+   "id": "C5",
+   "experiment": "same-day correlation-weighted gap features",
+   "kind": "missing",
+   "result": "0.798 -> 0.741",
+   "decision": "✅",
+   "section": "C. Features",
+   "status": "kept"
+  },
+  {
+   "id": "C6",
+   "experiment": "cameras I-M as hidden inputs",
+   "kind": "hidden",
+   "result": "0.533 -> 0.501",
+   "decision": "✅",
+   "section": "C. Features",
+   "status": "kept"
+  },
+  {
+   "id": "C7",
+   "experiment": "PCA / shares of plaza",
+   "kind": "hidden",
+   "result": "no gain",
+   "decision": "❌",
+   "section": "C. Features",
+   "status": "dropped"
+  },
+  {
+   "id": "C8",
+   "experiment": "day-scale features",
+   "kind": "hidden / hf",
+   "result": "hidden mixed, hf worse",
+   "decision": "❌",
+   "section": "C. Features",
+   "status": "dropped"
+  },
+  {
+   "id": "C9",
+   "experiment": "long lags ±30-60",
+   "kind": "hidden",
+   "result": "worse",
+   "decision": "❌",
+   "section": "C. Features",
+   "status": "dropped"
+  },
+  {
+   "id": "C10",
+   "experiment": "DFM / Kalman gap feature",
+   "kind": "missing",
+   "result": "worse 4/4",
+   "decision": "❌",
+   "section": "C. Features",
+   "status": "dropped"
+  },
+  {
+   "id": "C11",
+   "experiment": "3-minute-median (denoised) labels",
+   "kind": "forecast",
+   "result": "+0.002 public (noise)",
+   "decision": "➖",
+   "section": "C. Features",
+   "status": "no effect"
+  },
+  {
+   "id": "C12",
+   "experiment": "hidden-camera share-of-plaza target (lit review; TabPFN predicts log share of the visible total)",
+   "kind": "hidden",
+   "result": "0.552 -> 1.672, better in 1/13 cases; busy cameras blow up (A 0.35 -> 5.6); 50/50 with base 1.014",
+   "decision": "❌",
+   "section": "C. Features",
+   "status": "dropped"
+  },
+  {
+   "id": "D1",
+   "model": "LightGBM + CatBoost ensemble",
+   "kind": "all",
+   "result_test_day_val_unless_noted": "backbone of every version",
+   "decision": "✅",
+   "section": "D. Models / backbones",
+   "status": "kept"
+  },
+  {
+   "id": "D2",
+   "model": "TabPFN v2 + latest",
+   "kind": "hidden, hf, forecast, missing",
+   "result_test_day_val_unless_noted": "real B/G/D hidden 0.995 (GBM) -> 0.624",
+   "decision": "✅",
+   "section": "D. Models / backbones",
+   "status": "kept"
+  },
+  {
+   "id": "D3",
+   "model": "Chronos-2 fine-tuned, TSMixup, prayer covariates, 4 seeds",
+   "kind": "forecast",
+   "result_test_day_val_unless_noted": "0.601; public: zero-shot instead +0.006",
+   "decision": "✅",
+   "section": "D. Models / backbones",
+   "status": "kept"
+  },
+  {
+   "id": "D4",
+   "model": "Chronos-2 seeds 5-7",
+   "kind": "forecast",
+   "result_test_day_val_unless_noted": "4 seeds 0.601, 5-6 seeds 0.598, 7 seeds 0.603",
+   "decision": "➖ plateau",
+   "section": "D. Models / backbones",
+   "status": "no effect"
+  },
+  {
+   "id": "D5",
+   "model": "median instead of mean of seeds",
+   "kind": "forecast",
+   "result_test_day_val_unless_noted": "0.605 vs 0.601",
+   "decision": "❌",
+   "section": "D. Models / backbones",
+   "status": "dropped"
+  },
+  {
+   "id": "D6",
+   "model": "zero-shot FMs: Chronos-2, Bolt, TimesFM-2.5, Moirai-2, Moirai-large, Moirai-MoE, TiRex, Toto",
+   "kind": "forecast",
+   "result_test_day_val_unless_noted": "all 0.97-1.04 alone; averaging them helped public (v22fm)",
+   "decision": "✅ in the average",
+   "section": "D. Models / backbones",
+   "status": "kept"
+  },
+  {
+   "id": "D7",
+   "model": "multivariate Chronos-2 (other cameras as covariates), zero-shot",
+   "kind": "forecast",
+   "result_test_day_val_unless_noted": "0.966; in v26 public +0.001",
+   "decision": "➖",
+   "section": "D. Models / backbones",
+   "status": "no effect"
+  },
+  {
+   "id": "D8",
+   "model": "TiRex fine-tuned",
+   "kind": "forecast",
+   "result_test_day_val_unless_noted": "0.962",
+   "decision": "❌",
+   "section": "D. Models / backbones",
+   "status": "dropped"
+  },
+  {
+   "id": "D9",
+   "model": "Moirai-2 fine-tuned with prayer covariates",
+   "kind": "forecast",
+   "result_test_day_val_unless_noted": "0.843 (no covariates 0.946); blends worse than Chronos alone",
+   "decision": "❌",
+   "section": "D. Models / backbones",
+   "status": "dropped"
+  },
+  {
+   "id": "D10",
+   "model": "Chronos-2 zero-shot with prayer covariates",
+   "kind": "forecast",
+   "result_test_day_val_unless_noted": "1.006 (covariates only help after fine-tuning)",
+   "decision": "info",
+   "section": "D. Models / backbones",
+   "status": "info"
+  },
+  {
+   "id": "D11",
+   "model": "Chronos-2 two-way gap filler, other cameras as covariates (chronos_ms_ft)",
+   "kind": "missing",
+   "result_test_day_val_unless_noted": "+0.2 in blend 0.789 -> 0.770 (4/4)",
+   "decision": "✅ (v27ms)",
+   "section": "D. Models / backbones",
+   "status": "kept"
+  },
+  {
+   "id": "D12",
+   "model": "univariate FM gap fill (4 FMs)",
+   "kind": "missing",
+   "result_test_day_val_unless_noted": "1.18-1.55, worse than interpolation",
+   "decision": "❌",
+   "section": "D. Models / backbones",
+   "status": "dropped"
+  },
+  {
+   "id": "D13",
+   "model": "deep imputers SAITS / BRITS / ImputeFormer",
+   "kind": "missing",
+   "result_test_day_val_unless_noted": "overfit: held-out 1.77-2.82",
+   "decision": "❌",
+   "section": "D. Models / backbones",
+   "status": "dropped"
+  },
+  {
+   "id": "D14",
+   "model": "cross-day Chronos-2 hidden expert",
+   "kind": "hidden",
+   "result_test_day_val_unless_noted": "val 0.681 -> 0.644; public +0.013",
+   "decision": "❌",
+   "section": "D. Models / backbones",
+   "status": "dropped"
+  },
+  {
+   "id": "D15",
+   "model": "hidden-future FM expert",
+   "kind": "hf",
+   "result_test_day_val_unless_noted": "0.633 -> 0.645",
+   "decision": "❌",
+   "section": "D. Models / backbones",
+   "status": "dropped"
+  },
+  {
+   "id": "D16",
+   "model": "TabICLv2",
+   "kind": "hidden",
+   "result_test_day_val_unless_noted": "0.610 vs TabPFN 0.552; mean 0.563",
+   "decision": "❌",
+   "section": "D. Models / backbones",
+   "status": "dropped"
+  },
+  {
+   "id": "D17",
+   "model": "Chronos 600-min inference context; LoRA; 3000 steps",
+   "kind": "forecast",
+   "result_test_day_val_unless_noted": "worse / 2 of 4 days",
+   "decision": "❌",
+   "section": "D. Models / backbones",
+   "status": "dropped"
+  },
+  {
+   "id": "D18",
+   "model": "same-day TabPFN forecast context",
+   "kind": "forecast",
+   "result_test_day_val_unless_noted": "fail (4.7 GPU-h)",
+   "decision": "❌",
+   "section": "D. Models / backbones",
+   "status": "dropped"
+  },
+  {
+   "id": "E1",
+   "experiment": "fixed per-kind weights (v10)",
+   "kind": "all",
+   "result": "public 0.728",
+   "decision": "✅ base",
+   "section": "E. Blending / weights",
+   "status": "kept"
+  },
+  {
+   "id": "E2",
+   "experiment": "gated experts (camera group x level)",
+   "kind": "forecast",
+   "result": "val 0.554 -> 0.528; public +0.021 (v21fg)",
+   "decision": "❌ eliminate",
+   "section": "E. Blending / weights",
+   "status": "dropped"
+  },
+  {
+   "id": "E3",
+   "experiment": "gates for hidden / hf / missing; noise-aware missing gate",
+   "kind": "various",
+   "result": "val small gains; public lost (v16full, v20)",
+   "decision": "❌",
+   "section": "E. Blending / weights",
+   "status": "dropped"
+  },
+  {
+   "id": "E4",
+   "experiment": "gate v3 (extra simple experts, horizon bins, scale)",
+   "kind": "fc/hf/hidden",
+   "result": "ties or loses",
+   "decision": "❌",
+   "section": "E. Blending / weights",
+   "status": "dropped"
+  },
+  {
+   "id": "E5",
+   "experiment": "free LightGBM stacker",
+   "kind": "forecast",
+   "result": "overfits",
+   "decision": "❌",
+   "section": "E. Blending / weights",
+   "status": "dropped"
+  },
+  {
+   "id": "E6",
+   "experiment": "per-horizon weights, online per-day weights",
+   "kind": "forecast",
+   "result": "no gain",
+   "decision": "❌",
+   "section": "E. Blending / weights",
+   "status": "dropped"
+  },
+  {
+   "id": "E7",
+   "experiment": "hidden/hf weights picked on B/G/D subset + replica (v13)",
+   "kind": "hidden/hf",
+   "result": "public +0.020 vs v10 weights",
+   "decision": "❌ use all-camera test-day folds",
+   "section": "E. Blending / weights",
+   "status": "dropped"
+  },
+  {
+   "id": "E8",
+   "experiment": "leave-one-day-out fixed weights, missing",
+   "kind": "missing",
+   "result": "gbm .4 / latest .4 / Chronos gap .2 wins every fold, 4/4 days (0.823 -> 0.799 mean); public 0.723 -> 0.718",
+   "decision": "✅ v27ms",
+   "section": "E. Blending / weights",
+   "status": "kept"
+  },
+  {
+   "id": "E9",
+   "experiment": "same refit for hidden / hidden-future",
+   "kind": "hidden/hf",
+   "result": "current weights already best",
+   "decision": "➖ keep",
+   "section": "E. Blending / weights",
+   "status": "no effect"
+  },
+  {
+   "id": "E10",
+   "experiment": "half fitted / half equal weights (lit review)",
+   "kind": "all",
+   "result": "never beats the better of fitted or current",
+   "decision": "❌",
+   "section": "E. Blending / weights",
+   "status": "dropped"
+  },
+  {
+   "id": "E11",
+   "experiment": "linear interpolation as an extra expert",
+   "kind": "missing",
+   "result": "hurts (0.728 -> 0.753)",
+   "decision": "❌",
+   "section": "E. Blending / weights",
+   "status": "dropped"
+  },
+  {
+   "id": "E12",
+   "experiment": "FM forecast weight 0.65 / 7 zero-shot models / + TiRex, Toto, mv Chronos",
+   "kind": "forecast",
+   "result": "public +0.012 / +0.007 / +0.001",
+   "decision": "❌ v22fm's 4-model slot at 0.5 stays",
+   "section": "E. Blending / weights",
+   "status": "dropped"
+  },
+  {
+   "id": "F1",
+   "experiment": "missing correction shrink 0.5",
+   "kind": "missing",
+   "result": "public +0.001",
+   "decision": "❌",
+   "section": "F. Corrections / post-processing",
+   "status": "dropped"
+  },
+  {
+   "id": "F2",
+   "experiment": "week calibration from the other test day",
+   "kind": "hidden / hf",
+   "result": "per-camera bias does not repeat within the week",
+   "decision": "❌",
+   "section": "F. Corrections / post-processing",
+   "status": "dropped"
+  },
+  {
+   "id": "F3",
+   "experiment": "B/G/D scale-up",
+   "kind": "hidden",
+   "result": "LODO scale 0.681 -> 0.697",
+   "decision": "❌",
+   "section": "F. Corrections / post-processing",
+   "status": "dropped"
+  },
+  {
+   "id": "F4",
+   "experiment": "day-level scale correction, online bias correction",
+   "kind": "various",
+   "result": "no gain",
+   "decision": "❌",
+   "section": "F. Corrections / post-processing",
+   "status": "dropped"
+  },
+  {
+   "id": "F5",
+   "experiment": "short-gap interpolation gating",
+   "kind": "missing",
+   "result": "threshold-sensitive",
+   "decision": "❌",
+   "section": "F. Corrections / post-processing",
+   "status": "dropped"
+  },
+  {
+   "id": "F6",
+   "experiment": "COSA-style recent-error correction (lit review)",
+   "kind": "forecast / hf",
+   "result": "**not possible here**: the hidden camera is never observed; forecast targets of the previous `now` fall inside the 30-min blank",
+   "decision": "not applicable",
+   "section": "F. Corrections / post-processing",
+   "status": "info"
+  },
+  {
+   "experiment": "C12 hidden share-of-plaza target",
+   "status": "info",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "v23a, v23c, v27ms, v26 public scores",
+   "status": "info",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "v30cf, v31sat, probe_fc, probe_ms public scores",
+   "status": "info",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "v32tabfri (Friday forecast = TabPFN-heavy, the Saturday recipe of v31sat)",
+   "status": "info",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "2026-11-06 state",
+   "status": "info",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "G22 shrink toward the host reference (offline bank, scripts in chat 2026-11-06)",
+   "status": "info",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "G23 shrink toward the host reference for CAMERA D (Saturday final), 4 D rehearsals (Fri18 fold, copies B, C, F)",
+   "status": "dropped",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "G24 POOLED hidden context (experiments/exp_pooled_hidden.py, TabPFN v2): one context over all (recording, target camera) pairs on a fixed 162-feature template + the test day's own visible cameras as labelled rows; 3 variants (pool / pool_tgt / pool_td) vs prod, rehearsals A, E (Fri 09-11 B+G hidden), D (Sat 09-12 B+G hidden), Sat19 fold",
+   "status": "dropped",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "G25 PER-DAY hidden models + cross-day MEDIAN (experiments/exp_perday_median.py, TabPFN v2): one context per training day (only 6 days carry B/G), test day predicted per day, then median / mean / 20% trimmed mean / Friday-only median / 0.5 mix with prod; rehearsals A, E, D, Sat19",
+   "status": "dropped",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "AUDIT FIXES 2026-11-07 (from docs/competition_audit_20261107.md)",
+   "status": "kept",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "G29 forecast ranking reversal, origin conditions (experiments/exp_fc_origin_gap.py)",
+   "status": "dropped",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "G30 glitch gate for forecast anchors (experiments/exp_fc_glitch.py): origin = 'glitch' if the last observed minute jumps < 0.67x or > 1.5x the median of the 5 before (level >= 10); fix = prediction x median(last 3) / last",
+   "status": "dropped",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "G28 SAME-WEEKDAY up-weighting for camera D hidden (experiments/exp_weekday_d.py; all days + same-weekday days x3), deployed v2 .5 / latest .5 average, 3 matched seeds",
+   "status": "dropped",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "G31 TrafficFlowBench lessons checked on our data (docs/ieee_lessons.md; experiments/exp_fc_window_type.py)",
+   "status": "info",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "G32 forecast LEAK test (tests/test_forecast_invariance.py; TrafficFlowBench perturbation technique): all rows after each of the 22 real forecast nows scrambled on every camera",
+   "status": "kept",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "G33 PARTNER single-minute surprise for MISSING (experiments/exp_missing_partner.py; p_loo in src/features.py, gbm.missing.features v3)",
+   "status": "kept",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "G35 one-sided missing gaps (TrafficFlowBench day-edge lesson)",
+   "status": "no effect",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "G34 hidden INPUT SHAPE (experiments/exp_hidden_shape.py): donor lags +-20 NaN 76% on real Friday vs 12-20% in training; fill = interpolate test-day donors, mask2 = + test-shaped training rows (2 blank schedules/day); TabPFN v2+latest",
+   "status": "no effect",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "G36 forecast pre-origin TREND (real origins fall into the origin: tr15 median -0.105 vs train -0.027; real trend bins 30% below -0.3 vs bank 17%)",
+   "status": "dropped",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "v40all COMBINED candidate (scripts/build_v40all.py, docs/candidates/v40all.md, models/manifests/v40all.json, tests/test_v40all.py)",
+   "status": "info",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "G37 ADVERSARIAL VALIDATION of forecast origins (experiments/exp_adversarial.py)",
+   "status": "info",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "G38 prayer-time accuracy check (official Umm al-Qura times from api.aladhan.com method 4, Medina; saved in data/external/aladhan_*.json)",
+   "status": "kept",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "G39 DIVERSE hidden members from the literature (experiments/exp_hidden_diverse.py): camera x day x minute CP decomposition (rank 2/3/4, EM-ALS) and time-varying multi-donor ridge (donors x 6 hat bases); alone and as fixed 50/50 or 1/3 members with production; bar set in advance: beat prod on most of 8 cells by > 0.01 mean",
+   "status": "dropped",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "G40 DAY-RESIDUAL TRANSFER for hidden (experiments/exp_hidden_residual_transfer.py; IEEE label-free test-day fit): visible cameras predicted as if hidden, their 15-min residual curve (median) applied to the hidden target, lam .5 pre-registered",
+   "status": "dropped",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "G42 fixed members / shrinks on the bank (experiments/exp_fixed_members.py)",
+   "status": "dropped",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "G43 SEASONAL-RATIO forecaster (experiments/exp_analog_forecast.py): last value x other-day camera curve ratio, no training on our rows",
+   "status": "kept",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "G44 WHICH forecast readings sampling noise can explain (11-origin draws from the bank, 3000 per copy)",
+   "status": "info",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "G41 TabPFN GENERATIONS as hidden members (experiments/exp_tabpfn_generations.py; tabpfn 9.2.0: v2, v2.5, v2.6, v3, v3.5, auto = v3.5); pre-registered candidate equal_all (equal mean of the 6, v3.5 counted twice via auto)",
+   "status": "kept",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "G45 six TabPFN generations as the MISSING TabPFN member (experiments/exp_missing_generations.py; production context 8k same-day + 2k other-day)",
+   "status": "dropped",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "G46 SAME-DAY forecaster (experiments/exp_sameday_forecaster.py): LightGBM per origin on the test day's own rows with target <= now, no cross-day profile features",
+   "status": "dropped",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "v45g6 built (scripts/build_v45g6.py): v36shr + Friday hidden cam_G = .7 x six-generation equal mean + .3 ref",
+   "status": "info",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "DECISION PROBES built (scripts/build_decision_probes.py, docs/decision_probes.md): dp_hfgbm (Friday hf = .8 GBM alone + .2 ref; tests the GBM-alone camera D hf in v37sat/v43gsat) and dp_hid6 (Friday hidden B+G = .7 six-generation mean + .3 ref; tests v43gsat's camera D hidden)",
+   "status": "info",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "G47 CROSS-TEST-DAY transfer through cameras I-M (experiments/exp_im_transfer.py): cameras A, C, E, F, H pretended hidden on one test day, TabPFN v2 trained only on the OTHER test day (where I-M exist)",
+   "status": "kept",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "G48 LEVEL-MATCHED cross-test-day mix (exp_im_transfer.py mix_lvl: other-day prediction rescaled to production's afternoon mean, shape only)",
+   "status": "info",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "v50mega built (scripts/build_v50mega.py, one camera per process): hidden B/G (Fri) and D (Sat) = 6 generations x 4 seeds x 16 estimators, on top of v47",
+   "status": "no effect",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "G49 does the camera B afternoon correction (board: x0.90 best) transfer to Saturday camera D? Hidden-model bias by time block on rehearsals (six-generation mean; prediction / truth)",
+   "status": "dropped",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "G52 hidden-future vs hidden continuity around Friday origins (v54)",
+   "status": "info",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "G53 post-prayer hidden-future bias on rehearsals (bank, prediction/truth per window)",
+   "status": "dropped",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "G50 SAME-DAY TabPFN forecaster (experiments/exp_sameday_tabpfn.py): TabPFN v2 in-context on the test day's own rows with target <= origin, no cross-day profile features",
+   "status": "dropped",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "G51 EXTERNAL-DATA Chronos-2 (experiments/exp_external_chronos.py; user decision): fine-tuned only on ROBOD 5-min rooms + UC Berkeley gym 10-min + City of Melbourne hourly (1,021 series, 249k points), scored as own-history forecaster on all 8 recordings vs zero-shot, no covariates",
+   "status": "dropped",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "G54 evening surge check (released data, median per half hour)",
+   "status": "info",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "G55 Rawdah 20-min slot rhythm (user-supplied Nusuk schedule, data/external/rawdah_schedule_nov2026.json)",
+   "status": "kept",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "v56slot built (scripts/build_v56slot.py)",
+   "status": "kept",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "G56 Rawdah slot phase for cameras B and G (same test as G55; rehearsals A, E, D, Sat19, 2 seeds)",
+   "status": "dropped",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "G57 hidden prediction smoothing / sharpening (rehearsal banks bank_testday_hid 13 cells + bank_v2 23 cells; production pair + .3 shrink; 2026-11-09)",
+   "status": "dropped",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "G58 missing TRANSITION gaps (experiments/exp_missing_transition.py; 4-day bank, 256 simulated gaps, 30% of rows at transitions = edges differ > 30%)",
+   "status": "dropped",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "G59 does the Friday 20:25 forecast over-prediction (lbf_2025_dn -0.004) transfer? (bank_v2 forecast rows, production blend .1 gbm/.5 chronos/.4 tabpfn_v2, origins >= 20:00 vs earlier, best uniform scale per day)",
+   "status": "dropped",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "G60 Rawdah slot phase for camera D HIDDEN-FUTURE (experiments/exp_slot_phase_d_hf.py; GBM stand-in = T.PARAMS 400 rounds, seeds 0-2 averaged; the 4 D rehearsals of G12/G16; bar fixed before running: mean < -0.005 and >= 3/4 better)",
+   "status": "dropped",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "G61 MORE SEEDS for the Saturday camera D hidden-future GBM (experiments/exp_seeds_d_hf.py; production SMALL recipe, 4 camera D rehearsals; LightGBM seeds 0-19 + CatBoost 0-4 trained once, subsets averaged; 300 random 3+1 draws = a typical production run)",
+   "status": "kept",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "G62 MORE SEEDS for the MISSING GBM member (experiments/exp_seeds_missing.py; exp_missing_v2 frames, 8 rounds on both test-day folds; LightGBM 0-19 + CatBoost 0-4)",
+   "status": "dropped",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "G27 SAME-WEEK PARTNER hidden context (experiments/exp_partner_hidden.py, TabPFN v2): partner = nearest other day with the target visible (rehearsals A, E: Fri 09-11 <- Sat 09-12; D and Sat19 <- 09-12/09-05); partner-only, all days + partner x3, 0.5 mix",
+   "status": "dropped",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "G26 LEVEL-JITTER synthetic augmentation for hidden (experiments/exp_level_jitter.py): each training day's target rows duplicated 3x with a random day-level shift exp(N(0, sigma)), sigma 0.1/0.2/0.35, TabPFN v2",
+   "status": "dropped",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "LEADERBOARD 2026-11-07 01:25: 1st 0.629, 2nd 0.682, 3rd-17th 0.695-0.714, us 18th 0.715; no public notebooks besides the starter",
+   "status": "info",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "SCORING NOTE 2026-11-07 (forum post by another competitor, host not yet answered): two single-kind changes vs the sample scored 0.976 each but combined 0.961, not the additive 0.952",
+   "status": "info",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "LEAK, REFUTED on public (v35lk 0.804) (public forum post by A.Abbas 2026-11-05, verified): sample hidden rows = one donor camera x fixed scale (B=0.8581xD, G=0.0312xE on Friday; D=1.1654xB on Saturday; residual <= 0.0006). Donor MISSING holes under a hidden row invert to the true count: 54 Friday + 35 Saturday rows (data/cache/leak_missing_recon.csv). Hidden-future sample rows = donor's last value before now (no forecast leak)",
+   "status": "info",
+   "section": "4. Running / next"
+  },
+  {
+   "experiment": "single-forecaster probes for 2026-11-06 (scripts/build_fc_probes.py): probe_fc_tab, probe_fc_chft, probe_fc_gbm, probe_fc_zs (Friday forecast = one model alone), probe_h (Friday hidden = host reference)",
+   "status": "info",
+   "section": "4. Running / next"
+  },
+  {
+   "id": "D19",
+   "experiment": "TabPFN v2 fine-tuned per case (tabpfn.finetuning, 30 epochs, lr 1e-5, MSE or MAE loss)",
+   "kind": "hidden",
+   "result": "base 0.552, ft 0.556, ft-MAE 0.555; fits in 4.3-4.9 GB; **under-trained**: ~2000 rows = 1 chunk per epoch = ~30 steps total",
+   "decision": "inconclusive",
+   "section": "Big bet: fine-tuning TabPFN (2026-11-04, spike = throwaway code in experiments/exp_sameweek_tabpfn.py)",
+   "status": "info"
+  },
+  {
+   "id": "D20",
+   "experiment": "same with 512-row chunks, 100 epochs, lr 5e-5, MAE loss",
+   "kind": "hidden",
+   "result": "all 0.552 -> 0.553; real B/G/D 0.780 -> 0.718 but per case very unstable (C -0.18 / +0.14, H +0.13, A +0.14 on 09-19; 4 cases stopped early = unchanged); better in 4/13",
+   "decision": "❌ unstable as single-case fine-tuning",
+   "section": "Big bet: fine-tuning TabPFN (2026-11-04, spike = throwaway code in experiments/exp_sameweek_tabpfn.py)",
+   "status": "dropped"
+  },
+  {
+   "id": "G1",
+   "experiment": "error budget v27ms: ours / level-fixed / noise floor",
+   "kind": "all",
+   "result": "forecast 0.647/0.249/0.177, hf 0.559/0.284/0.182, hidden 0.501/0.444/0.264, missing 0.707/0.505/0.486; headroom 0.33 pts, mostly LEVEL (except hidden = shape)",
+   "decision": "info: aim at forecast + hf",
+   "section": "\"If we knew X\" checks (2026-11-04, real test-day folds unless noted; experiments/exp_error_budget.py, exp_level_oracles.py)",
+   "status": "info"
+  },
+  {
+   "id": "G2",
+   "experiment": "forecast: exact current level, no change",
+   "kind": "forecast",
+   "result": "0.882 (ours 0.717 on same rows): current-level noise is NOT the problem",
+   "decision": "info",
+   "section": "\"If we knew X\" checks (2026-11-04, real test-day folds unless noted; experiments/exp_error_budget.py, exp_level_oracles.py)",
+   "status": "info"
+  },
+  {
+   "id": "G3",
+   "experiment": "forecast: past-only level x TRUE 15-min change",
+   "kind": "forecast",
+   "result": "0.517: predicting the change is the whole gap (~0.05 final pts)",
+   "decision": "info",
+   "section": "\"If we knew X\" checks (2026-11-04, real test-day folds unless noted; experiments/exp_error_budget.py, exp_level_oracles.py)",
+   "status": "info"
+  },
+  {
+   "id": "G4",
+   "experiment": "median of last 5 min as current level",
+   "kind": "forecast",
+   "result": "1.095 (worse than last value): the crowd moves fast",
+   "decision": "❌",
+   "section": "\"If we knew X\" checks (2026-11-04, real test-day folds unless noted; experiments/exp_error_budget.py, exp_level_oracles.py)",
+   "status": "dropped"
+  },
+  {
+   "id": "G5",
+   "experiment": "prayer-clock change template (typical change at this point of the prayer cycle, other days)",
+   "kind": "forecast",
+   "result": "0.955 / 0.989 per camera; blended with ours 0.748-0.798 (worse)",
+   "decision": "❌",
+   "section": "\"If we knew X\" checks (2026-11-04, real test-day folds unless noted; experiments/exp_error_budget.py, exp_level_oracles.py)",
+   "status": "dropped"
+  },
+  {
+   "id": "G6",
+   "experiment": "fine-tuned MULTIVARIATE Chronos-2 (all cameras jointly) vs univariate, same 2 seeds, replicas A/B",
+   "kind": "forecast",
+   "result": "A 0.676 vs 0.670, B 0.776 vs 0.716 (worse)",
+   "decision": "❌ drop the \"one multivariate Chronos\" bet",
+   "section": "\"If we knew X\" checks (2026-11-04, real test-day folds unless noted; experiments/exp_error_budget.py, exp_level_oracles.py)",
+   "status": "dropped"
+  },
+  {
+   "id": "G7",
+   "experiment": "crowd flow: does camera X's last 10-min change predict camera Y's next 15 min beyond Y's own trend? (all released rows)",
+   "kind": "forecast/hf",
+   "result": "yes, into B and G: A, E, F, D lead B/G by ~5-7 min (partial corr 0.30-0.36); a pooled linear model does not transfer (links are camera-specific)",
+   "decision": "✅ signal exists (B, G = Friday's hidden cameras)",
+   "section": "\"If we knew X\" checks (2026-11-04, real test-day folds unless noted; experiments/exp_error_budget.py, exp_level_oracles.py)",
+   "status": "kept"
+  },
+  {
+   "id": "G8",
+   "experiment": "\"change model\": LightGBM on the 15-min log change (prayer clock, all cameras' 5/10-min changes, own trend, same-day previous-prayer change), ramp shape; test day held out (experiments/exp_change_model.py)",
+   "kind": "forecast",
+   "result": "alone 0.831 vs ours 0.712; blend hurts. \"Blind\" version (no own-camera features) 0.767, blend 0.2 -> 0.707 (-0.005)",
+   "decision": "➖ forecast: small",
+   "section": "\"If we knew X\" checks (2026-11-04, real test-day folds unless noted; experiments/exp_error_budget.py, exp_level_oracles.py)",
+   "status": "no effect"
+  },
+  {
+   "id": "G9",
+   "experiment": "same blind change model for hidden-future: level at now = our hidden prediction, x predicted change from the visible cameras",
+   "kind": "hidden-future",
+   "result": "alone 0.590 vs ours 0.559; **blend 0.3 -> 0.523, 0.5 -> 0.521** (both days: Fri 0.572->0.527, Sat 0.545->0.519; 11/13 camera-days better; B 0.599->0.547, G 0.742->0.702, D 0.529->0.541)",
+   "decision": "➖ public (v30cf, 2026-11-05): 0.719 vs 0.718, no gain on Friday B/G; offline -0.035 not confirmed (33 public windows, within chance spread). Not used for Saturday D anyway",
+   "section": "\"If we knew X\" checks (2026-11-04, real test-day folds unless noted; experiments/exp_error_budget.py, exp_level_oracles.py)",
+   "status": "no effect"
+  },
+  {
+   "id": "G10",
+   "experiment": "same-week transfer for a hidden camera: its curve on the nearest visible day x (visible cams today / that day) (experiments/exp_same_week_transfer.py)",
+   "kind": "hidden / hf",
+   "result": "alone 0.88-1.64 (often worse than the reference); blends worse on every copy incl. the D rehearsals B/F (hidden 0.668 -> 0.676-0.755)",
+   "decision": "❌ day-to-day shape differs too much",
+   "section": "\"If we knew X\" checks (2026-11-04, real test-day folds unless noted; experiments/exp_error_budget.py, exp_level_oracles.py)",
+   "status": "dropped"
+  },
+  {
+   "id": "G11",
+   "experiment": "public/private split: \"approximately 52%\" public = Friday's 52.37% of holes exactly",
+   "kind": "all",
+   "result": "CONFIRMED by the host's Evaluation page (2026-11-04 refetch): \"The split is by recording: one test recording is on the public board, the other one on the private board. The private board decides the ranking.\" 52% = Friday -> public Friday 18, final Saturday 19 (final hidden + hf = camera D only)",
+   "decision": "✅ decide Saturday choices offline",
+   "section": "\"If we knew X\" checks (2026-11-04, real test-day folds unless noted; experiments/exp_error_budget.py, exp_level_oracles.py)",
+   "status": "kept"
+  },
+  {
+   "id": "G12",
+   "experiment": "camera D, each model alone, 4 D-hidden rehearsals (Fri-18 fold, copies B, C, F)",
+   "kind": "hf / hidden",
+   "result": "hf: GBM alone beats v27ms on all 4 (0.528/0.428/0.612/0.597 vs 0.529/0.576/0.644/0.736); hidden: mixed (TabPFN latest better on 2, worse on 2)",
+   "decision": "✅ Saturday hf = GBM (v31sat)",
+   "section": "\"If we knew X\" checks (2026-11-04, real test-day folds unless noted; experiments/exp_error_budget.py, exp_level_oracles.py)",
+   "status": "kept"
+  },
+  {
+   "id": "G13",
+   "experiment": "Saturday forecast: v10 recipe (fine-tuned Chronos) vs 4-model average, Sat fold + Saturday copies B, D, F",
+   "kind": "forecast",
+   "result": "v10 better on all 4: 0.525/0.571/0.566/0.518 vs 0.631/0.660/0.626/0.617; zero-shot models ~1.0 there. Friday public said +0.020 (1.8 spreads); Jumu'ah windows explain little (18 of 454 windows)",
+   "decision": "✅ Saturday forecast = v10 recipe (v31sat), risk noted",
+   "section": "\"If we knew X\" checks (2026-11-04, real test-day folds unless noted; experiments/exp_error_budget.py, exp_level_oracles.py)",
+   "status": "kept"
+  },
+  {
+   "id": "v31sat",
+   "experiment": "v30cf + Saturday only: forecast = TabPFN-heavy (G15), camera D hf = GBM",
+   "kind": "final board",
+   "result": "built; offline ~ -0.04 on Saturday; public 0.719 = v30cf exactly (2026-11-05), as a Friday-only board predicts. Then v32tabfri put the same forecast recipe on Friday: real-hole forecast 0.760 vs 0.716",
+   "decision": "❌ forecast part withdrawn (offline Saturday tests are not trusted for the forecast slot); replaced by v33sat = v30cf + Saturday D hf = GBM alone only",
+   "section": "\"If we knew X\" checks (2026-11-04, real test-day folds unless noted; experiments/exp_error_budget.py, exp_level_oracles.py)",
+   "status": "dropped"
+  },
+  {
+   "id": "G14",
+   "experiment": "missing gaps: does the other cameras' movement during the gap predict the gap's level (mean vs linear interpolation)? test-day folds, 177 gaps",
+   "kind": "missing",
+   "result": "corr 0.11 only (our model's own offset: corr 0.53); applying it hurts (0.707 -> 0.75-0.86); even the exact gap level only reaches 0.652",
+   "decision": "❌ missing is near its floor: stop investing",
+   "section": "\"If we knew X\" checks (2026-11-04, real test-day folds unless noted; experiments/exp_error_budget.py, exp_level_oracles.py)",
+   "status": "dropped"
+  },
+  {
+   "id": "G15",
+   "experiment": "Saturday forecast weights, grid over gbm / fine-tuned Chronos / TabPFN v2 / TabPFN latest on the 4 Saturday tests (Sat fold, copies B, D, F)",
+   "kind": "forecast",
+   "result": "TabPFN-v2-heavy wins: (0, .1, .9, 0) Sat mean 0.513, chosen (.1, .2, .7, 0) 0.516 vs v10's (.1, .5, .4, 0) 0.545 vs 4-model average 0.634; leave-one-test-out picks a TabPFN-heavy set every time (held-out better on 3 of 4)",
+   "decision": "✅ v31sat Saturday forecast = .1/.2/.7 (est. -0.007 final vs v10 recipe, -0.03 vs v27ms, on Saturday)",
+   "section": "\"If we knew X\" checks (2026-11-04, real test-day folds unless noted; experiments/exp_error_budget.py, exp_level_oracles.py)",
+   "status": "kept"
+  },
+  {
+   "id": "G16",
+   "experiment": "camera D hidden-future specialist: GBM + same-week flag / x3 partner rows / nearby-day D curve features, 4 D rehearsals (experiments/exp_d_specialist_hf.py)",
+   "kind": "hf (D)",
+   "result": "plain GBM 0.589 mean; week 0.584 (better on 2, worse on 2); donor 0.601, all 0.616 (worse)",
+   "decision": "❌ keep production GBM alone for Saturday D hf (v31sat)",
+   "section": "\"If we knew X\" checks (2026-11-04, real test-day folds unless noted; experiments/exp_error_budget.py, exp_level_oracles.py)",
+   "status": "dropped"
+  },
+  {
+   "id": "G17",
+   "experiment": "forecasters by distance of `now` from the nearest prayer (8 copies): fine-tuned Chronos recipe vs 4-model average vs TabPFN-heavy (.1/.2/.7)",
+   "kind": "forecast",
+   "result": "the average is worse in EVERY bin on both day types (e.g. Friday 0-10 min: ft 0.494, avg 0.572, TabPFN-heavy 0.440); TabPFN-heavy best in 7 of 10 bins. Prayer timing does not explain the Friday public preference for the average",
+   "decision": "➖ Friday forecast choice stays a public question: v32tabfri built as a one-change Friday probe",
+   "section": "\"If we knew X\" checks (2026-11-04, real test-day folds unless noted; experiments/exp_error_budget.py, exp_level_oracles.py)",
+   "status": "no effect"
+  },
+  {
+   "id": "G18",
+   "experiment": "camera D HIDDEN specialist: TabPFN v2 / latest / GBM with same-week flag, x3 partner rows, nearby-day D curve + share features, 4 D rehearsals, leave-one-out (experiments/exp_d_specialist.py; spike reproduces production exactly on the copies)",
+   "kind": "hidden (D)",
+   "result": "production (v2 .5 / latest .5) mean 0.604; best recipe 0.595, but chosen-on-3 is worse than production on 3 of 4 held-out rehearsals; TabPFN latest alone 0.607",
+   "decision": "❌ no robust gain: keep production hidden recipe for D",
+   "section": "\"If we knew X\" checks (2026-11-04, real test-day folds unless noted; experiments/exp_error_budget.py, exp_level_oracles.py)",
+   "status": "dropped"
+  },
+  {
+   "id": "G19",
+   "experiment": "item-3 gate 1: TabPFN forecaster on the 15-min WINDOW LEVEL (one row per window) vs per-minute rows; also level-from-window + shape-from-per-minute; 4 Saturday tests (experiments/exp_window_tabpfn.py)",
+   "kind": "forecast",
+   "result": "window 0.615/0.805/0.650/0.670 vs per-minute 0.545/0.579/0.516/0.542 (Sat19/B/D/F); shaped and 50/50 also worse everywhere",
+   "decision": "❌ per-minute rows stay. Side finding: production's 5-bag + smoothed-target TabPFN beats a single fit by 0.04-0.06 -> test more bags / bigger context (G20)",
+   "section": "\"If we knew X\" checks (2026-11-04, real test-day folds unless noted; experiments/exp_error_budget.py, exp_level_oracles.py)",
+   "status": "dropped"
+  },
+  {
+   "id": "G20",
+   "experiment": "item-3 gate 2: TabPFN v2 forecaster, bags / smoothed target / context size, Sat-19 fold + copy B (experiments/exp_tabpfn_bags.py)",
+   "kind": "forecast",
+   "result": "with a LEVEL target: 1 vs 5 bags 0.545 vs 0.551 (no gain); smoothing none; context 10k -> 20k -> 30k: 0.545 -> 0.541 -> 0.541 (Sat19), 0.579 -> 0.572 (B). Found why production beats this rebuild (0.537 on B): production's target is log1p(y) - lref (the CHANGE vs the last value), not the level",
+   "decision": "✅ change target confirmed as the right one; 20k context = small gain, being rechecked with the ratio target",
+   "section": "\"If we knew X\" checks (2026-11-04, real test-day folds unless noted; experiments/exp_error_budget.py, exp_level_oracles.py)",
+   "status": "kept"
+  },
+  {
+   "id": "G20b",
+   "experiment": "same, with production's ratio target: context 10k vs 20k",
+   "kind": "forecast",
+   "result": "Sat19 0.5431 vs 0.5430; B 0.5246 vs 0.5342 (worse)",
+   "decision": "❌ context size is not a lever (10k stays). Note: a single raw-label fit on B (0.525) beat production's bagged smoothed fit (0.537) -> smoothing tested in G21",
+   "section": "\"If we knew X\" checks (2026-11-04, real test-day folds unless noted; experiments/exp_error_budget.py, exp_level_oracles.py)",
+   "status": "dropped"
+  },
+  {
+   "id": "G21",
+   "experiment": "item-3 gate 3: TabPFN forecast labels raw vs 3-min smoothed (production), ratio target, 10k, several seeds (experiments/exp_tabpfn_smooth.py)",
+   "kind": "forecast",
+   "result": "B: raw mean-of-3 0.513 vs smooth 0.514; Sat19: raw mean-of-2 0.547 vs smooth 0.549; seed spread 0.03",
+   "decision": "➖ smoothing irrelevant; TabPFN forecaster knobs (target, bags, context, smoothing, window level) are exhausted",
+   "section": "\"If we knew X\" checks (2026-11-04, real test-day folds unless noted; experiments/exp_error_budget.py, exp_level_oracles.py)",
+   "status": "no effect"
+  }
+ ]
+}

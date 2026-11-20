@@ -1,0 +1,11 @@
+Sat19: train rows 72212 (5508 windows) from 7 recordings; test rows 4359/4359
+  Sat19  ratio y, 10k x1    0.5431 (210s)
+  Sat19  ratio y, 20k x1    0.5430 (907s)
+B: train rows 59185 (5162 windows) from 7 recordings; test rows 915/915
+  B      ratio y, 10k x1    0.5246 (960s)
+  B      ratio y, 20k x1    0.5342 (1105s)
+
+       bank (prod 5 bags)  ratio y, 10k x1  ratio y, 20k x1
+test                                                       
+Sat19              0.5402           0.5431           0.5430
+B                  0.5374           0.5246           0.5342

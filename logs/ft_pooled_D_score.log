@@ -1,0 +1,11 @@
+rehearsal  equal6  ft_pool  equal7_ft_pool  pool_plain  equal7_pool_plain         ft_info
+        B  0.6240   0.6363          0.6230      0.6798             0.6267 643s peak 9.3GB
+        F  0.6591   0.7049          0.6620      0.6818             0.6559 683s peak 9.3GB
+        C  0.5443   0.5625          0.5420      0.6103             0.5448 971s peak 9.3GB
+    Fri18  0.5049   0.5580          0.4956      0.5999             0.4956 571s peak 9.3GB
+equal6               0.5831
+ft_pool              0.6154
+equal7_ft_pool       0.5806
+pool_plain           0.6430
+equal7_pool_plain    0.5807
+VERDICT G68 equal7(ft_pool) vs six-gen equal -0.0024, better in 3/4 D cells -> FAIL (bar: < -0.01 and >= 3/4)

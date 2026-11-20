@@ -1,0 +1,10 @@
+A: pool rows 14055 (1184 from the test day, 2689 of the targets), truth rows 424
+  A     cam_B prod     0.8290  (102s)
+  A     cam_B jit0.1   1.2047  (102s)
+  A     cam_B jit0.2   1.2879  (102s)
+  A     cam_B jit0.35  1.5095  (102s)
+  A     cam_G prod     1.0032  (189s)
+  A     cam_G jit0.1   1.2072  (189s)
+  A     cam_G jit0.2   1.2305  (189s)
+  A     cam_G jit0.35  1.2593  (189s)
+E: pool rows 14256 (1385 from the test day, 2689 of the targets), truth rows 448

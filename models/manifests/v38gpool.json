@@ -1,0 +1,16 @@
+{
+ "name": "v38gpool",
+ "recipe": "Fri hidden cam_G = .7 pooled + .3 ref",
+ "parents": {
+  "v36shr": "1d13f1a098181ada",
+  "data/cache/v38gpool_friG.csv": "8bdae3d13ae572ea"
+ },
+ "existing_csv_sha": "5f46bbdd28ffc15b",
+ "rebuild_csv_sha": "5f46bbdd28ffc15b",
+ "max_abs_diff": 0.0,
+ "reproduced": true,
+ "rows_changed_vs_v27ms": {
+  "20260918_1100/hidden": 564,
+  "20260918_1100/hidden-future": 322
+ }
+}

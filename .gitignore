@@ -1,0 +1,56 @@
+# secrets — never commit
+.env
+.env.*
+.secrets/
+*.pem
+kaggle.json
+
+# local environments, tool state, caches
+.lib_*/
+.venv*/
+.omc/
+.superpowers/
+.pytest_cache/
+__pycache__/
+*.pyc
+catboost_info/
+progress/
+.gitignore.bak
+
+# competition data (organizer-owned; download from Kaggle) and large derived data
+data/raw/
+data/cache/
+data/preds/
+data/replica/
+data/pages_20261104/
+data/external/gym/
+data/external/melbourne/
+data/external/robod/
+docs/competition_pages*
+
+# model weights live on Hugging Face (FatimahEmadEldin/mda-crowdcount-weights)
+models/*
+!models/manifests/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.pkl
+*.npz
+*.parquet
+
+# third-party benchmark checkout (11 GB)
+research/
+
+# LaTeX build products
+docs/paper/*.aux
+docs/paper/*.log
+docs/paper/*.out
+docs/paper/*.fls
+docs/paper/*.fdb_latexmk
+docs/paper/*.blg
+docs/paper/*.synctex.gz
+
+# local machine notes
+logs/disk_*_sizes.txt

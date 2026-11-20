@@ -1,0 +1,14 @@
+B: pool rows 14247 (1445 from the test day, 1475 of the targets), truth rows 187
+{'mode': 'D', 'rehearsal': 'B', 'cam': 'cam_D', 'without': 0.624, 'with_ne': 0.6158, 'ne_alone': 0.9651, 'top_neighbours': 'cam_B cam_G cam_A'} (61s)
+F: pool rows 14437 (1635 from the test day, 1475 of the targets), truth rows 235
+{'mode': 'D', 'rehearsal': 'F', 'cam': 'cam_D', 'without': 0.6591, 'with_ne': 0.6584, 'ne_alone': 1.0552, 'top_neighbours': 'cam_B cam_G cam_A'} (138s)
+C: pool rows 14294 (1423 from the test day, 1473 of the targets), truth rows 202
+{'mode': 'D', 'rehearsal': 'C', 'cam': 'cam_D', 'without': 0.5443, 'with_ne': 0.5375, 'ne_alone': 1.0423, 'top_neighbours': 'cam_B cam_G cam_H'} (214s)
+Fri18: pool rows 17338 (1668 from the test day, 1826 of the targets), truth rows 241
+{'mode': 'D', 'rehearsal': 'Fri18', 'cam': 'cam_D', 'without': 0.5049, 'with_ne': 0.5071, 'ne_alone': 1.2358, 'top_neighbours': 'cam_A cam_F cam_H'} (260s)
+mode rehearsal   cam  without  with_ne  ne_alone    top_neighbours
+   D         B cam_D   0.6240   0.6158    0.9651 cam_B cam_G cam_A
+   D         F cam_D   0.6591   0.6584    1.0552 cam_B cam_G cam_A
+   D         C cam_D   0.5443   0.5375    1.0423 cam_B cam_G cam_H
+   D     Fri18 cam_D   0.5049   0.5071    1.2358 cam_A cam_F cam_H
+VERDICT G66 [D] with_ne vs without -0.0034, better in 3/4 cells -> FAIL (bar: < -0.01 and >= 3/4)

@@ -1,0 +1,27 @@
+B: pool rows 14247 (1445 from the test day, 1475 of the targets), truth rows 187
+  B     Sat prod     0.7201  (same-weekday rows 439 of 1475, 31s)
+  B     Sat wd_x2    0.6916  (same-weekday rows 439 of 1475, 31s)
+  B     Sat wd_x3    0.6696  (same-weekday rows 439 of 1475, 31s)
+  B     Sat wd_only  0.8492  (same-weekday rows 439 of 1475, 31s)
+F: pool rows 14437 (1635 from the test day, 1475 of the targets), truth rows 235
+  F     Sat prod     0.7157  (same-weekday rows 439 of 1475, 64s)
+  F     Sat wd_x2    0.7057  (same-weekday rows 439 of 1475, 64s)
+  F     Sat wd_x3    0.6911  (same-weekday rows 439 of 1475, 64s)
+  F     Sat wd_only  1.0350  (same-weekday rows 439 of 1475, 64s)
+C: pool rows 14294 (1423 from the test day, 1473 of the targets), truth rows 202
+  C     Fri prod     0.5698  (same-weekday rows 424 of 1473, 97s)
+  C     Fri wd_x2    0.5610  (same-weekday rows 424 of 1473, 97s)
+  C     Fri wd_x3    0.5905  (same-weekday rows 424 of 1473, 97s)
+  C     Fri wd_only  0.8313  (same-weekday rows 424 of 1473, 97s)
+Fri18: pool rows 17338 (1668 from the test day, 1826 of the targets), truth rows 241
+  Fri18 Fri prod     0.5447  (same-weekday rows 777 of 1826, 133s)
+  Fri18 Fri wd_x2    0.5820  (same-weekday rows 777 of 1826, 133s)
+  Fri18 Fri wd_x3    0.5889  (same-weekday rows 777 of 1826, 133s)
+  Fri18 Fri wd_only  0.5031  (same-weekday rows 777 of 1826, 133s)
+
+rehearsal      B      C      F  Fri18  sat_mean
+variant                                        
+wd_x3      0.670  0.590  0.691  0.589     0.680
+wd_x2      0.692  0.561  0.706  0.582     0.699
+prod       0.720  0.570  0.716  0.545     0.718
+wd_only    0.849  0.831  1.035  0.503     0.942

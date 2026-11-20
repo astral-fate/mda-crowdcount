@@ -1,0 +1,13 @@
+id,kind,idea,delta_vs_prod,cells_better,cells_total,source
+G61,hidden-future,10 LightGBM + 3 CatBoost seeds for camera D hf GBM,-0.004,3,4,ablation_log.md G61 (adopted; seed rule: better than a typical run)
+G63,hidden,LimiX-16M as a 7th hidden member,+0.008,4,12,saturday_scorecard.md (0.690 -> 0.698)
+G64,hidden,weighted (not equal) mean of six TabPFN generations,-0.002,2,4,ablation_log.md G64
+G65,hidden,peak/quiet calibration of camera D hidden,+0.006,2,4,ablation_log.md G65
+G66,hidden,neighbour-estimate input for camera D hidden,-0.003,3,4,ablation_log.md G66
+G67,hidden,seed bagging (5 seeds x six generations),-0.0003,0,4,ablation_log.md G67 (vs typical run)
+G68,hidden,pooled fine-tuned TabPFN v2 added to six-gen mean,-0.0024,3,4,ablation_log.md G68
+G69,forecast,bridge across the hole with after-hole released rows,+0.039,1,8,ablation_log.md G69
+G70,hidden-future,level anchor from the hidden model at now,+0.039,0,4,ablation_log.md G70
+G72,forecast,TimesFM-3 replacing TimesFM-2.5 in the zero-shot slot,-0.0008,4,8,ablation_log.md G72
+G73,forecast,Timestral-209M (with covariates) in the zero-shot slot,-0.0018,5,8,ablation_log.md G73
+G74,hidden,median instead of mean of six TabPFN generations,+0.0023,1,4,ablation_log.md G74

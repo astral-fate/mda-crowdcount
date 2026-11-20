@@ -1,0 +1,20 @@
+A: pool rows 14055 (1184 from the test day, 2689 of the targets), truth rows 424
+  A     cam_B prod 0.836 all_l0.5 0.843 all_l1.0 0.865 top2_l0.5 0.879 top2_l1.0 0.957 | top2 ['cam_D', 'cam_F'] | resid cams ['cam_A', 'cam_C', 'cam_D', 'cam_E', 'cam_F', 'cam_H'] (49s)
+  A     cam_G prod 0.950 all_l0.5 0.971 all_l1.0 0.996 top2_l0.5 0.966 top2_l1.0 0.983 | top2 ['cam_F', 'cam_A'] | resid cams ['cam_A', 'cam_C', 'cam_D', 'cam_E', 'cam_F', 'cam_H'] (62s)
+E: pool rows 14256 (1385 from the test day, 2689 of the targets), truth rows 448
+  E     cam_B prod 0.822 all_l0.5 0.813 all_l1.0 0.815 top2_l0.5 0.828 top2_l1.0 0.878 | top2 ['cam_D', 'cam_F'] | resid cams ['cam_A', 'cam_C', 'cam_D', 'cam_E', 'cam_F', 'cam_H'] (113s)
+  E     cam_G prod 0.770 all_l0.5 0.767 all_l1.0 0.768 top2_l0.5 0.772 top2_l1.0 0.779 | top2 ['cam_F', 'cam_A'] | resid cams ['cam_A', 'cam_C', 'cam_D', 'cam_E', 'cam_F', 'cam_H'] (127s)
+D: pool rows 14008 (1206 from the test day, 2723 of the targets), truth rows 401
+  D     cam_B prod 0.611 all_l0.5 0.645 all_l1.0 0.695 top2_l0.5 0.696 top2_l1.0 0.823 | top2 ['cam_D', 'cam_F'] | resid cams ['cam_A', 'cam_C', 'cam_D', 'cam_E', 'cam_F', 'cam_H'] (177s)
+  D     cam_G prod 0.688 all_l0.5 0.682 all_l1.0 0.688 top2_l0.5 0.719 top2_l1.0 0.758 | top2 ['cam_F', 'cam_E'] | resid cams ['cam_A', 'cam_C', 'cam_D', 'cam_E', 'cam_F', 'cam_H'] (192s)
+Sat19: pool rows 17118 (1748 from the test day, 3428 of the targets), truth rows 449
+  Sat19 cam_B prod 0.572 all_l0.5 0.566 all_l1.0 0.569 top2_l0.5 0.578 top2_l1.0 0.592 | top2 ['cam_F', 'cam_A'] | resid cams ['cam_A', 'cam_C', 'cam_E', 'cam_F', 'cam_H'] (271s)
+  Sat19 cam_G prod 0.741 all_l0.5 0.758 all_l1.0 0.777 top2_l0.5 0.773 top2_l1.0 0.809 | top2 ['cam_F', 'cam_E'] | resid cams ['cam_A', 'cam_C', 'cam_E', 'cam_F', 'cam_H'] (296s)
+rehearsal      A             D             E         Sat19          mean wins
+cam        cam_B  cam_G  cam_B  cam_G  cam_B  cam_G  cam_B  cam_G            
+variant                                                                      
+prod       0.836  0.950  0.611  0.688  0.822  0.770  0.572  0.741  0.749    0
+all_l0.5   0.843  0.971  0.645  0.682  0.813  0.767  0.566  0.758  0.756    4
+all_l1.0   0.865  0.996  0.695  0.688  0.815  0.768  0.569  0.777  0.772    4
+top2_l0.5  0.879  0.966  0.696  0.719  0.828  0.772  0.578  0.773  0.777    0
+top2_l1.0  0.957  0.983  0.823  0.758  0.878  0.779  0.592  0.809  0.822    0

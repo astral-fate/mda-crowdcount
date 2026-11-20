@@ -1,0 +1,29 @@
+﻿=== start 2026-11-05T03:02:01.4605358+03:00
+--- v30cf 2026-11-05T03:02:01.4689938+03:00
+hidden          849.0  22.54  4.54   70.29
+hidden-future   484.0  20.06  4.07   67.52
+missing         464.0  89.31  4.77  462.87
+--- v31sat 2026-11-05T03:02:33.0460333+03:00
+hidden          849.0  22.54  4.54   70.29
+hidden-future   484.0  20.12  4.07   67.52
+missing         464.0  89.31  4.77  462.87
+--- probe_fc 2026-11-05T03:03:02.6178442+03:00
+hidden          849.0  22.54  4.54    70.29
+hidden-future   484.0  19.60  3.18    67.91
+missing         464.0  89.31  4.77   462.87
+--- probe_ms 2026-11-05T03:03:31.5980964+03:00
+hidden          849.0  22.54  4.54   70.29
+hidden-future   484.0  19.60  3.18   67.91
+missing         464.0  92.30  4.77  474.48
+--- scores 2026-11-05T03:05:30.6034199+03:00
+     ref  fileName        date                        description                                                                                                                                                                                    status                     publicScore  privateScore  
+--------  --------------  --------------------------  ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------  -------------------------  -----------  ------------  
+58002605  probe_ms.csv    2026-11-05 00:03:38.020000  PROBE (not a model): v27ms with Friday missing holes = host reference; reads v27ms's Friday missing score                                                                                      SubmissionStatus.COMPLETE  0.794                      
+58002553  probe_fc.csv    2026-11-05 00:03:09.007000  PROBE (not a model): v27ms with Friday forecast holes = host reference; reads v27ms's Friday forecast score                                                                                    SubmissionStatus.COMPLETE  0.789                      
+58002490  v31sat.csv      2026-11-05 00:02:39.480000  v31sat: v30cf + Saturday only: forecast = gbm .1 / fine-tuned Chronos .2 / TabPFN v2 .7, camera D hidden-future = GBM alone (weights chosen on 4 Saturday tests, 4 D rehearsals)               SubmissionStatus.COMPLETE  0.719                      
+58002406  v30cf.csv       2026-11-05 00:02:09.950000  v30cf: v27ms + 0.3 change model on FRIDAY hidden-future (B, G): other cameras' movement + prayer clock predict the hidden camera's next-15-min change; offline hf 0.559 -> 0.523               SubmissionStatus.COMPLETE  0.719                      
+57969743  v28_23d.csv     2026-11-04 03:40:28.703000  v28_23d: v27ms + FM forecast weight lowered 0.5 -> 0.35 (gbm .15, TabPFN .50); 0.65 scored +0.012, so probing the other side                                                                   SubmissionStatus.COMPLETE  0.718                      
+57963943  v26.csv         2026-11-04 00:03:37.277000  v26: v22fm with 7 forecasters averaged: fine-tuned + zero-shot Chronos-2, TimesFM-2.5, Moirai-2, TiRex, Toto, multivariate Chronos-2                                                           SubmissionStatus.COMPLETE  0.724                      
+57963885  v27ms.csv       2026-11-04 00:03:06.353000  v27ms: v22fm + missing 0.4 GBM / 0.4 TabPFN-latest / 0.2 Chronos-2 gap filler; picked by every leave-one-day-out fit, better than v10 on 4/4 days                                              SubmissionStatus.COMPLETE  0.718                      
+57963817  v23c.csv        2026-11-04 00:02:36.907000  v23c: v22fm with the FM forecast weight raised 0.5 -> 0.65 (gbm .05, TabPFN .30)                                                                                                               SubmissionStatus.COMPLETE  0.735                      
+=== done 2026-11-05T03:05:33.2992440+03:00

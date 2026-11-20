@@ -1,0 +1,28 @@
+20260918_1100 136 training series
+  step 100/1000 loss 0.1132 (14s)
+  step 200/1000 loss 0.0885 (27s)
+  step 300/1000 loss 0.0821 (40s)
+  step 400/1000 loss 0.0813 (53s)
+  step 500/1000 loss 0.0749 (66s)
+  step 600/1000 loss 0.0743 (79s)
+  step 700/1000 loss 0.0715 (92s)
+  step 800/1000 loss 0.0708 (105s)
+  step 900/1000 loss 0.0720 (118s)
+  step 1000/1000 loss 0.0684 (131s)
+20260918_1100 predicted 685 tasks
+20260919_1100 128 training series
+  step 100/1000 loss 0.1117 (13s)
+  step 200/1000 loss 0.0908 (27s)
+  step 300/1000 loss 0.0829 (40s)
+  step 400/1000 loss 0.0799 (53s)
+  step 500/1000 loss 0.0786 (66s)
+  step 600/1000 loss 0.0721 (79s)
+  step 700/1000 loss 0.0705 (92s)
+  step 800/1000 loss 0.0723 (105s)
+  step 900/1000 loss 0.0694 (118s)
+  step 1000/1000 loss 0.0709 (132s)
+20260919_1100 predicted 771 tasks
+wrote D:\Madinah Ethical AI Competition\data\cache\fm_moirai_cov_ft.pkl
+fm_moirai_cov_ft.pkl | rows 8177 | model 0.8425 | Chronos-ft 0.6006 | 50/50 0.6695 | 25/75 0.6144
+   20260918 model 0.8791 Chronos-ft 0.626 50/50 0.7071
+   20260919 model 0.7943 Chronos-ft 0.5671 50/50 0.62

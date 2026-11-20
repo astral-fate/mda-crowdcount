@@ -1,0 +1,13 @@
+# v13 is composed from saved model predictions (no retraining)
+name: v13
+composed_from:
+  forecast: v11 (GBM .1 / Chronos .5 / TabPFN v2 .4)
+  hidden: v12 (TabPFN latest .8, v2 .1, GBM .1)
+  hidden_future: v12 (masked GBM .9, TabPFN latest .1)
+  missing: 'v12 models: GBM .55, TabPFN v2 .10, latest .15, Chronos two-way gap fill
+    .20'
+evidence: each non-forecast change wins on the replica AND on cv2 test-day folds for
+  the real hidden cams B/G/D (experiments/exp_dual*.py)
+submit:
+  message: 'v13: v11 forecast + hidden/hidden-future/missing changes that win on both
+    the replica and test-day checks (B/G/D)'

@@ -1,0 +1,39 @@
+# v16 = v15 + missing gate (fine-tuned Chronos imputer) + 3-seed hidden TabPFN; preds in data/preds/v16
+name: v16
+chronos:
+  enabled: true
+tabpfn:
+  enabled: true
+  versions:
+  - v2
+  - latest
+sources:
+  forecast models: GBM + 4-seed Chronos-2 from v11; TabPFN v2/latest from v12 (test-shaped
+    5-bag context)
+  hidden / hidden-future / missing models: v12 run (test-shaped training rows, test-like
+    gaps, Chronos two-way gap fill)
+  hidden TabPFN: v12 run, averaged over random_state 0/1/2 (tabpfn.hidden_seeds)
+  missing gap filler: fine-tuned two-way Chronos-2 imputer, neighbour covariates (scripts/chronos_imputer.py)
+gate:
+  forecast: models/expert/forecast_gate_v2.json
+  missing: models/expert/missing_gate.json
+blend:
+  forecast:
+    gbm: 0.1
+    chronos: 0.5
+    tabpfn_v2: 0.4
+  hidden:
+    tabpfn_latest: 0.8
+    tabpfn_v2: 0.1
+    gbm: 0.1
+  hidden_future:
+    gbm: 0.9
+    tabpfn_latest: 0.1
+  missing:
+    gbm: 0.55
+    tabpfn_v2: 0.1
+    tabpfn_latest: 0.15
+    chronos_ms: 0.2
+submit:
+  message: 'v16: v15 + fine-tuned two-way Chronos gap filler with camera-group gate
+    for missing (LODO 0.777->0.762) + 3-seed TabPFN hidden'

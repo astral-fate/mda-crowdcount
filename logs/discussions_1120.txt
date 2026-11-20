@@ -1,0 +1,136 @@
+################ 760486
+Topic #760486: How will indirect use of future information be detected?
+  Author: Asterios Panoras
+  Posted: 2026-11-19 19:12:11.619000
+  Votes: 6  Comments: 2
+
+Hi organizers, thank you for an interesting competition and a really good problem. Because the whole test table is open, I would like to understand how fairness will be judged, especially in the cases that are not obvious.
+
+Training on values after the prediction time is clearly forbidden and easy to see in code. The harder case is indirect use. A pipeline can look clean, training only on data before now, yet the modeller may have looked at what actually happened after the gap and used that to make choices: which training windows or "similar" periods to use, which hyperparameters or blend weights, which post-processing. The submitted code would then show no leakage, but the score would still come from knowing the future.
+
+My questions:
+
+
+
+Will this kind of indirect use be treated as a violation and penalised, in the same way as direct leakage?
+
+Do you have tools or checks to detect it? For example, re-running the code, examining how the modelling choices were made, or flagging predictions that match the post-gap data unusually well.
+
+If some top teams are excluded, will the selection continue down the leaderboard until there are 8 fair results? I am trying to stay strictly within the rules. Just as a hypothetical: if an honest solution ended up around rank 20-30, and several of the solutions above it turned out to rely on future information, it would be good to know that such a solution could still be considered for the top 8.
+
+Could the code of the top 8 be made public after the review? That would let all participants confirm that the winning solutions are genuine and do not rely on any of the indirect methods above, and it would be a great learning resource too.
+
+
+Thanks for organising this, and I look forward to the answers.
+
+Comments:
+├─ Mohammed A.Metwally (2026-11-19 22:45:31.177000) [+1]
+│  That’s a very good question. Unfortunately, the only way for the organizers to detect cheating is to require full reproduction of submission with all training and inference code, which isn’t a requ...
+  ├─ Asterios Panoras (2026-11-19 23:30:40.057000) [+0]
+  │  Thanks, I agree that full reproduction of the training and inference code would be the only reliable check.
+  │  
+  │  I would add one more point. With 50% of the final score coming from the public part, the...
+################ 760083
+Topic #760083: A few clarifications before the deadline
+  Author: Abdullah AlMohammedi
+  Posted: 2026-11-18 11:35:37.850000
+  Votes: 0  Comments: 0
+
+A few clarifications before the deadline, if possible:
+
+
+
+Following up on the open question in topic 759254: may a model fitted separately on a test recording's released rows (including rows released after a 30-minute blackout) be used for that recording's forecast holes, if its inputs at prediction time are only the timestamp and rows at or before "now"?
+
+Could you describe the review step for top-ranked teams: how many teams will be invited, which criteria besides rank are used (code, explanation, ethics), when invitations are expected, and whether a sign-up form will be published?
+
+As part of that review, how will the rule on private code or file sharing between different teams be checked?
+
+Is the use of AI coding assistants (e.g. ChatGPT, Claude) permitted, and should it be disclosed when sharing code?
+
+Are the forecast and missing rows of cameras I-M included in scoring? The Data page describes cameras A-H only.
+
+
+Thank you.
+
+No comments
+################ 759254
+Topic #759254: Clarification: may a forecast model be trained on released rows after the hole's "now"?
+  Author: Abdullah AlMohammedi
+  Posted: 2026-11-14 14:23:38.142000
+  Votes: 0  Comments: 2
+
+The rules say: "For a forecast or hidden-future hole, use no row from after its now: not the rest of that recording, nor later recordings of the same day. Models may be trained on any released row."
+
+For a forecast / hidden-future hole with now = N in recording R, which of these is intended?
+
+(a) The model's inputs for that hole must come only from rows at or before N, but the model itself may be fitted on any released row of the table (including released rows of R after N, e.g. the segments released after the 30-minute blackout, and the other test recording); or
+
+(b) Neither the inputs nor the training data used for that hole may include any row after N from R (or from later recordings of the same day).
+
+We currently follow (b) and would like to stay within the rules. Thank you.
+
+Comments:
+├─ Rahmat9009 (2026-11-17 12:33:48.690000) [+0]
+│  Follow-up on interpretation (a): may a model fitted separately on each test recording’s released rows, including the segment released after the 30-minute blackout, be used for that recording’s fore...
+├─ KAChallenges (2026-11-15 09:07:37.637000) [+0]
+│  Interpretation (a) is the intended one.
+│  
+│  Interpretation (b) is stricter than required, so it is also within the rules.
+################ 759494
+Topic #759494: forecasting question 
+  Author: Jana alqourashi
+  Posted: 2026-11-16 00:37:41.235000
+  Votes: 0  Comments: 1
+
+For the Forecast task, can I use observations from all cameras within the same recording, provided their timestamps are at or before the target camera’s forecast cutoff? Or should each camera be forecast independently?
+
+Comments:
+├─ KAChallenges (2026-11-16 06:11:15.120000) [+0]
+│  Yes. For a forecast gap you may use the rows of every camera, as long as their timestamps are at or before that gap’s now. Cameras do not have to be forecast independently.
+│  
+│  The limit is on time on...
+################ 756073
+Topic #756073: recoverable missing targets?
+  Author: A.Abbas
+  Posted: 2026-11-05 09:17:50.267000
+  Votes: 2  Comments: 2
+
+found that sample_submission hidden-camera predictions reproduce scaled, same-minute counts from other cameras. The relationship is precise enough to invert. Where the donor camera has a missing target but the sample still contains the corresponding hidden-camera prediction, this gives a reconstructed donor value, exposing 89 missing-target estimates: 54 on Friday and 35 on Saturday. The actual missing labels remain unavailable, so I wouldn't focus much on this.
+
+Is it really useful? idk
+
+Comments:
+├─ KAChallenges (2026-11-08 09:05:24.460000) [+0]
+│  Your follow-up is correct. The sample submission is the reference baseline, and it’s built from released cells only: the scaled count of the best-matching visible camera, falling back to the next o...
+├─ A.Abbas (2026-11-06 22:12:20.577000) [+0]
+│  The sample switches donors when its primary camera is unavailable, using the first available camera in the F, A, D fallback order and that camera’s own ratio.
+│  i.e.  Saturday’s sample prediction for...
+################ 756559
+Topic #756559: Clarification on combining task-specific submissions
+  Author: Haya Albhaisi
+  Posted: 2026-11-06 17:59:32.989000
+  Votes: 0  Comments: 1
+
+Hello,
+
+The evaluation description states that the score is the mean of four task-specific MAE ratios.
+
+I evaluated two submissions:
+
+
+
+Hidden predictions changed; all other tasks kept at sample_submission values: public score 0.976.
+
+Hidden-future predictions changed; all other tasks kept at sample_submission values: public score 0.976.
+
+
+Combining these changes gives a public score of 0.961. I compared the CSVs by ID and confirmed that the combined submission preserves each task’s predictions from the separate submissions, with only negligible floating-point differences.
+
+Under the described formula, I expected approximately 0.976 + 0.976 − 1 = 0.952. Could you clarify whether an additional scoring or normalization step explains this difference?
+
+Thank you.
+
+Comments:
+├─ KAChallenges (2026-11-08 09:15:51.050000) [+0]
+│  No additional step. Changes to different tasks add exactly, and your three scores fit: 0.976 + 0.985 − 1 = 0.961. So your hidden-future change alone scores about 0.985, not 0.976. Check which file ...

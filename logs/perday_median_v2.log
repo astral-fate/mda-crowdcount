@@ -1,0 +1,58 @@
+A: pool rows 14055 (1184 from the test day, 2689 of the targets), truth rows 424
+  A     cam_B prod     0.8290  (days 6, fri 1, 17s)
+  A     cam_B pd_med   1.3305  (days 6, fri 1, 17s)
+  A     cam_B pd_mean  1.2616  (days 6, fri 1, 17s)
+  A     cam_B pd_trim  1.3007  (days 6, fri 1, 17s)
+  A     cam_B mix50    1.0447  (days 6, fri 1, 17s)
+  A     cam_G prod     1.0032  (days 6, fri 1, 28s)
+  A     cam_G pd_med   1.1364  (days 6, fri 1, 28s)
+  A     cam_G pd_mean  1.1220  (days 6, fri 1, 28s)
+  A     cam_G pd_trim  1.1105  (days 6, fri 1, 28s)
+  A     cam_G mix50    1.0614  (days 6, fri 1, 28s)
+E: pool rows 14256 (1385 from the test day, 2689 of the targets), truth rows 448
+  E     cam_B prod     0.7887  (days 6, fri 1, 45s)
+  E     cam_B pd_med   1.1013  (days 6, fri 1, 45s)
+  E     cam_B pd_mean  1.0608  (days 6, fri 1, 45s)
+  E     cam_B pd_trim  1.0727  (days 6, fri 1, 45s)
+  E     cam_B mix50    0.9235  (days 6, fri 1, 45s)
+  E     cam_G prod     0.8358  (days 6, fri 1, 56s)
+  E     cam_G pd_med   0.9375  (days 6, fri 1, 56s)
+  E     cam_G pd_mean  0.9108  (days 6, fri 1, 56s)
+  E     cam_G pd_trim  0.9162  (days 6, fri 1, 56s)
+  E     cam_G mix50    0.8833  (days 6, fri 1, 56s)
+D: pool rows 14008 (1206 from the test day, 2723 of the targets), truth rows 401
+  D     cam_B prod     0.6459  (days 6, fri 2, 73s)
+  D     cam_B pd_med   0.7912  (days 6, fri 2, 73s)
+  D     cam_B pd_mean  0.7714  (days 6, fri 2, 73s)
+  D     cam_B pd_trim  0.7755  (days 6, fri 2, 73s)
+  D     cam_B mix50    0.6715  (days 6, fri 2, 73s)
+  D     cam_B fri_med  0.9246  (days 6, fri 2, 73s)
+  D     cam_G prod     0.7080  (days 6, fri 2, 84s)
+  D     cam_G pd_med   0.8699  (days 6, fri 2, 84s)
+  D     cam_G pd_mean  0.8355  (days 6, fri 2, 84s)
+  D     cam_G pd_trim  0.8595  (days 6, fri 2, 84s)
+  D     cam_G mix50    0.7708  (days 6, fri 2, 84s)
+  D     cam_G fri_med  0.9292  (days 6, fri 2, 84s)
+Sat19: pool rows 17118 (1748 from the test day, 3428 of the targets), truth rows 449
+  Sat19 cam_B prod     0.5663  (days 6, fri 2, 102s)
+  Sat19 cam_B pd_med   0.8467  (days 6, fri 2, 102s)
+  Sat19 cam_B pd_mean  0.8077  (days 6, fri 2, 102s)
+  Sat19 cam_B pd_trim  0.8182  (days 6, fri 2, 102s)
+  Sat19 cam_B mix50    0.6488  (days 6, fri 2, 102s)
+  Sat19 cam_B fri_med  1.2576  (days 6, fri 2, 102s)
+  Sat19 cam_G prod     0.7942  (days 6, fri 2, 115s)
+  Sat19 cam_G pd_med   0.7145  (days 6, fri 2, 115s)
+  Sat19 cam_G pd_mean  0.7363  (days 6, fri 2, 115s)
+  Sat19 cam_G pd_trim  0.7340  (days 6, fri 2, 115s)
+  Sat19 cam_G mix50    0.7168  (days 6, fri 2, 115s)
+  Sat19 cam_G fri_med  0.8134  (days 6, fri 2, 115s)
+
+rehearsal      A             D             E         Sat19          mean
+cam        cam_B  cam_G  cam_B  cam_G  cam_B  cam_G  cam_B  cam_G       
+variant                                                                 
+prod       0.829  1.003  0.646  0.708  0.789  0.836  0.566  0.794  0.771
+mix50      1.045  1.061  0.672  0.771  0.924  0.883  0.649  0.717  0.840
+pd_mean    1.262  1.122  0.771  0.835  1.061  0.911  0.808  0.736  0.938
+pd_trim    1.301  1.111  0.776  0.860  1.073  0.916  0.818  0.734  0.948
+pd_med     1.331  1.136  0.791  0.870  1.101  0.938  0.847  0.714  0.966
+fri_med      NaN    NaN  0.925  0.929    NaN    NaN  1.258  0.813  0.981

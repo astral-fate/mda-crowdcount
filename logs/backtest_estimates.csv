@@ -1,0 +1,33 @@
+check,recipe,estimate,public
+test days only,v10,0.5854189255481705,0.728
+test days only,v21zs,0.6264967301513142,0.734
+test days only,v22fm,0.6101681382825336,0.723
+test days only,v23a,0.616473237416463,0.73
+test days only,v23c,0.62088668653483,0.735
+test days only,v26,0.6154001954328944,0.724
+test days only,v27ms,0.6047986953887423,0.718
+test days only,v28_23d,0.5967024993110652,0.718
+"old: 4 days (A, B + test days)",v10,0.6573831104954174,0.728
+"old: 4 days (A, B + test days)",v21zs,0.6971805184980815,0.734
+"old: 4 days (A, B + test days)",v22fm,0.6808745191327692,0.723
+"old: 4 days (A, B + test days)",v23a,0.6860536632555785,0.73
+"old: 4 days (A, B + test days)",v23c,0.6943169177100363,0.735
+"old: 4 days (A, B + test days)",v26,0.6853097570063018,0.724
+"old: 4 days (A, B + test days)",v27ms,0.674795683435725,0.718
+"old: 4 days (A, B + test days)",v28_23d,0.6637518241307262,0.718
+new: all copies,v10,0.6877947468438487,0.728
+new: all copies,v21zs,0.7125150436890442,0.734
+new: all copies,v22fm,0.7015998224936206,0.723
+new: all copies,v23a,0.7033517627767933,0.73
+new: all copies,v23c,0.7115773193916313,0.735
+new: all copies,v26,0.7043547590159923,0.724
+new: all copies,v27ms,0.6961859410966234,0.718
+new: all copies,v28_23d,0.6882453103686188,0.718
+new without short pieces,v10,0.6372408500626208,0.728
+new without short pieces,v21zs,0.6732135494229241,0.734
+new without short pieces,v22fm,0.6585001095098557,0.723
+new without short pieces,v23a,0.6640032033561931,0.73
+new without short pieces,v23c,0.6721058154483726,0.735
+new without short pieces,v26,0.6621024324489319,0.724
+new without short pieces,v27ms,0.6529326207462324,0.718
+new without short pieces,v28_23d,0.6417005697291758,0.718

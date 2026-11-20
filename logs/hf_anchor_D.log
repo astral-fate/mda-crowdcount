@@ -1,0 +1,20 @@
+B: pool rows 14247 (1445 from the test day, 1475 of the targets), truth rows 187
+{'rehearsal': 'B', 'origins': 11, 'anchored': 11, 'ratio_med': 1.052, 'gbm': 0.4282, 'lvl50': 0.4968, 'lvl100': 0.6338, 'persist': 0.7057, 'blend30': 0.4599, 'blend50': 0.5214} (55s)
+F: pool rows 14437 (1635 from the test day, 1475 of the targets), truth rows 235
+{'rehearsal': 'F', 'origins': 11, 'anchored': 11, 'ratio_med': 0.978, 'gbm': 0.5972, 'lvl50': 0.6382, 'lvl100': 0.7116, 'persist': 0.9237, 'blend30': 0.6371, 'blend50': 0.6976} (118s)
+C: pool rows 14294 (1423 from the test day, 1473 of the targets), truth rows 202
+{'rehearsal': 'C', 'origins': 11, 'anchored': 11, 'ratio_med': 1.063, 'gbm': 0.6115, 'lvl50': 0.6487, 'lvl100': 0.6994, 'persist': 0.7935, 'blend30': 0.6416, 'blend50': 0.6764} (179s)
+Fri18: pool rows 17338 (1668 from the test day, 1826 of the targets), truth rows 241
+{'rehearsal': 'Fri18', 'origins': 31, 'anchored': 31, 'ratio_med': 1.05, 'gbm': 0.5278, 'lvl50': 0.5373, 'lvl100': 0.5841, 'persist': 0.6203, 'blend30': 0.5312, 'blend50': 0.5485} (275s)
+rehearsal  origins  anchored  ratio_med    gbm  lvl50  lvl100  persist  blend30  blend50
+        B       11        11      1.052 0.4282 0.4968  0.6338   0.7057   0.4599   0.5214
+        F       11        11      0.978 0.5972 0.6382  0.7116   0.9237   0.6371   0.6976
+        C       11        11      1.063 0.6115 0.6487  0.6994   0.7935   0.6416   0.6764
+    Fri18       31        31      1.050 0.5278 0.5373  0.5841   0.6203   0.5312   0.5485
+gbm        0.5412
+lvl50      0.5802
+lvl100     0.6572
+persist    0.7608
+blend30    0.5675
+blend50    0.6109
+VERDICT G70 lvl50 vs gbm +0.0391, better in 0/4 D cells -> FAIL (bar: < -0.01 and >= 3/4)

@@ -1,0 +1,55 @@
+A: pool rows 14055 (1184 from the test day, 2689 of the targets), truth rows 424
+  A     cam_B seed 0 prod         0.8362 (20s)
+  A     cam_B seed 0 +slot phase  0.8470 (36s)
+  A     cam_B seed 1 prod         0.8352 (51s)
+  A     cam_B seed 1 +slot phase  0.8285 (68s)
+  A     cam_G seed 0 prod         0.9502 (81s)
+  A     cam_G seed 0 +slot phase  0.9472 (96s)
+  A     cam_G seed 1 prod         0.9356 (109s)
+  A     cam_G seed 1 +slot phase  0.9552 (124s)
+E: pool rows 14256 (1385 from the test day, 2689 of the targets), truth rows 448
+  E     cam_B seed 0 prod         0.8217 (143s)
+  E     cam_B seed 0 +slot phase  0.8539 (160s)
+  E     cam_B seed 1 prod         0.8407 (191s)
+  E     cam_B seed 1 +slot phase  0.8418 (261s)
+  E     cam_G seed 0 prod         0.7698 (278s)
+  E     cam_G seed 0 +slot phase  0.7845 (293s)
+  E     cam_G seed 1 prod         0.7667 (306s)
+  E     cam_G seed 1 +slot phase  0.7774 (320s)
+D: pool rows 14008 (1206 from the test day, 2723 of the targets), truth rows 401
+  D     cam_B seed 0 prod         0.6108 (339s)
+  D     cam_B seed 0 +slot phase  0.6076 (356s)
+  D     cam_B seed 1 prod         0.6086 (370s)
+  D     cam_B seed 1 +slot phase  0.6133 (386s)
+  D     cam_G seed 0 prod         0.6882 (409s)
+  D     cam_G seed 0 +slot phase  0.6817 (459s)
+  D     cam_G seed 1 prod         0.6864 (474s)
+  D     cam_G seed 1 +slot phase  0.6809 (490s)
+Sat19: pool rows 17118 (1748 from the test day, 3428 of the targets), truth rows 449
+  Sat19 cam_B seed 0 prod         0.5722 (511s)
+  Sat19 cam_B seed 0 +slot phase  0.5773 (530s)
+  Sat19 cam_B seed 1 prod         0.5800 (547s)
+  Sat19 cam_B seed 1 +slot phase  0.5878 (583s)
+  Sat19 cam_G seed 0 prod         0.7413 (627s)
+  Sat19 cam_G seed 0 +slot phase  0.7499 (679s)
+  Sat19 cam_G seed 1 prod         0.7383 (706s)
+  Sat19 cam_G seed 1 +slot phase  0.7411 (753s)
+variant               +slot phase    prod   delta
+rehearsal cam   seed                             
+A         cam_B 0          0.8470  0.8362  0.0108
+                1          0.8285  0.8352 -0.0066
+          cam_G 0          0.9472  0.9502 -0.0029
+                1          0.9552  0.9356  0.0196
+D         cam_B 0          0.6076  0.6108 -0.0031
+                1          0.6133  0.6086  0.0048
+          cam_G 0          0.6817  0.6882 -0.0065
+                1          0.6809  0.6864 -0.0055
+E         cam_B 0          0.8539  0.8217  0.0322
+                1          0.8418  0.8407  0.0011
+          cam_G 0          0.7845  0.7698  0.0147
+                1          0.7774  0.7667  0.0107
+Sat19     cam_B 0          0.5773  0.5722  0.0051
+                1          0.5878  0.5800  0.0079
+          cam_G 0          0.7499  0.7413  0.0086
+                1          0.7411  0.7383  0.0029
+mean delta +0.0059; cells better 5/16

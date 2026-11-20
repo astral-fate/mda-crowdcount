@@ -1,0 +1,4 @@
+Sat19: train rows 72212 (5508 windows) from 7 recordings; test rows 4359/4359
+  Sat19  raw y, 10k x1      0.5453 (209s)
+  Sat19  smooth y, 10k x1   0.5478 (407s)
+  Sat19  smooth y, 10k x5   0.5511 (1400s)

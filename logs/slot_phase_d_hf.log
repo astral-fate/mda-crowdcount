@@ -1,0 +1,34 @@
+Fri18: train rows 13149 (4451 same-week), test windows 31, rows 282/282
+  Fri18  prod         3-seed 0.5446 (5s)
+  Fri18  +slot phase  3-seed 0.5377 (7s)
+B: train rows 10510 (4458 same-week), test windows 11, rows 162/162
+  B      prod         3-seed 0.4432 (10s)
+  B      +slot phase  3-seed 0.4539 (13s)
+C: train rows 10503 (4451 same-week), test windows 11, rows 163/163
+  C      prod         3-seed 0.7364 (16s)
+  C      +slot phase  3-seed 0.7217 (18s)
+F: train rows 10510 (4458 same-week), test windows 11, rows 165/165
+  F      prod         3-seed 0.6318 (21s)
+  F      +slot phase  3-seed 0.6364 (23s)
+
+variant         +slot phase    prod   delta
+rehearsal seed                             
+B         0          0.4599  0.4347  0.0253
+          1          0.4483  0.4516 -0.0034
+          2          0.4621  0.4560  0.0061
+          avg        0.4539  0.4432  0.0108
+C         0          0.7185  0.7147  0.0038
+          1          0.7200  0.7440 -0.0241
+          2          0.7305  0.7511 -0.0206
+          avg        0.7217  0.7364 -0.0148
+F         0          0.6450  0.6284  0.0166
+          1          0.6237  0.6228  0.0009
+          2          0.6487  0.6573 -0.0086
+          avg        0.6364  0.6318  0.0046
+Fri18     0          0.5405  0.5524 -0.0119
+          1          0.5273  0.5467 -0.0194
+          2          0.5472  0.5391  0.0081
+          avg        0.5377  0.5446 -0.0069
+
+3-seed average: mean delta -0.0016; rehearsals better 2/4; per-seed cells better 6/12
+FAIL (bar: mean < -0.005 and >= 3/4 rehearsals better)

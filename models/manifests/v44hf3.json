@@ -1,0 +1,17 @@
+{
+ "name": "v44hf3",
+ "recipe": "v36shr; Friday hidden-future .7 v27ms + .3 ref",
+ "parents": {
+  "v36shr": "1d13f1a098181ada",
+  "v27ms.csv": "d72c5a45aed25b99",
+  "sample_submission.csv": "22e1d6a23de7095c"
+ },
+ "existing_csv_sha": "590fcec37bb8d86d",
+ "rebuild_csv_sha": "590fcec37bb8d86d",
+ "max_abs_diff": 0.0,
+ "reproduced": true,
+ "rows_changed_vs_v27ms": {
+  "20260918_1100/hidden": 564,
+  "20260918_1100/hidden-future": 322
+ }
+}

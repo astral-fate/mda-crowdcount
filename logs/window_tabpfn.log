@@ -1,0 +1,9 @@
+Sat19: train rows 72212 (5508 windows) from 7 recordings; test rows 4359/4359
+  Sat19  {'bank tabpfn_v2': np.float64(0.5402), 'per_min': np.float64(0.5453), 'window': np.float64(0.6149), 'shaped': np.float64(0.5549), 'per_min+window /2': np.float64(0.5607)} (209s)
+B: train rows 59185 (5162 windows) from 7 recordings; test rows 915/915
+  B      {'bank tabpfn_v2': np.float64(0.5374), 'per_min': np.float64(0.5786), 'window': np.float64(0.8046), 'shaped': np.float64(0.7919), 'per_min+window /2': np.float64(0.6611)} (266s)
+D: train rows 59185 (5162 windows) from 7 recordings; test rows 810/810
+  D      {'bank tabpfn_v2': np.float64(0.4987), 'per_min': np.float64(0.5161), 'window': np.float64(0.6504), 'shaped': np.float64(0.5873), 'per_min+window /2': np.float64(0.557)} (321s)
+F: train rows 59185 (5162 windows) from 7 recordings; test rows 1005/1005
+  F      {'bank tabpfn_v2': np.float64(0.4851), 'per_min': np.float64(0.5419), 'window': np.float64(0.6702), 'shaped': np.float64(0.5545), 'per_min+window /2': np.float64(0.5561)} (414s)
+Fri18: train rows 73499 (5680 windows) from 7 recordings; test rows 3818/3818

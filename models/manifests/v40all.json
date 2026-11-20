@@ -1,0 +1,90 @@
+{
+ "name": "v40all",
+ "base": "submissions/v27ms.csv",
+ "base_sha": "d72c5a45aed25b99",
+ "output_sha": "34c8f070d1301d6e",
+ "check_ok": true,
+ "components": [
+  {
+   "component": "Friday hidden shrink 0.3 toward host reference",
+   "evidence": "chain v34hshr3",
+   "days": "Fri",
+   "public": "-0.002 (measured)",
+   "rows_declared": 564,
+   "rows_changed": 564,
+   "stray_rows": 0,
+   "mean_abs_shift": 1.213,
+   "by_day_kind": {
+    "1100/hidden": 564
+   },
+   "sources": {
+    "data/raw/sample_submission.csv": "22e1d6a23de7095c"
+   }
+  },
+  {
+   "component": "Friday hidden-future shrink 0.2 toward host reference",
+   "evidence": "chain v34hfshr",
+   "days": "Fri",
+   "public": "-0.001 (measured)",
+   "rows_declared": 322,
+   "rows_changed": 322,
+   "stray_rows": 0,
+   "mean_abs_shift": 0.923,
+   "by_day_kind": {
+    "1100/hidden-future": 322
+   },
+   "sources": {
+    "data/raw/sample_submission.csv": "22e1d6a23de7095c"
+   }
+  },
+  {
+   "component": "Friday hidden cam_G = pooled TabPFN (v2+latest, 3 seeds)",
+   "evidence": "G24",
+   "days": "Fri",
+   "public": "-0.001 to -0.005 (rehearsals)",
+   "rows_declared": 280,
+   "rows_changed": 280,
+   "stray_rows": 0,
+   "mean_abs_shift": 0.578,
+   "by_day_kind": {
+    "1100/hidden": 280
+   },
+   "sources": {
+    "data/cache/v38gpool_friG.csv": "8bdae3d13ae572ea"
+   }
+  },
+  {
+   "component": "Saturday camera D hidden-future = GBM alone",
+   "evidence": "v31sat, G23",
+   "days": "Sat",
+   "public": "invisible (Saturday only)",
+   "rows_declared": 162,
+   "rows_changed": 162,
+   "stray_rows": 0,
+   "mean_abs_shift": 1.131,
+   "by_day_kind": {
+    "1100/hidden-future": 162
+   },
+   "sources": {
+    "submissions/v33sat.csv": "aaab3e8a3e5bd2d9"
+   }
+  },
+  {
+   "component": "missing GBM + partner single-minute surprise",
+   "evidence": "G33",
+   "days": "both",
+   "public": "about -0.001 (offline)",
+   "rows_declared": 464,
+   "rows_changed": 464,
+   "stray_rows": 0,
+   "mean_abs_shift": 0.317,
+   "by_day_kind": {
+    "1100/missing": 246
+   },
+   "sources": {
+    "data/preds/v39pl/gbm.csv": "7dcc156ff1106663",
+    "data/preds/v39pl_ctl/gbm.csv": "7cf3e045bf302506"
+   }
+  }
+ ]
+}

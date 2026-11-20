@@ -1,0 +1,21 @@
+B: pool rows 14247 (1445 from the test day, 1475 of the targets), truth rows 187
+  B     prod     0.6627
+  B     wd_x2    0.6465
+  B     wd_x3    0.6420
+F: pool rows 14437 (1635 from the test day, 1475 of the targets), truth rows 235
+  F     prod     0.6965
+  F     wd_x2    0.6922
+  F     wd_x3    0.6894
+C: pool rows 14294 (1423 from the test day, 1473 of the targets), truth rows 202
+  C     prod     0.5587
+  C     wd_x2    0.5647
+  C     wd_x3    0.5759
+Fri18: pool rows 17338 (1668 from the test day, 1826 of the targets), truth rows 241
+  Fri18 prod     0.4973
+  Fri18 wd_x2    0.5152
+  Fri18 wd_x3    0.5199
+rehearsal      B      C      F  Fri18  sat_mean
+variant                                        
+wd_x3      0.642  0.576  0.689  0.520     0.666
+wd_x2      0.646  0.565  0.692  0.515     0.669
+prod       0.663  0.559  0.697  0.497     0.680

@@ -1,0 +1,33 @@
+# v8: every knob of the pipeline in one place. Numbers in comments are test-day-fold CV ratios
+# (reference = 1, lower is better) from experiments/ and src/cv2.py.
+name: v8
+
+gbm:                               # 3-seed LightGBM + CatBoost per kind, per test recording
+  forecast:
+    size: BIG
+    weight: none                   # level weights hurt forecast (0.644 -> 0.654)
+  hidden:
+    size: SMALL
+    weight: none                   # lead/lag + plaza + ranks features: 0.83 -> 0.75
+  hidden_future:
+    size: SMALL
+    weight: sqrt                   # 0.644 -> 0.628
+    via_forecast: 0.3              # blend in hidden mapping of forecasted visible cams: 0.641/0.628 -> 0.638/0.614
+  missing:
+    size: SMALL
+    weight: sqrt
+    rounds: 6                      # simulated-gap rounds on the other recordings
+    shrink: 1.0                    # full correction once same-day rows are in (0.8: 0.845, 1.0: 0.836)
+    same_day:                      # transductive: simulated gaps on the test recording's own released rows
+      enabled: true                # 0.914 -> 0.845 at realistic gap density
+      rounds: 6
+      gaps: 150
+      multiplier: 3
+
+chronos:                           # fine-tuned Chronos-2 (TSMixup), Modal; forecast holes only
+  enabled: true
+  pred: data/cache/chronos_ft_pred_mixup.pkl
+  weight: 0.5                      # 0.644 (gbm) -> 0.571 (50/50); per-horizon weights did not cross-validate
+
+submit:
+  message: "v8: per-kind GBM ensembles (lags/ranks/low-rank/sqrt weights) + same-day missing training + 50% TSMixup Chronos-2"

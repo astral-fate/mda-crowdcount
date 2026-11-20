@@ -1,0 +1,19 @@
+{
+ "name": "v39pl",
+ "recipe": "missing += 0.4 x (partner-feature GBM - v2 GBM)",
+ "parents": {
+  "v36shr": "1d13f1a098181ada",
+  "data/preds/v39pl/gbm.csv": "7dcc156ff1106663",
+  "data/preds/v39pl_ctl/gbm.csv": "7cf3e045bf302506"
+ },
+ "existing_csv_sha": "6d19506b12b83ce2",
+ "rebuild_csv_sha": "6d19506b12b83ce2",
+ "max_abs_diff": 0.0,
+ "reproduced": true,
+ "rows_changed_vs_v27ms": {
+  "20260918_1100/hidden": 564,
+  "20260918_1100/hidden-future": 322,
+  "20260918_1100/missing": 217,
+  "20260919_1100/missing": 246
+ }
+}

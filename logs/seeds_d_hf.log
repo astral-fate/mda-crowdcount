@@ -1,0 +1,18 @@
+Fri18: train rows 13149 (4451 same-week), test windows 31, rows 282/282
+  Fri18  prod 0.5343 draw3 0.5382 draw3_sd 0.0051 L10C3 0.5400 L20C5 0.5376 single_lgb_min 0.5238 single_lgb_max 0.5430 (14s)
+B: train rows 10510 (4458 same-week), test windows 11, rows 162/162
+  B      prod 0.3863 draw3 0.3915 draw3_sd 0.0096 L10C3 0.3848 L20C5 0.3892 single_lgb_min 0.3709 single_lgb_max 0.4015 (27s)
+C: train rows 10503 (4451 same-week), test windows 11, rows 163/163
+  C      prod 0.6280 draw3 0.6278 draw3_sd 0.0107 L10C3 0.6252 L20C5 0.6265 single_lgb_min 0.6054 single_lgb_max 0.6451 (39s)
+F: train rows 10510 (4458 same-week), test windows 11, rows 165/165
+  F      prod 0.5305 draw3 0.5407 draw3_sd 0.0133 L10C3 0.5338 L20C5 0.5374 single_lgb_min 0.5136 single_lgb_max 0.5378 (51s)
+
+             prod   draw3  draw3_sd   L10C3   L20C5  single_lgb_min  single_lgb_max  L10C3_vs_draw3  L10C3_vs_prod
+rehearsal                                                                                                         
+Fri18      0.5343  0.5382    0.0051  0.5400  0.5376          0.5238          0.5430          0.0018         0.0057
+B          0.3863  0.3915    0.0096  0.3848  0.3892          0.3709          0.4015         -0.0067        -0.0015
+C          0.6280  0.6278    0.0107  0.6252  0.6265          0.6054          0.6451         -0.0027        -0.0028
+F          0.5305  0.5407    0.0133  0.5338  0.5374          0.5136          0.5378         -0.0069         0.0033
+
+L10C3 vs typical 3+1 draw: mean -0.0036, better on 3/4; vs production seeds: mean +0.0012, better on 2/4
+PASS (bar: beats draw3 by > 0.001 on the mean and on >= 3/4)

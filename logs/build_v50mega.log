@@ -1,0 +1,26 @@
+  hidden|20260918_1100|cam_B v2 done (105s)
+  hidden|20260918_1100|cam_B v2.5 done (169s)
+  hidden|20260918_1100|cam_B v2.6 done (265s)
+  hidden|20260918_1100|cam_B v3 done (506s)
+  hidden|20260918_1100|cam_B v2 done (101s)
+  hidden|20260918_1100|cam_B v2.5 done (165s)
+  hidden|20260918_1100|cam_B v2.6 done (262s)
+  hidden|20260918_1100|cam_B v3 done (521s)
+  hidden|20260918_1100|cam_B v3.5 done (750s)
+  hidden|20260918_1100|cam_B: all 20 members saved; seed spread 1.536
+  hidden|20260918_1100|cam_G v2 done (97s)
+  hidden|20260918_1100|cam_G v2.5 done (158s)
+  hidden|20260918_1100|cam_G v2.6 done (249s)
+  hidden|20260918_1100|cam_G v3 done (460s)
+  hidden|20260918_1100|cam_G v3.5 done (655s)
+  hidden|20260918_1100|cam_G: all 20 members saved; seed spread 0.484
+  hidden|20260919_1100|cam_D v2 done (119s)
+  hidden|20260919_1100|cam_D v2.5 done (193s)
+  hidden|20260919_1100|cam_D v2.6 done (302s)
+  hidden|20260919_1100|cam_D v3 done (578s)
+  hidden|20260919_1100|cam_D v3.5 done (833s)
+  hidden|20260919_1100|cam_D: all 20 members saved; seed spread 1.828
+  hidden|20260918_1100|cam_B: 284 rows, mean |shift vs v47| 0.160 people (level 30.1)
+  hidden|20260918_1100|cam_G: 280 rows, mean |shift vs v47| 0.045 people (level 9.8)
+  hidden|20260919_1100|cam_D: 285 rows, mean |shift vs v47| 0.266 people (level 27.8)
+v50mega: rows changed vs v47 {('20260918_1100', 'hidden'): 557, ('20260919_1100', 'hidden'): 282}; check ok

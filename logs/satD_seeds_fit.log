@@ -1,0 +1,3 @@
+control 1: saved models vs production rows, max |diff| 7.11e-15 on 162 rows
+control 2: LightGBM seed 0 retrained vs saved, max |diff| (log scale) 0.00e+00 (14961 training rows)
+wrote D:\Madinah Ethical AI Competition\data\cache\satD_hf_s10.csv: mean old 23.7 new 23.6; mean |shift| 0.19 people; ratio new/old p5 0.975 median 0.997 p95 1.014

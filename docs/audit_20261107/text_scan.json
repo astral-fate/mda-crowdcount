@@ -1,0 +1,1696 @@
+[
+  {
+    "path": "docs/ablation_log.md",
+    "lines": 247,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "docs/competition_facts.md",
+    "lines": 35,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "docs/competition_pages.md",
+    "lines": 184,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "docs/competition_pages.txt",
+    "lines": 7,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "docs/data_explained.md",
+    "lines": 150,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "docs/eda.md",
+    "lines": 103,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "docs/error_analysis.md",
+    "lines": 131,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "docs/external_data_and_approaches.md",
+    "lines": 166,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "docs/feature_engineering.md",
+    "lines": 112,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "docs/leaderboard_story.md",
+    "lines": 105,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "docs/lit_review_2026.md",
+    "lines": 167,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "docs/overnight_log.txt",
+    "lines": 107,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "docs/overnight_report.md",
+    "lines": 64,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "docs/public_benchmark.md",
+    "lines": 64,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "docs/related_work.md",
+    "lines": 127,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "docs/root_causes.md",
+    "lines": 131,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "docs/superpowers/plans/2026-11-04-validation-bank-v2.md",
+    "lines": 183,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "docs/superpowers/specs/2026-11-04-validation-bank-v2-design.md",
+    "lines": 83,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "docs/validation_v2.md",
+    "lines": 84,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "docs/version_comparison.md",
+    "lines": 33,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "logs/bank_v2_all.log",
+    "lines": 9,
+    "failure_markers": [],
+    "tail": [
+      "STEP chronos_ft start 11:52",
+      "STEP chronos_ft ok 13:38",
+      "STEP r11v2 start 13:38",
+      "STEP r11v2 FAILED 15:07 (logs/bank_v2_r11v2.log)",
+      "  File \"C:\\Users\\Toooo\\AppData\\Roaming\\Python\\Python314\\site-packages\\pandas\\core\\algorithms.py\", line 1704, in map_array",
+      "    indexer = mapper.index.get_indexer(arr)",
+      "  File \"C:\\Users\\Toooo\\AppData\\Roaming\\Python\\Python314\\site-packages\\pandas\\core\\indexes\\base.py\", line 3728, in get_indexer",
+      "    raise InvalidIndexError(self._requires_unique_msg)",
+      "pandas.errors.InvalidIndexError: Reindexing only valid with uniquely valued Index objects"
+    ]
+  },
+  {
+    "path": "logs/bank_v2_all2.log",
+    "lines": 21,
+    "failure_markers": [],
+    "tail": [
+      "STEP fm_moirai_large ok 15:31",
+      "STEP fm_moirai_moe start 15:31",
+      "STEP fm_moirai_moe ok 15:33",
+      "STEP fm_bolt start 15:33",
+      "STEP fm_bolt ok 15:33",
+      "STEP fm_tirex start 15:33",
+      "STEP fm_tirex ok 15:40",
+      "STEP fm_toto start 15:40",
+      "STEP fm_toto ok 15:41",
+      "STEP fm_chronos_mv start 15:41",
+      "STEP fm_chronos_mv ok 15:41",
+      "QUEUE DONE 15:41"
+    ]
+  },
+  {
+    "path": "logs/bank_v2_chronos_ft.log",
+    "lines": 50484,
+    "failure_markers": [],
+    "tail": [
+      "Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]",
+      "Writing model shards: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1/1 [00:01<00:00,  1.33s/it]",
+      "Writing model shards: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1/1 [00:01<00:00,  1.33s/it]",
+      "20260905_1900 fine-tuned in 257 s -> D:\\Madinah Ethical AI Competition\\models\\chronos_ckpt\\rep_v2_s3\\20260905_1900\\final",
+      "wrote chronos_C_s3.pkl {'zero': 77, 'ft': 77}",
+      "wrote chronos_E_s3.pkl {'zero': 66, 'ft': 66}",
+      "wrote chronos_D_s3.pkl {'zero': 66, 'ft': 66}",
+      "wrote chronos_F_s3.pkl {'zero': 77, 'ft': 77}",
+      "wrote chronos_S1_s3.pkl {'zero': 16, 'ft': 16}",
+      "wrote chronos_S2_s3.pkl {'zero': 18, 'ft': 18}",
+      "wrote chronos_S3_s3.pkl {'zero': 12, 'ft': 12}",
+      "wrote chronos_S4_s3.pkl {'zero': 12, 'ft': 12}"
+    ]
+  },
+  {
+    "path": "logs/bank_v2_fm_bolt.log",
+    "lines": 84,
+    "failure_markers": [],
+    "tail": [
+      "Loading weights:   0%|          | 0/269 [00:00<?, ?it/s]",
+      "Loading weights:  38%|\u2588\u2588\u2588\u258a      | 103/269 [00:00<00:00, 1015.10it/s]",
+      "Loading weights:  76%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c  | 205/269 [00:00<00:00, 949.49it/s] ",
+      "Loading weights: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 269/269 [00:00<00:00, 928.33it/s]",
+      "S3 bolt 12 tasks",
+      "",
+      "Loading weights:   0%|          | 0/269 [00:00<?, ?it/s]",
+      "Loading weights:  39%|\u2588\u2588\u2588\u258a      | 104/269 [00:00<00:00, 1017.42it/s]",
+      "Loading weights:  77%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258b  | 206/269 [00:00<00:00, 966.30it/s] ",
+      "Loading weights: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 269/269 [00:00<00:00, 963.63it/s]",
+      "S4 bolt 12 tasks",
+      "wrote D:\\Madinah Ethical AI Competition\\data\\cache\\fm_bolt_replica.pkl"
+    ]
+  },
+  {
+    "path": "logs/bank_v2_fm_chronos_mv.log",
+    "lines": 15,
+    "failure_markers": [],
+    "tail": [
+      "Loading weights: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 170/170 [00:00<00:00, 965.98it/s]",
+      "A 66 tasks",
+      "B 77 tasks",
+      "C 77 tasks",
+      "D 66 tasks",
+      "E 66 tasks",
+      "F 77 tasks",
+      "S1 16 tasks",
+      "S2 18 tasks",
+      "S3 12 tasks",
+      "S4 12 tasks",
+      "wrote D:\\Madinah Ethical AI Competition\\data\\cache\\fm_chronos_mv_replica.pkl"
+    ]
+  },
+  {
+    "path": "logs/bank_v2_fm_moirai.log",
+    "lines": 11,
+    "failure_markers": [],
+    "tail": [
+      "A moirai 66 tasks",
+      "B moirai 77 tasks",
+      "C moirai 77 tasks",
+      "D moirai 66 tasks",
+      "E moirai 66 tasks",
+      "F moirai 77 tasks",
+      "S1 moirai 16 tasks",
+      "S2 moirai 18 tasks",
+      "S3 moirai 12 tasks",
+      "S4 moirai 12 tasks",
+      "wrote D:\\Madinah Ethical AI Competition\\data\\cache\\fm_moirai_replica.pkl"
+    ]
+  },
+  {
+    "path": "logs/bank_v2_fm_moirai_large.log",
+    "lines": 11,
+    "failure_markers": [],
+    "tail": [
+      "A moirai_large 66 tasks",
+      "B moirai_large 77 tasks",
+      "C moirai_large 77 tasks",
+      "D moirai_large 66 tasks",
+      "E moirai_large 66 tasks",
+      "F moirai_large 77 tasks",
+      "S1 moirai_large 16 tasks",
+      "S2 moirai_large 18 tasks",
+      "S3 moirai_large 12 tasks",
+      "S4 moirai_large 12 tasks",
+      "wrote D:\\Madinah Ethical AI Competition\\data\\cache\\fm_moirai_large_replica.pkl"
+    ]
+  },
+  {
+    "path": "logs/bank_v2_fm_moirai_moe.log",
+    "lines": 11,
+    "failure_markers": [],
+    "tail": [
+      "A moirai_moe 66 tasks",
+      "B moirai_moe 77 tasks",
+      "C moirai_moe 77 tasks",
+      "D moirai_moe 66 tasks",
+      "E moirai_moe 66 tasks",
+      "F moirai_moe 77 tasks",
+      "S1 moirai_moe 16 tasks",
+      "S2 moirai_moe 18 tasks",
+      "S3 moirai_moe 12 tasks",
+      "S4 moirai_moe 12 tasks",
+      "wrote D:\\Madinah Ethical AI Competition\\data\\cache\\fm_moirai_moe_replica.pkl"
+    ]
+  },
+  {
+    "path": "logs/bank_v2_fm_timesfm.log",
+    "lines": 11,
+    "failure_markers": [],
+    "tail": [
+      "A timesfm 66 tasks",
+      "B timesfm 77 tasks",
+      "C timesfm 77 tasks",
+      "D timesfm 66 tasks",
+      "E timesfm 66 tasks",
+      "F timesfm 77 tasks",
+      "S1 timesfm 16 tasks",
+      "S2 timesfm 18 tasks",
+      "S3 timesfm 12 tasks",
+      "S4 timesfm 12 tasks",
+      "wrote D:\\Madinah Ethical AI Competition\\data\\cache\\fm_timesfm_replica.pkl"
+    ]
+  },
+  {
+    "path": "logs/bank_v2_fm_tirex.log",
+    "lines": 11,
+    "failure_markers": [],
+    "tail": [
+      "A tirex 66 tasks",
+      "B tirex 77 tasks",
+      "C tirex 77 tasks",
+      "D tirex 66 tasks",
+      "E tirex 66 tasks",
+      "F tirex 77 tasks",
+      "S1 tirex 16 tasks",
+      "S2 tirex 18 tasks",
+      "S3 tirex 12 tasks",
+      "S4 tirex 12 tasks",
+      "wrote D:\\Madinah Ethical AI Competition\\data\\cache\\fm_tirex_replica.pkl"
+    ]
+  },
+  {
+    "path": "logs/bank_v2_fm_toto.log",
+    "lines": 11,
+    "failure_markers": [],
+    "tail": [
+      "A toto 66 tasks",
+      "B toto 77 tasks",
+      "C toto 77 tasks",
+      "D toto 66 tasks",
+      "E toto 66 tasks",
+      "F toto 77 tasks",
+      "S1 toto 16 tasks",
+      "S2 toto 18 tasks",
+      "S3 toto 12 tasks",
+      "S4 toto 12 tasks",
+      "wrote D:\\Madinah Ethical AI Competition\\data\\cache\\fm_toto_replica.pkl"
+    ]
+  },
+  {
+    "path": "logs/bank_v2_imputer.log",
+    "lines": 9495,
+    "failure_markers": [],
+    "tail": [
+      "Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]",
+      "Writing model shards: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1/1 [00:07<00:00,  7.13s/it]",
+      "Writing model shards: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1/1 [00:07<00:00,  7.13s/it]",
+      "20260905_1900 imputer fine-tuned -> D:\\Madinah Ethical AI Competition\\models\\chronos_ckpt\\imp_v2\\20260905_1900\\final",
+      "wrote C chronos_ms_ft rows 504 non-null 504",
+      "wrote E chronos_ms_ft rows 263 non-null 263",
+      "wrote D chronos_ms_ft rows 475 non-null 475",
+      "wrote F chronos_ms_ft rows 289 non-null 289",
+      "wrote S1 chronos_ms_ft rows 95 non-null 95",
+      "wrote S2 chronos_ms_ft rows 76 non-null 76",
+      "wrote S3 chronos_ms_ft rows 56 non-null 56",
+      "wrote S4 chronos_ms_ft rows 107 non-null 107"
+    ]
+  },
+  {
+    "path": "logs/bank_v2_r11v2.log",
+    "lines": 41,
+    "failure_markers": [
+      "17: Traceback (most recent call last):"
+    ],
+    "tail": [
+      "    return arr.map(mapper, na_action=na_action)",
+      "           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "  File \"C:\\Users\\Toooo\\AppData\\Roaming\\Python\\Python314\\site-packages\\pandas\\core\\arrays\\arrow\\array.py\", line 1827, in map",
+      "    return super().map(mapper, na_action)",
+      "           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^",
+      "  File \"C:\\Users\\Toooo\\AppData\\Roaming\\Python\\Python314\\site-packages\\pandas\\core\\arrays\\base.py\", line 2745, in map",
+      "    return map_array(self, mapper, na_action=na_action)",
+      "  File \"C:\\Users\\Toooo\\AppData\\Roaming\\Python\\Python314\\site-packages\\pandas\\core\\algorithms.py\", line 1704, in map_array",
+      "    indexer = mapper.index.get_indexer(arr)",
+      "  File \"C:\\Users\\Toooo\\AppData\\Roaming\\Python\\Python314\\site-packages\\pandas\\core\\indexes\\base.py\", line 3728, in get_indexer",
+      "    raise InvalidIndexError(self._requires_unique_msg)",
+      "pandas.errors.InvalidIndexError: Reindexing only valid with uniquely valued Index objects"
+    ]
+  },
+  {
+    "path": "logs/build_v38gpool.log",
+    "lines": 8,
+    "failure_markers": [],
+    "tail": [
+      "pool rows 17597 (1927 from the test day); query minutes 615",
+      "  v2 seed 0 done",
+      "  v2 seed 1 done",
+      "  v2 seed 2 done",
+      "  latest seed 0 done",
+      "  latest seed 1 done",
+      "  latest seed 2 done",
+      "v38gpool: 280 Friday hidden cam_G rows changed, mean |shift| 0.58 people (mean v36shr 9.8, mean model 9.7, mean pooled 10.1, mean ref 9.8); checked"
+    ]
+  },
+  {
+    "path": "logs/chronos_seeds.log",
+    "lines": 14747,
+    "failure_markers": [
+      "14723: Traceback (most recent call last):"
+    ],
+    "tail": [
+      "    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "  File \"C:\\Users\\Toooo\\AppData\\Roaming\\Python\\Python314\\site-packages\\transformers\\modeling_utils.py\", line 3605, in save_pretrained",
+      "    safe_save_file(shard_state_dict, filename, metadata=metadata)",
+      "    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "  File \"C:\\Users\\Toooo\\AppData\\Roaming\\Python\\Python314\\site-packages\\safetensors\\torch.py\", line 323, in save_file",
+      "    serialize_file(",
+      "    ~~~~~~~~~~~~~~^",
+      "        _flatten_as_ptr(tensors, keep_references_alive), filename, metadata=metadata",
+      "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "    )",
+      "    ^",
+      "safetensors._safetensors_rust.SafetensorError: Error while serializing: I/O error: There is not enough space on the disk. (os error 112)"
+    ]
+  },
+  {
+    "path": "logs/d_specialist.log",
+    "lines": 82,
+    "failure_markers": [],
+    "tail": [
+      "week3   latest  0.625  0.577  0.705  0.528  0.609",
+      "week    latest  0.612  0.584  0.712  0.532  0.610",
+      "week3   v2      0.645  0.581  0.693  0.557  0.619",
+      "all     v2      0.670  0.602  0.693  0.538  0.626",
+      "donor   v2      0.705  0.561  0.735  0.530  0.633",
+      "base    v2      0.720  0.570  0.716  0.545  0.638",
+      "week    v2      0.722  0.582  0.762  0.556  0.656",
+      "donor   gbm     0.647  0.704  0.776  0.609  0.684",
+      "week    gbm     0.633  0.707  0.777  0.639  0.689",
+      "all     gbm     0.619  0.714  0.789  0.639  0.690",
+      "base    gbm     0.658  0.770  0.786  0.625  0.710",
+      "week3   gbm     0.621  0.766  0.770  0.683  0.710"
+    ]
+  },
+  {
+    "path": "logs/hidden_week_flag.log",
+    "lines": 18,
+    "failure_markers": [],
+    "tail": [
+      "wrote D:\\Madinah Ethical AI Competition\\data\\preds\\v29wk\\tabpfn_hidden_week_v2.pkl",
+      "v2 hidden|20260918_1100|cam_B mean before 29.2 after 28.9",
+      "v2 hidden|20260918_1100|cam_G mean before 9.3 after 9.3",
+      "v2 hidden|20260919_1100|cam_D mean before 28.9 after 29.1",
+      "[1/3] hidden|20260918_1100|cam_B ctx=2021 test=284 (56s)",
+      "[2/3] hidden|20260918_1100|cam_G ctx=1886 test=280 (76s)",
+      "[3/3] hidden|20260919_1100|cam_D ctx=2085 test=285 (104s)",
+      "wrote D:\\Madinah Ethical AI Competition\\data\\preds\\v29wk\\tabpfn_hidden_week_latest.pkl",
+      "latest hidden|20260918_1100|cam_B mean before 30.2 after 29.9",
+      "latest hidden|20260918_1100|cam_G mean before 10.2 after 10.1",
+      "latest hidden|20260919_1100|cam_D mean before 27.1 after 27.7",
+      "wrote D:\\Madinah Ethical AI Competition\\data\\preds\\v29wk\\tabpfn.csv"
+    ]
+  },
+  {
+    "path": "logs/hidf1s1.log",
+    "lines": 1425,
+    "failure_markers": [],
+    "tail": [
+      "  5%|\u258c         | 20/400 [01:01<20:09,  3.18s/it]",
+      "  5%|\u258c         | 21/400 [01:04<19:59,  3.16s/it]",
+      "  6%|\u258c         | 22/400 [01:07<19:53,  3.16s/it]",
+      "  6%|\u258c         | 23/400 [01:10<19:48,  3.15s/it]",
+      "  6%|\u258c         | 24/400 [01:13<19:41,  3.14s/it]",
+      "  6%|\u258b         | 25/400 [01:16<19:32,  3.13s/it]",
+      "  6%|\u258b         | 26/400 [01:19<19:30,  3.13s/it]",
+      "  7%|\u258b         | 27/400 [01:22<19:29,  3.13s/it]",
+      "  7%|\u258b         | 28/400 [01:26<19:29,  3.15s/it]",
+      "  7%|\u258b         | 29/400 [01:29<19:31,  3.16s/it]",
+      "  8%|\u258a         | 30/400 [01:32<19:27,  3.15s/it]",
+      "  8%|\u258a         | 31/400 [01:35<19:21,  3.15s/it]"
+    ]
+  },
+  {
+    "path": "logs/level_jitter_v2.log",
+    "lines": 10,
+    "failure_markers": [],
+    "tail": [
+      "A: pool rows 14055 (1184 from the test day, 2689 of the targets), truth rows 424",
+      "  A     cam_B prod     0.8290  (102s)",
+      "  A     cam_B jit0.1   1.2047  (102s)",
+      "  A     cam_B jit0.2   1.2879  (102s)",
+      "  A     cam_B jit0.35  1.5095  (102s)",
+      "  A     cam_G prod     1.0032  (189s)",
+      "  A     cam_G jit0.1   1.2072  (189s)",
+      "  A     cam_G jit0.2   1.2305  (189s)",
+      "  A     cam_G jit0.35  1.2593  (189s)",
+      "E: pool rows 14256 (1385 from the test day, 2689 of the targets), truth rows 448"
+    ]
+  },
+  {
+    "path": "logs/moirai_cov_ft.log",
+    "lines": 28,
+    "failure_markers": [],
+    "tail": [
+      "  step 400/1000 loss 0.0799 (53s)",
+      "  step 500/1000 loss 0.0786 (66s)",
+      "  step 600/1000 loss 0.0721 (79s)",
+      "  step 700/1000 loss 0.0705 (92s)",
+      "  step 800/1000 loss 0.0723 (105s)",
+      "  step 900/1000 loss 0.0694 (118s)",
+      "  step 1000/1000 loss 0.0709 (132s)",
+      "20260919_1100 predicted 771 tasks",
+      "wrote D:\\Madinah Ethical AI Competition\\data\\cache\\fm_moirai_cov_ft.pkl",
+      "fm_moirai_cov_ft.pkl | rows 8177 | model 0.8425 | Chronos-ft 0.6006 | 50/50 0.6695 | 25/75 0.6144",
+      "   20260918 model 0.8791 Chronos-ft 0.626 50/50 0.7071",
+      "   20260919 model 0.7943 Chronos-ft 0.5671 50/50 0.62"
+    ]
+  },
+  {
+    "path": "logs/moirai_cov_ft2.log",
+    "lines": 90,
+    "failure_markers": [],
+    "tail": [
+      "  step 2100/3000 loss 0.0565 (288s)",
+      "  step 2200/3000 loss 0.0560 (302s)",
+      "  step 2300/3000 loss 0.0552 (316s)",
+      "  step 2400/3000 loss 0.0569 (329s)",
+      "  step 2500/3000 loss 0.0548 (343s)",
+      "  step 2600/3000 loss 0.0537 (358s)",
+      "  step 2700/3000 loss 0.0530 (372s)",
+      "  step 2800/3000 loss 0.0537 (386s)",
+      "  step 2900/3000 loss 0.0530 (400s)",
+      "  step 3000/3000 loss 0.0520 (413s)",
+      "20260919_1100 predicted 771 tasks",
+      "wrote D:\\Madinah Ethical AI Competition\\data\\cache\\fm_moirai_cov_ft3k.pkl"
+    ]
+  },
+  {
+    "path": "logs/partner_hidden_v2.log",
+    "lines": 44,
+    "failure_markers": [],
+    "tail": [
+      "  Sat19 cam_G prod     0.7942  partner 20260912_1100 (571 rows) 156s",
+      "  Sat19 cam_G partner  0.8431  partner 20260912_1100 (571 rows) 156s",
+      "  Sat19 cam_G up3      0.7738  partner 20260912_1100 (571 rows) 156s",
+      "  Sat19 cam_G mix50    0.8153  partner 20260912_1100 (571 rows) 156s",
+      "",
+      "rehearsal      A             D             E         Sat19          mean",
+      "cam        cam_B  cam_G  cam_B  cam_G  cam_B  cam_G  cam_B  cam_G       ",
+      "variant                                                                 ",
+      "prod       0.829  1.003  0.646  0.708  0.789  0.836  0.566  0.794  0.771",
+      "up3        0.892  1.062  0.659  0.731  0.885  0.865  0.544  0.774  0.801",
+      "mix50      1.057  1.154  0.704  0.771  1.037  0.970  0.508  0.815  0.877",
+      "partner    1.332  1.307  0.861  0.879  1.262  1.091  0.498  0.843  1.009"
+    ]
+  },
+  {
+    "path": "logs/perday_median_v2.log",
+    "lines": 58,
+    "failure_markers": [],
+    "tail": [
+      "  Sat19 cam_G mix50    0.7168  (days 6, fri 2, 115s)",
+      "  Sat19 cam_G fri_med  0.8134  (days 6, fri 2, 115s)",
+      "",
+      "rehearsal      A             D             E         Sat19          mean",
+      "cam        cam_B  cam_G  cam_B  cam_G  cam_B  cam_G  cam_B  cam_G       ",
+      "variant                                                                 ",
+      "prod       0.829  1.003  0.646  0.708  0.789  0.836  0.566  0.794  0.771",
+      "mix50      1.045  1.061  0.672  0.771  0.924  0.883  0.649  0.717  0.840",
+      "pd_mean    1.262  1.122  0.771  0.835  1.061  0.911  0.808  0.736  0.938",
+      "pd_trim    1.301  1.111  0.776  0.860  1.073  0.916  0.818  0.734  0.948",
+      "pd_med     1.331  1.136  0.791  0.870  1.101  0.938  0.847  0.714  0.966",
+      "fri_med      NaN    NaN  0.925  0.929    NaN    NaN  1.258  0.813  0.981"
+    ]
+  },
+  {
+    "path": "logs/pooled_hidden_latestfri.log",
+    "lines": 16,
+    "failure_markers": [],
+    "tail": [
+      "  A     cam_G pool      0.8691 (206s)",
+      "E: pool rows 14256 (1385 from the test day, 2689 of the targets), truth rows 448",
+      "  E     cam_B prod      0.8761 (219s)",
+      "  E     cam_B pool      0.9865 (311s)",
+      "  E     cam_G prod      0.7271 (318s)",
+      "  E     cam_G pool      0.6786 (409s)",
+      "",
+      "rehearsal      A             E          mean",
+      "cam        cam_B  cam_G  cam_B  cam_G       ",
+      "variant                                     ",
+      "prod       0.858  0.919  0.876  0.727  0.845",
+      "pool       1.076  0.869  0.986  0.679  0.903"
+    ]
+  },
+  {
+    "path": "logs/pooled_hidden_v2.log",
+    "lines": 44,
+    "failure_markers": [],
+    "tail": [
+      "  Sat19 cam_G prod      0.7942 (3682s)",
+      "  Sat19 cam_G pool      0.8915 (3855s)",
+      "  Sat19 cam_G pool_tgt  1.0423 (4028s)",
+      "  Sat19 cam_G pool_td   1.2348 (4200s)",
+      "",
+      "rehearsal      A             D             E         Sat19          mean",
+      "cam        cam_B  cam_G  cam_B  cam_G  cam_B  cam_G  cam_B  cam_G       ",
+      "variant                                                                 ",
+      "prod       0.829  1.003  0.646  0.708  0.789  0.836  0.566  0.794  0.771",
+      "pool       1.008  0.903  0.691  0.713  0.907  0.705  0.729  0.892  0.818",
+      "pool_tgt   1.015  0.932  0.679  0.726  0.917  0.708  0.763  1.042  0.848",
+      "pool_td    1.032  0.900  0.682  0.751  0.974  0.679  0.755  1.235  0.876"
+    ]
+  },
+  {
+    "path": "logs/pooled_hidden_v2fri.log",
+    "lines": 16,
+    "failure_markers": [],
+    "tail": [
+      "  A     cam_G pool      0.9025 (356s)",
+      "E: pool rows 14256 (1385 from the test day, 2689 of the targets), truth rows 448",
+      "  E     cam_B prod      0.7887 (365s)",
+      "  E     cam_B pool      0.9067 (537s)",
+      "  E     cam_G prod      0.8358 (542s)",
+      "  E     cam_G pool      0.7050 (713s)",
+      "",
+      "rehearsal      A             E          mean",
+      "cam        cam_B  cam_G  cam_B  cam_G       ",
+      "variant                                     ",
+      "prod       0.829  1.003  0.789  0.836  0.864",
+      "pool       1.008  0.903  0.907  0.705  0.881"
+    ]
+  },
+  {
+    "path": "logs/repro_r11.log",
+    "lines": 11,
+    "failure_markers": [],
+    "tail": [
+      "[A] running all",
+      "[B] running all",
+      "D:\\Madinah Ethical AI Competition\\scripts\\score_replica.py:75: RuntimeWarning: invalid value encountered in scalar divide",
+      "  out[k] = np.abs(g.p - g.truth).sum() / np.abs(g.ref - g.truth).sum()",
+      "r11@A                  score 0.7823 | forecast 0.5628 hidden 0.8728 hidden-future 0.7477 missing 0.9460",
+      "r11@B                  score 0.6764 | forecast 0.5712 hidden 0.6628 hidden-future 0.5763 missing 0.8953",
+      "r11 pooled             score 0.7358 | forecast 0.5658 hidden 0.7861 hidden-future 0.6665 missing 0.9247",
+      "  gbm alone            score 0.7525 | forecast 0.5736 hidden 0.9093 hidden-future 0.5942 missing 0.9328",
+      "  tabpfn_latest alone  score 0.7400 | forecast 0.5681 hidden 0.7757 hidden-future 0.6756 missing 0.9406",
+      "  tabpfn_v2 alone      score 0.7828 | forecast 0.5091 hidden 0.8170 hidden-future 0.8027 missing 1.0024",
+      "  chronos alone        score nan | forecast 0.6913 hidden nan hidden-future nan missing nan"
+    ]
+  },
+  {
+    "path": "logs/sameweek_tabpfn.log",
+    "lines": 19,
+    "failure_markers": [],
+    "tail": [
+      "('20260919_1100', ('cam_B', 'cam_G'), 'cam_G') other test day in context: False (309s)",
+      "('20260919_1100', ('cam_A',), 'cam_A') other test day in context: True (354s)",
+      "('20260919_1100', ('cam_C',), 'cam_C') other test day in context: True (396s)",
+      "('20260919_1100', ('cam_E',), 'cam_E') other test day in context: True (427s)",
+      "('20260919_1100', ('cam_F',), 'cam_F') other test day in context: True (470s)",
+      "('20260919_1100', ('cam_H',), 'cam_H') other test day in context: True (515s)",
+      "",
+      "all          {'base': np.float64(0.5522), 'dup3': np.float64(0.6317), 'week': np.float64(0.4911), 'week3': np.float64(0.5774)}",
+      "fold 20260918 {'base': np.float64(0.485), 'dup3': np.float64(0.5699), 'week': np.float64(0.4671), 'week3': np.float64(0.5174)}",
+      "real B/G/D   {'base': np.float64(0.7801), 'dup3': np.float64(0.7801), 'week': np.float64(0.7801), 'week3': np.float64(0.7801)}",
+      "other cams   {'base': np.float64(0.5303), 'dup3': np.float64(0.6175), 'week': np.float64(0.4633), 'week3': np.float64(0.558)}",
+      "fold 20260919 {'base': np.float64(0.6501), 'dup3': np.float64(0.7219), 'week': np.float64(0.526), 'week3': np.float64(0.665)}"
+    ]
+  },
+  {
+    "path": "logs/share_hidden.log",
+    "lines": 19,
+    "failure_markers": [],
+    "tail": [
+      "('20260919_1100', ('cam_B', 'cam_G'), 'cam_G') other test day in context: False (191s)",
+      "('20260919_1100', ('cam_A',), 'cam_A') other test day in context: True (218s)",
+      "('20260919_1100', ('cam_C',), 'cam_C') other test day in context: True (244s)",
+      "('20260919_1100', ('cam_E',), 'cam_E') other test day in context: True (262s)",
+      "('20260919_1100', ('cam_F',), 'cam_F') other test day in context: True (287s)",
+      "('20260919_1100', ('cam_H',), 'cam_H') other test day in context: True (316s)",
+      "",
+      "all          {'base': np.float64(0.5522), 'share': np.float64(1.6716), 'share_week': np.float64(1.5652), 'base+share': np.float64(1.0143)}",
+      "fold 20260918 {'base': np.float64(0.485), 'share': np.float64(2.1375), 'share_week': np.float64(1.9876), 'base+share': np.float64(1.2098)}",
+      "real B/G/D   {'base': np.float64(0.7801), 'share': np.float64(0.8383), 'share_week': np.float64(0.8383), 'base+share': np.float64(0.7632)}",
+      "other cams   {'base': np.float64(0.5303), 'share': np.float64(1.7515), 'share_week': np.float64(1.6349), 'base+share': np.float64(1.0384)}",
+      "fold 20260919 {'base': np.float64(0.6501), 'share': np.float64(0.992), 'share_week': np.float64(0.949), 'base+share': np.float64(0.7292)}"
+    ]
+  },
+  {
+    "path": "logs/submit_1105.log",
+    "lines": 29,
+    "failure_markers": [],
+    "tail": [
+      "--- scores 2026-11-05T03:05:30.6034199+03:00",
+      "     ref  fileName        date                        description                                                                                                                                                                                    status                     publicScore  privateScore  ",
+      "--------  --------------  --------------------------  ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------  -------------------------  -----------  ------------  ",
+      "58002605  probe_ms.csv    2026-11-05 00:03:38.020000  PROBE (not a model): v27ms with Friday missing holes = host reference; reads v27ms's Friday missing score                                                                                      SubmissionStatus.COMPLETE  0.794                      ",
+      "58002553  probe_fc.csv    2026-11-05 00:03:09.007000  PROBE (not a model): v27ms with Friday forecast holes = host reference; reads v27ms's Friday forecast score                                                                                    SubmissionStatus.COMPLETE  0.789                      ",
+      "58002490  v31sat.csv      2026-11-05 00:02:39.480000  v31sat: v30cf + Saturday only: forecast = gbm .1 / fine-tuned Chronos .2 / TabPFN v2 .7, camera D hidden-future = GBM alone (weights chosen on 4 Saturday tests, 4 D rehearsals)               SubmissionStatus.COMPLETE  0.719                      ",
+      "58002406  v30cf.csv       2026-11-05 00:02:09.950000  v30cf: v27ms + 0.3 change model on FRIDAY hidden-future (B, G): other cameras' movement + prayer clock predict the hidden camera's next-15-min change; offline hf 0.559 -> 0.523               SubmissionStatus.COMPLETE  0.719                      ",
+      "57969743  v28_23d.csv     2026-11-04 03:40:28.703000  v28_23d: v27ms + FM forecast weight lowered 0.5 -> 0.35 (gbm .15, TabPFN .50); 0.65 scored +0.012, so probing the other side                                                                   SubmissionStatus.COMPLETE  0.718                      ",
+      "57963943  v26.csv         2026-11-04 00:03:37.277000  v26: v22fm with 7 forecasters averaged: fine-tuned + zero-shot Chronos-2, TimesFM-2.5, Moirai-2, TiRex, Toto, multivariate Chronos-2                                                           SubmissionStatus.COMPLETE  0.724                      ",
+      "57963885  v27ms.csv       2026-11-04 00:03:06.353000  v27ms: v22fm + missing 0.4 GBM / 0.4 TabPFN-latest / 0.2 Chronos-2 gap filler; picked by every leave-one-day-out fit, better than v10 on 4/4 days                                              SubmissionStatus.COMPLETE  0.718                      ",
+      "57963817  v23c.csv        2026-11-04 00:02:36.907000  v23c: v22fm with the FM forecast weight raised 0.5 -> 0.65 (gbm .05, TabPFN .30)                                                                                                               SubmissionStatus.COMPLETE  0.735                      ",
+      "=== done 2026-11-05T03:05:33.2992440+03:00"
+    ]
+  },
+  {
+    "path": "logs/submit_v23.log",
+    "lines": 27,
+    "failure_markers": [],
+    "tail": [
+      "hidden-future   484.0  19.60  3.18   67.91",
+      "missing         464.0  88.82  4.93  459.38",
+      "--- scores 2026-11-04T03:05:30.1849591+03:00",
+      "     ref  fileName        date                        description                                                                                                                                                                                    status                     publicScore  privateScore  ",
+      "--------  --------------  --------------------------  ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------  -------------------------  -----------  ------------  ",
+      "57963943  v26.csv         2026-11-04 00:03:37.277000  v26: v22fm with 7 forecasters averaged: fine-tuned + zero-shot Chronos-2, TimesFM-2.5, Moirai-2, TiRex, Toto, multivariate Chronos-2                                                           SubmissionStatus.COMPLETE  0.724                      ",
+      "57963885  v27ms.csv       2026-11-04 00:03:06.353000  v27ms: v22fm + missing 0.4 GBM / 0.4 TabPFN-latest / 0.2 Chronos-2 gap filler; picked by every leave-one-day-out fit, better than v10 on 4/4 days                                              SubmissionStatus.COMPLETE  0.718                      ",
+      "57963817  v23c.csv        2026-11-04 00:02:36.907000  v23c: v22fm with the FM forecast weight raised 0.5 -> 0.65 (gbm .05, TabPFN .30)                                                                                                               SubmissionStatus.COMPLETE  0.735                      ",
+      "57963730  v23a.csv        2026-11-04 00:02:07.610000  v23a: v22fm with 7 forecasters averaged (+ Chronos-Bolt, Moirai-1.1 large, Moirai-MoE)                                                                                                         SubmissionStatus.COMPLETE  0.730                      ",
+      "57939186  v22fm.csv       2026-11-03 07:56:10.633000  v22fm: v10 with the forecast foundation-model slot = mean of fine-tuned Chronos-2, zero-shot Chronos-2, TimesFM-2.5, Moirai-2                                                                  SubmissionStatus.COMPLETE  0.723                      ",
+      "57938404  v21fg.csv       2026-11-03 07:37:06.143000  v21fg: v10 + forecast gate v2 only                                                                                                                                                             SubmissionStatus.COMPLETE  0.749                      ",
+      "=== done 2026-11-04T03:05:32.6531855+03:00"
+    ]
+  },
+  {
+    "path": "logs/tabicl_hidden.log",
+    "lines": 22,
+    "failure_markers": [],
+    "tail": [
+      "('20260919_1100', ('cam_B', 'cam_G'), 'cam_G') other test day in context: False (126s)",
+      "('20260919_1100', ('cam_A',), 'cam_A') other test day in context: True (141s)",
+      "('20260919_1100', ('cam_C',), 'cam_C') other test day in context: True (155s)",
+      "('20260919_1100', ('cam_E',), 'cam_E') other test day in context: True (167s)",
+      "('20260919_1100', ('cam_F',), 'cam_F') other test day in context: True (181s)",
+      "('20260919_1100', ('cam_H',), 'cam_H') other test day in context: True (196s)",
+      "",
+      "all          {'tabpfn': np.float64(0.5522), 'tabicl': np.float64(0.6097), 'tabicl_week': np.float64(0.5898), 'tabpfn+tabicl': np.float64(0.5629)}",
+      "fold 20260918 {'tabpfn': np.float64(0.485), 'tabicl': np.float64(0.6062), 'tabicl_week': np.float64(0.5881), 'tabpfn+tabicl': np.float64(0.5324)}",
+      "real B/G/D   {'tabpfn': np.float64(0.7801), 'tabicl': np.float64(0.9088), 'tabicl_week': np.float64(0.9088), 'tabpfn+tabicl': np.float64(0.8282)}",
+      "other cams   {'tabpfn': np.float64(0.5303), 'tabicl': np.float64(0.5811), 'tabicl_week': np.float64(0.5592), 'tabpfn+tabicl': np.float64(0.5374)}",
+      "fold 20260919 {'tabpfn': np.float64(0.6501), 'tabicl': np.float64(0.6148), 'tabicl_week': np.float64(0.5923), 'tabpfn+tabicl': np.float64(0.6073)}"
+    ]
+  },
+  {
+    "path": "logs/tabpfn_bags.log",
+    "lines": 4,
+    "failure_markers": [],
+    "tail": [
+      "Sat19: train rows 72212 (5508 windows) from 7 recordings; test rows 4359/4359",
+      "  Sat19  raw y, 10k x1      0.5453 (209s)",
+      "  Sat19  smooth y, 10k x1   0.5478 (407s)",
+      "  Sat19  smooth y, 10k x5   0.5511 (1400s)"
+    ]
+  },
+  {
+    "path": "logs/tabpfn_ctx.log",
+    "lines": 7,
+    "failure_markers": [],
+    "tail": [
+      "Sat19: train rows 72212 (5508 windows) from 7 recordings; test rows 4359/4359",
+      "  Sat19  raw y, 10k x1      0.5453 (210s)",
+      "  Sat19  raw y, 20k x1      0.5407 (898s)",
+      "  Sat19  raw y, 30k x1      0.5410 (2370s)",
+      "B: train rows 59185 (5162 windows) from 7 recordings; test rows 915/915",
+      "  B      raw y, 10k x1      0.5786 (2422s)",
+      "  B      raw y, 20k x1      0.5723 (2564s)"
+    ]
+  },
+  {
+    "path": "logs/tabpfn_ctx2.log",
+    "lines": 11,
+    "failure_markers": [],
+    "tail": [
+      "Sat19: train rows 72212 (5508 windows) from 7 recordings; test rows 4359/4359",
+      "  Sat19  ratio y, 10k x1    0.5431 (210s)",
+      "  Sat19  ratio y, 20k x1    0.5430 (907s)",
+      "B: train rows 59185 (5162 windows) from 7 recordings; test rows 915/915",
+      "  B      ratio y, 10k x1    0.5246 (960s)",
+      "  B      ratio y, 20k x1    0.5342 (1105s)",
+      "",
+      "       bank (prod 5 bags)  ratio y, 10k x1  ratio y, 20k x1",
+      "test                                                       ",
+      "Sat19              0.5402           0.5431           0.5430",
+      "B                  0.5374           0.5246           0.5342"
+    ]
+  },
+  {
+    "path": "logs/tabpfn_ft2_spike.log",
+    "lines": 1682,
+    "failure_markers": [],
+    "tail": [
+      "Finetuning Epoch 15/100:  67%|\u2588\u2588\u2588\u2588\u2588\u2588\u258b   | 2/3 [00:02<00:01,  1.50s/it, loss=0.5449]",
+      "Finetuning Epoch 15/100:  67%|\u2588\u2588\u2588\u2588\u2588\u2588\u258b   | 2/3 [00:04<00:01,  1.50s/it, loss=0.4886]",
+      "Finetuning Epoch 15/100: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 3/3 [00:04<00:00,  1.50s/it, loss=0.4886]",
+      "Finetuning Epoch 15/100: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 3/3 [00:04<00:00,  1.50s/it, loss=0.4886]",
+      "    finetune {'epochs': 100, 'learning_rate': 5e-05, 'time_limit': 300, 'n_finetune_ctx_plus_query_samples': 512, 'mae_loss_weight': 1.0, 'mse_loss_weight': 0.0}: 123s, peak GPU 1.3 GB",
+      "('20260919_1100', ('cam_H',), 'cam_H') other test day in context: True (1508s)",
+      "",
+      "all          {'base': np.float64(0.5522), 'ft2': np.float64(0.5525)}",
+      "fold 20260918 {'base': np.float64(0.485), 'ft2': np.float64(0.4503)}",
+      "real B/G/D   {'base': np.float64(0.7801), 'ft2': np.float64(0.7178)}",
+      "other cams   {'base': np.float64(0.5303), 'ft2': np.float64(0.5366)}",
+      "fold 20260919 {'base': np.float64(0.6501), 'ft2': np.float64(0.7014)}"
+    ]
+  },
+  {
+    "path": "logs/tabpfn_ft_spike.log",
+    "lines": 1600,
+    "failure_markers": [],
+    "tail": [
+      "Finetuning Epoch 12/30:   0%|          | 0/1 [00:00<?, ?it/s]",
+      "Finetuning Epoch 12/30:   0%|          | 0/1 [00:16<?, ?it/s, loss=0.4464]",
+      "Finetuning Epoch 12/30: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1/1 [00:16<00:00, 16.21s/it, loss=0.4464]",
+      "Finetuning Epoch 12/30: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1/1 [00:16<00:00, 16.21s/it, loss=0.4464]",
+      "    finetune {'mae_loss_weight': 1.0, 'mse_loss_weight': 0.0}: 282s, peak GPU 4.9 GB",
+      "('20260919_1100', ('cam_H',), 'cam_H') other test day in context: True (5036s)",
+      "",
+      "all          {'base': np.float64(0.5522), 'ft': np.float64(0.556), 'ft_mae': np.float64(0.5554)}",
+      "fold 20260918 {'base': np.float64(0.485), 'ft': np.float64(0.4883), 'ft_mae': np.float64(0.484)}",
+      "real B/G/D   {'base': np.float64(0.7801), 'ft': np.float64(0.7903), 'ft_mae': np.float64(0.7802)}",
+      "other cams   {'base': np.float64(0.5303), 'ft': np.float64(0.5335), 'ft_mae': np.float64(0.5338)}",
+      "fold 20260919 {'base': np.float64(0.6501), 'ft': np.float64(0.6546), 'ft_mae': np.float64(0.6595)}"
+    ]
+  },
+  {
+    "path": "logs/tabpfn_smooth.log",
+    "lines": 11,
+    "failure_markers": [],
+    "tail": [
+      "B: train rows 59185 (5162 windows) from 7 recordings; test rows 915/915",
+      "  B      raw     {'raw seed0': np.float64(0.5246), 'raw seed1': np.float64(0.5319), 'raw seed2': np.float64(0.4963), 'raw mean of 3': np.float64(0.5125)} (144s)",
+      "  B      smooth  {'smooth seed0': np.float64(0.5239), 'smooth seed1': np.float64(0.5395), 'smooth seed2': np.float64(0.4909), 'smooth mean of 3': np.float64(0.5144)} (279s)",
+      "Sat19: train rows 72212 (5508 windows) from 7 recordings; test rows 4359/4359",
+      "  Sat19  raw     {'raw seed0': np.float64(0.5431), 'raw seed1': np.float64(0.5601), 'raw mean of 2': np.float64(0.5465)} (709s)",
+      "  Sat19  smooth  {'smooth seed0': np.float64(0.5507), 'smooth seed1': np.float64(0.553), 'smooth mean of 2': np.float64(0.5485)} (1116s)",
+      "",
+      "       bank (prod)  raw seed0  raw seed1  raw seed2  raw mean of 3  smooth seed0  smooth seed1  smooth seed2  smooth mean of 3  raw mean of 2  smooth mean of 2",
+      "test                                                                                                                                                           ",
+      "B           0.5374     0.5246     0.5319     0.4963         0.5125        0.5239        0.5395        0.4909            0.5144            NaN               NaN",
+      "Sat19       0.5402     0.5431     0.5601        NaN            NaN        0.5507        0.5530           NaN               NaN         0.5465            0.5485"
+    ]
+  },
+  {
+    "path": "logs/tirex_ft.log",
+    "lines": 26,
+    "failure_markers": [],
+    "tail": [
+      "  step 300/1000 loss 0.0838 (149s)",
+      "  step 400/1000 loss 0.0711 (200s)",
+      "  step 500/1000 loss 0.0666 (252s)",
+      "  step 600/1000 loss 0.0686 (302s)",
+      "  step 700/1000 loss 0.0618 (357s)",
+      "  step 800/1000 loss 0.0719 (403s)",
+      "  step 900/1000 loss 0.0651 (449s)",
+      "  step 1000/1000 loss 0.0679 (496s)",
+      "wrote D:\\Madinah Ethical AI Competition\\data\\cache\\fm_tirex_ft.pkl",
+      "rows 8177 | last value 1.0 | TiRex fine-tuned 0.9623 | Chronos fine-tuned 0.6006 | 50/50 0.7095",
+      "  20260918_1100 TiRex-ft 1.0554 Chronos-ft 0.626 50/50 0.754",
+      "  20260919_1100 TiRex-ft 0.8399 Chronos-ft 0.5671 50/50 0.651"
+    ]
+  },
+  {
+    "path": "logs/weekday_d_latest.log",
+    "lines": 6,
+    "failure_markers": [],
+    "tail": [
+      "B: pool rows 14247 (1445 from the test day, 1475 of the targets), truth rows 187",
+      "  B     Sat prod     0.6314  (same-weekday rows 439 of 1475, 62s)",
+      "  B     Sat wd_x2    0.6290  (same-weekday rows 439 of 1475, 62s)",
+      "  B     Sat wd_x3    0.6336  (same-weekday rows 439 of 1475, 62s)",
+      "  B     Sat wd_only  0.9358  (same-weekday rows 439 of 1475, 62s)",
+      "F: pool rows 14437 (1635 from the test day, 1475 of the targets), truth rows 235"
+    ]
+  },
+  {
+    "path": "logs/weekday_d_v2.log",
+    "lines": 27,
+    "failure_markers": [],
+    "tail": [
+      "Fri18: pool rows 17338 (1668 from the test day, 1826 of the targets), truth rows 241",
+      "  Fri18 Fri prod     0.5447  (same-weekday rows 777 of 1826, 133s)",
+      "  Fri18 Fri wd_x2    0.5820  (same-weekday rows 777 of 1826, 133s)",
+      "  Fri18 Fri wd_x3    0.5889  (same-weekday rows 777 of 1826, 133s)",
+      "  Fri18 Fri wd_only  0.5031  (same-weekday rows 777 of 1826, 133s)",
+      "",
+      "rehearsal      B      C      F  Fri18  sat_mean",
+      "variant                                        ",
+      "wd_x3      0.670  0.590  0.691  0.589     0.680",
+      "wd_x2      0.692  0.561  0.706  0.582     0.699",
+      "prod       0.720  0.570  0.716  0.545     0.718",
+      "wd_only    0.849  0.831  1.035  0.503     0.942"
+    ]
+  },
+  {
+    "path": "logs/window_tabpfn.log",
+    "lines": 9,
+    "failure_markers": [],
+    "tail": [
+      "Sat19: train rows 72212 (5508 windows) from 7 recordings; test rows 4359/4359",
+      "  Sat19  {'bank tabpfn_v2': np.float64(0.5402), 'per_min': np.float64(0.5453), 'window': np.float64(0.6149), 'shaped': np.float64(0.5549), 'per_min+window /2': np.float64(0.5607)} (209s)",
+      "B: train rows 59185 (5162 windows) from 7 recordings; test rows 915/915",
+      "  B      {'bank tabpfn_v2': np.float64(0.5374), 'per_min': np.float64(0.5786), 'window': np.float64(0.8046), 'shaped': np.float64(0.7919), 'per_min+window /2': np.float64(0.6611)} (266s)",
+      "D: train rows 59185 (5162 windows) from 7 recordings; test rows 810/810",
+      "  D      {'bank tabpfn_v2': np.float64(0.4987), 'per_min': np.float64(0.5161), 'window': np.float64(0.6504), 'shaped': np.float64(0.5873), 'per_min+window /2': np.float64(0.557)} (321s)",
+      "F: train rows 59185 (5162 windows) from 7 recordings; test rows 1005/1005",
+      "  F      {'bank tabpfn_v2': np.float64(0.4851), 'per_min': np.float64(0.5419), 'window': np.float64(0.6702), 'shaped': np.float64(0.5545), 'per_min+window /2': np.float64(0.5561)} (414s)",
+      "Fri18: train rows 73499 (5680 windows) from 7 recordings; test rows 3818/3818"
+    ]
+  },
+  {
+    "path": "experiments/cv_lab.py",
+    "lines": 117,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/deep_impute_exp.py",
+    "lines": 124,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_change_model.py",
+    "lines": 160,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_chronos_hidden.py",
+    "lines": 409,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_crowd_flow.py",
+    "lines": 109,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_d_specialist.py",
+    "lines": 178,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_d_specialist_hf.py",
+    "lines": 117,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_dayscale.py",
+    "lines": 134,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_denoise.py",
+    "lines": 71,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_dfm_probe.py",
+    "lines": 44,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_dual.py",
+    "lines": 94,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_dual_missing.py",
+    "lines": 82,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_error_budget.py",
+    "lines": 71,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_forecast_new.py",
+    "lines": 71,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_gate_v3.py",
+    "lines": 122,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_hf_stack.py",
+    "lines": 65,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_hf_via_forecast.py",
+    "lines": 60,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_hidden.py",
+    "lines": 79,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_hidden2.py",
+    "lines": 67,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_hidden_expert_v19.py",
+    "lines": 82,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_level_jitter.py",
+    "lines": 67,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_level_oracles.py",
+    "lines": 116,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_llm_fm.py",
+    "lines": 585,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_masked_tab_fc.py",
+    "lines": 61,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_missing_dfm.py",
+    "lines": 67,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_missing_lr.py",
+    "lines": 46,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_missing_noise.py",
+    "lines": 144,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_missing_tabpfn.py",
+    "lines": 62,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_missing_v2.py",
+    "lines": 71,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_models.py",
+    "lines": 59,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_partner_hidden.py",
+    "lines": 61,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_perday_median.py",
+    "lines": 92,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_pooled_hidden.py",
+    "lines": 144,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_push.py",
+    "lines": 126,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_same_week_transfer.py",
+    "lines": 110,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_sameday_amount.py",
+    "lines": 53,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_sameday_fc.py",
+    "lines": 341,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_sameweek_tabpfn.py",
+    "lines": 179,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_smooth_tab.py",
+    "lines": 135,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_tab_seeds.py",
+    "lines": 85,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_tabpfn_bags.py",
+    "lines": 42,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_tabpfn_compare.py",
+    "lines": 52,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_tabpfn_fc_hidIM.py",
+    "lines": 109,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_tabpfn_hidden.py",
+    "lines": 79,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_tabpfn_more.py",
+    "lines": 111,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_tabpfn_smooth.py",
+    "lines": 39,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_transductive_missing.py",
+    "lines": 64,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_transductive_missing_tune.py",
+    "lines": 64,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_week_calib.py",
+    "lines": 81,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_weekday_d.py",
+    "lines": 57,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_weights.py",
+    "lines": 66,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/exp_window_tabpfn.py",
+    "lines": 117,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "experiments/local_gpu_bench.py",
+    "lines": 32,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/ablation_json.py",
+    "lines": 38,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/audit_evidence.py",
+    "lines": 77,
+    "failure_markers": [
+      "26:                             if any(x in s for x in ['Traceback (most recent', 'OutOfMemoryError', 'CUDA out of memory', 'AssertionError'])]"
+    ],
+    "tail": []
+  },
+  {
+    "path": "scripts/backtest_validation.py",
+    "lines": 166,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/bank.py",
+    "lines": 87,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/bank_v2.py",
+    "lines": 106,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/benchmark.py",
+    "lines": 113,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/build_fc_probes.py",
+    "lines": 104,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/build_fm_subs.py",
+    "lines": 158,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/build_probes.py",
+    "lines": 95,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/build_v30cf.py",
+    "lines": 111,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/build_v31sat.py",
+    "lines": 60,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/build_v33sat.py",
+    "lines": 52,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/build_v34shr.py",
+    "lines": 56,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/build_v35lk.py",
+    "lines": 66,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/build_v38gpool.py",
+    "lines": 103,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/chronos_imputer.py",
+    "lines": 134,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/chronos_longctx.py",
+    "lines": 84,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/chronos_mv_zs.py",
+    "lines": 66,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/chronos_seed_eval.py",
+    "lines": 30,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/compare_versions.py",
+    "lines": 184,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/eda.py",
+    "lines": 291,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/eda_explain.py",
+    "lines": 80,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/error_analysis.py",
+    "lines": 87,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/eval_imputer.py",
+    "lines": 32,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/expert.py",
+    "lines": 126,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/fm_forecast.py",
+    "lines": 151,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/fm_gap_tasks.py",
+    "lines": 90,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/hidden_week_flag.py",
+    "lines": 79,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/local_gpu.py",
+    "lines": 206,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/make_replica.py",
+    "lines": 171,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/moirai_cov.py",
+    "lines": 169,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/overnight.py",
+    "lines": 180,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/plot_validation_v2.py",
+    "lines": 36,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/public_kind_table.py",
+    "lines": 85,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/replica.py",
+    "lines": 33,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/replica_chronos.py",
+    "lines": 114,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/replica_fc_eval.py",
+    "lines": 32,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/replica_fm_tasks.py",
+    "lines": 38,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/replica_layouts.py",
+    "lines": 35,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/replica_v12_frame.py",
+    "lines": 24,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/replica_v2_models.py",
+    "lines": 143,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/replica_weights.py",
+    "lines": 42,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/score_replica.py",
+    "lines": 139,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "scripts/tirex_ft.py",
+    "lines": 148,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "src/blend_chronos.py",
+    "lines": 55,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "src/change_model.py",
+    "lines": 92,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "src/chronos_ft_tasks.py",
+    "lines": 110,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "src/chronos_mixup.py",
+    "lines": 39,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "src/chronos_tasks.py",
+    "lines": 118,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "src/common.py",
+    "lines": 75,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "src/cv2.py",
+    "lines": 192,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "src/dfm.py",
+    "lines": 27,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "src/features.py",
+    "lines": 331,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "src/gapfill.py",
+    "lines": 114,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "src/lowrank.py",
+    "lines": 23,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "src/pipeline.py",
+    "lines": 603,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "src/prayer.py",
+    "lines": 73,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "src/train.py",
+    "lines": 459,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "tests/conftest.py",
+    "lines": 6,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "tests/test_backtest.py",
+    "lines": 66,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "tests/test_bank_v2.py",
+    "lines": 47,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "tests/test_change_model.py",
+    "lines": 42,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "tests/test_chronos_paths.py",
+    "lines": 13,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "tests/test_hidden_override.py",
+    "lines": 20,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "tests/test_make_replica.py",
+    "lines": 89,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "tests/test_replica_fm_tasks.py",
+    "lines": 33,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "tests/test_replica_layouts.py",
+    "lines": 25,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "tests/test_replica_v2_models.py",
+    "lines": 40,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "tests/test_score_replica.py",
+    "lines": 27,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "modal_app/chronos_fc.py",
+    "lines": 68,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "modal_app/chronos_ft.py",
+    "lines": 73,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "modal_app/chronos_hidden.py",
+    "lines": 101,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "modal_app/chronos_impute.py",
+    "lines": 54,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "modal_app/chronos_impute_ft.py",
+    "lines": 65,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "modal_app/chronos_predict.py",
+    "lines": 50,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "modal_app/chronos_probe.py",
+    "lines": 28,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "modal_app/chronos_probe_fit.py",
+    "lines": 15,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "modal_app/deep_impute.py",
+    "lines": 69,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "modal_app/pypots_probe.py",
+    "lines": 18,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "modal_app/tabpfn_hidden.py",
+    "lines": 67,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "modal_app/tabpfn_probe.py",
+    "lines": 20,
+    "failure_markers": [],
+    "tail": []
+  },
+  {
+    "path": "progress/session.txt",
+    "lines": 743,
+    "failure_markers": [],
+    "tail": []
+  }
+]

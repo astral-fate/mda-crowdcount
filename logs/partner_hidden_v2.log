@@ -1,0 +1,44 @@
+A: pool rows 14055 (1184 from the test day, 2689 of the targets), truth rows 424
+  A     cam_B prod     0.8290  partner 20260912_1100 (613 rows) 22s
+  A     cam_B partner  1.3323  partner 20260912_1100 (613 rows) 22s
+  A     cam_B up3      0.8922  partner 20260912_1100 (613 rows) 22s
+  A     cam_B mix50    1.0575  partner 20260912_1100 (613 rows) 22s
+  A     cam_G prod     1.0032  partner 20260912_1100 (571 rows) 38s
+  A     cam_G partner  1.3075  partner 20260912_1100 (571 rows) 38s
+  A     cam_G up3      1.0615  partner 20260912_1100 (571 rows) 38s
+  A     cam_G mix50    1.1537  partner 20260912_1100 (571 rows) 38s
+E: pool rows 14256 (1385 from the test day, 2689 of the targets), truth rows 448
+  E     cam_B prod     0.7887  partner 20260912_1100 (613 rows) 60s
+  E     cam_B partner  1.2623  partner 20260912_1100 (613 rows) 60s
+  E     cam_B up3      0.8854  partner 20260912_1100 (613 rows) 60s
+  E     cam_B mix50    1.0373  partner 20260912_1100 (613 rows) 60s
+  E     cam_G prod     0.8358  partner 20260912_1100 (571 rows) 76s
+  E     cam_G partner  1.0905  partner 20260912_1100 (571 rows) 76s
+  E     cam_G up3      0.8650  partner 20260912_1100 (571 rows) 76s
+  E     cam_G mix50    0.9696  partner 20260912_1100 (571 rows) 76s
+D: pool rows 14008 (1206 from the test day, 2723 of the targets), truth rows 401
+  D     cam_B prod     0.6459  partner 20260911_1100 (613 rows) 99s
+  D     cam_B partner  0.8615  partner 20260911_1100 (613 rows) 99s
+  D     cam_B up3      0.6590  partner 20260911_1100 (613 rows) 99s
+  D     cam_B mix50    0.7037  partner 20260911_1100 (613 rows) 99s
+  D     cam_G prod     0.7080  partner 20260911_1100 (605 rows) 115s
+  D     cam_G partner  0.8787  partner 20260911_1100 (605 rows) 115s
+  D     cam_G up3      0.7308  partner 20260911_1100 (605 rows) 115s
+  D     cam_G mix50    0.7708  partner 20260911_1100 (605 rows) 115s
+Sat19: pool rows 17118 (1748 from the test day, 3428 of the targets), truth rows 449
+  Sat19 cam_B prod     0.5663  partner 20260912_1100 (613 rows) 139s
+  Sat19 cam_B partner  0.4976  partner 20260912_1100 (613 rows) 139s
+  Sat19 cam_B up3      0.5441  partner 20260912_1100 (613 rows) 139s
+  Sat19 cam_B mix50    0.5080  partner 20260912_1100 (613 rows) 139s
+  Sat19 cam_G prod     0.7942  partner 20260912_1100 (571 rows) 156s
+  Sat19 cam_G partner  0.8431  partner 20260912_1100 (571 rows) 156s
+  Sat19 cam_G up3      0.7738  partner 20260912_1100 (571 rows) 156s
+  Sat19 cam_G mix50    0.8153  partner 20260912_1100 (571 rows) 156s
+
+rehearsal      A             D             E         Sat19          mean
+cam        cam_B  cam_G  cam_B  cam_G  cam_B  cam_G  cam_B  cam_G       
+variant                                                                 
+prod       0.829  1.003  0.646  0.708  0.789  0.836  0.566  0.794  0.771
+up3        0.892  1.062  0.659  0.731  0.885  0.865  0.544  0.774  0.801
+mix50      1.057  1.154  0.704  0.771  1.037  0.970  0.508  0.815  0.877
+partner    1.332  1.307  0.861  0.879  1.262  1.091  0.498  0.843  1.009

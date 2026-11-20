@@ -1,0 +1,34 @@
+{
+ "source": "Nusuk app screenshots supplied by the user on 2026-11-08 (Rawdah booking, November 2026). User confirmed 2026-11-08 that the September 2026 schedule is the same (the pattern generalises).",
+ "slot_minutes": 20,
+ "slot_starts": "every :00, :20, :40",
+ "friday_2026_11_13": {
+  "midnight_to_fajr": {
+   "men": "02:00-04:40",
+   "women": "00:00-01:20"
+  },
+  "fajr_to_dhuhr": {
+   "women": "06:00-08:40",
+   "men": "09:00-11:00"
+  },
+  "dhuhr_to_asr": {
+   "men": "13:20-15:00"
+  },
+  "asr_to_maghrib": {
+   "men": "15:20-17:20"
+  },
+  "maghrib_to_isha": {
+   "men": "17:40-18:20"
+  },
+  "isha_to_midnight": {
+   "women": "19:40-23:40"
+  }
+ },
+ "sunday_2026_11_08": {
+  "fajr_to_dhuhr": {
+   "women": "06:00-10:40",
+   "men": "11:20-12:00"
+  }
+ },
+ "notes": "Slots are tied to prayer periods; in our 11:00-21:14 window the Rawdah switches from men to women after Isha. On Fridays no men's slots between 11:00 and Jumu'ah. Observed evening surge starts Isha +23..31 min on all 5 days checked (G54 corrected)."
+}

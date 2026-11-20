@@ -1,0 +1,16 @@
+B: pool rows 14247 (1445 from the test day, 1475 of the targets), truth rows 187
+  B     cam_D prod 0.663 all_l0.5 0.665 all_l1.0 0.683 top2_l0.5 0.713 top2_l1.0 0.786 | top2 ['cam_B', 'cam_F'] | resid cams ['cam_A', 'cam_B', 'cam_C', 'cam_E', 'cam_F', 'cam_G', 'cam_H'] (61s)
+F: pool rows 14437 (1635 from the test day, 1475 of the targets), truth rows 235
+  F     cam_D prod 0.697 all_l0.5 0.709 all_l1.0 0.728 top2_l0.5 0.767 top2_l1.0 0.875 | top2 ['cam_B', 'cam_F'] | resid cams ['cam_A', 'cam_B', 'cam_C', 'cam_E', 'cam_F', 'cam_G', 'cam_H'] (125s)
+C: pool rows 14294 (1423 from the test day, 1473 of the targets), truth rows 202
+  C     cam_D prod 0.559 all_l0.5 0.605 all_l1.0 0.669 top2_l0.5 0.606 top2_l1.0 0.795 | top2 ['cam_B', 'cam_F'] | resid cams ['cam_A', 'cam_B', 'cam_C', 'cam_E', 'cam_F', 'cam_G', 'cam_H'] (188s)
+Fri18: pool rows 17338 (1668 from the test day, 1826 of the targets), truth rows 241
+  Fri18 cam_D prod 0.497 all_l0.5 0.489 all_l1.0 0.529 top2_l0.5 0.504 top2_l1.0 0.523 | top2 ['cam_F', 'cam_A'] | resid cams ['cam_A', 'cam_C', 'cam_E', 'cam_F', 'cam_H'] (273s)
+rehearsal      B      C      F  Fri18   mean wins
+cam        cam_D  cam_D  cam_D  cam_D            
+variant                                          
+prod       0.663  0.559  0.697  0.497  0.604    0
+all_l0.5   0.665  0.605  0.709  0.489  0.617    1
+top2_l0.5  0.713  0.606  0.767  0.504  0.648    0
+all_l1.0   0.683  0.669  0.728  0.529  0.652    0
+top2_l1.0  0.786  0.795  0.875  0.523  0.745    0

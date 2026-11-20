@@ -1,0 +1,44 @@
+A: pool rows 14055 (1184 from the test day, 2689 of the targets), truth rows 424
+  A     cam_B prod      0.8290 (11s)
+  A     cam_B pool      1.0081 (176s)
+  A     cam_B pool_tgt  1.0149 (346s)
+  A     cam_B pool_td   1.0324 (517s)
+  A     cam_G prod      1.0032 (521s)
+  A     cam_G pool      0.9025 (693s)
+  A     cam_G pool_tgt  0.9320 (866s)
+  A     cam_G pool_td   0.8998 (1039s)
+E: pool rows 14256 (1385 from the test day, 2689 of the targets), truth rows 448
+  E     cam_B prod      0.7887 (1049s)
+  E     cam_B pool      0.9067 (1222s)
+  E     cam_B pool_tgt  0.9168 (1396s)
+  E     cam_B pool_td   0.9742 (1569s)
+  E     cam_G prod      0.8358 (1574s)
+  E     cam_G pool      0.7050 (1749s)
+  E     cam_G pool_tgt  0.7079 (1922s)
+  E     cam_G pool_td   0.6787 (2096s)
+D: pool rows 14008 (1206 from the test day, 2723 of the targets), truth rows 401
+  D     cam_B prod      0.6459 (2105s)
+  D     cam_B pool      0.6907 (2279s)
+  D     cam_B pool_tgt  0.6793 (2453s)
+  D     cam_B pool_td   0.6823 (2626s)
+  D     cam_G prod      0.7080 (2631s)
+  D     cam_G pool      0.7127 (2804s)
+  D     cam_G pool_tgt  0.7261 (2977s)
+  D     cam_G pool_td   0.7506 (3149s)
+Sat19: pool rows 17118 (1748 from the test day, 3428 of the targets), truth rows 449
+  Sat19 cam_B prod      0.5663 (3159s)
+  Sat19 cam_B pool      0.7290 (3332s)
+  Sat19 cam_B pool_tgt  0.7630 (3505s)
+  Sat19 cam_B pool_td   0.7546 (3677s)
+  Sat19 cam_G prod      0.7942 (3682s)
+  Sat19 cam_G pool      0.8915 (3855s)
+  Sat19 cam_G pool_tgt  1.0423 (4028s)
+  Sat19 cam_G pool_td   1.2348 (4200s)
+
+rehearsal      A             D             E         Sat19          mean
+cam        cam_B  cam_G  cam_B  cam_G  cam_B  cam_G  cam_B  cam_G       
+variant                                                                 
+prod       0.829  1.003  0.646  0.708  0.789  0.836  0.566  0.794  0.771
+pool       1.008  0.903  0.691  0.713  0.907  0.705  0.729  0.892  0.818
+pool_tgt   1.015  0.932  0.679  0.726  0.917  0.708  0.763  1.042  0.848
+pool_td    1.032  0.900  0.682  0.751  0.974  0.679  0.755  1.235  0.876
