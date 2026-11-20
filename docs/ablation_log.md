@@ -540,3 +540,11 @@ Pre-registered hedge rule (not the adoption bar): better on the 8-fold mean, >= 
 | add_tfu | 0.5706 | -0.0045 | 7/8 | worse (0.6314 vs 0.6299) | better (0.5903 vs 0.5933) |
 | add_tfc | 0.5715 | -0.0036 | 6/8 | worse | better |
 add_tfu goes into v69hedge's Saturday forecast rows only (scripts/build_v69hedge.py). Pick 1 (v67s10final) untouched.
+
+### v70hedge built (2026-11-20, scripts/build_v70hedge.py) — pick-2 candidate, NOT yet submitted
+= v69hedge + the 246 Saturday MISSING rows from v48ms (missing TabPFN member = six-generation mean, G45: 0.7278 vs
+0.7307, 6/8 rounds; Saturday fold 0.7120 vs 0.7182, 3/4 rounds; below the 0.01 bar -> hedge only). Mean |diff| 0.47
+people, ratio p5-p95 0.980-1.022. Friday rows = v67s10final exactly; check ok.
+Pick 2 now stacks three sub-bar Saturday changes, one per kind: hidden D (G76 -0.0054), forecast (G77 -0.0045),
+missing (G45 -0.003). Sum if all hold: ~-0.003 on the total. Hidden-future D: no unused positive result (G60, G70
+fail; G61 seeds already in pick 1), left as is. Pick 1 stays v67s10final.
