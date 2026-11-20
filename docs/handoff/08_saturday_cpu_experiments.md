@@ -1,6 +1,6 @@
 # Saturday CPU experiments and production comparison
 
-Recorded November 20, 2026. Two candidates passed CPU screening. The production comparisons are pending. Start with Camera D hidden-future, then test the missing-gap candidate.
+Recorded November 20, 2026. Two candidates passed CPU screening. The cached production forecast comparison failed the adoption threshold. The Camera D live-phase candidate also failed on the refitted production recipe. The missing-gap candidate still requires a matched production comparison.
 
 ## Competition context
 
@@ -22,7 +22,9 @@ Negative deltas favor the candidate. Pooled scores sum errors and reference erro
 
 The correction estimates a constant shift for each camera and forecast origin. It uses the last ten released minutes through the cutoff, comparing two five-minute windows. Features include the camera and plaza median trends, minutes relative to the nearest prayer, and their interactions. It fits a regularized smooth absolute-error objective to each window's median residual. The correction applies within 30 minutes of prayer and is capped at 25% of the host-reference level, with a floor of 10 people on the scale used for normalization. A synthetic check confirmed that changes to counts after the cutoff leave these inputs unchanged.
 
-The real-data CPU run used persistence as the baseline across 5,295 forecast rows. It held out entire source days, keeping alternate masks of the same day together. Friday September 11 improved from 1.0000 to 0.9688, while Saturday September 12 worsened to 1.0196. This screen failed the 0.01 threshold and the Saturday consistency check. The production run is configured for eight masks and requires a mean improvement greater than 0.01, a majority of source days improved, and an improvement on the September 19 released-data proxy.
+The real-data CPU run used persistence as the baseline across 5,295 forecast rows. It held out entire source days, keeping alternate masks of the same day together. Friday September 11 improved from 1.0000 to 0.9688, while Saturday September 12 worsened to 1.0196. This screen failed the 0.01 threshold and the Saturday consistency check. The production run uses eight masks and requires a mean improvement greater than 0.01, a majority of source days improved, and an improvement on the September 19 released-data proxy.
+
+The cached production run improved from 0.6329 to 0.6301 across four equally weighted source days (−0.0028), with the September 19 released-data proxy worsening from 0.6313 to 0.6318. It failed the adoption threshold. [Production forecast results](../../logs/prayer_transition.csv)
 
 The production forecast recipe is 0.10 GBM, 0.125 fine-tuned Chronos-2, 0.375 zero-shot forecaster mean, and 0.40 TabPFN v2. The script also reports a hindsight diagnostic using the true median residual per window. That score shows how much error a perfect level adjustment could remove and is excluded from candidate predictions. The cached production members can have overlapping training sets across outer folds. A fully isolated estimate requires regenerating base predictions inside each outer fold.
 
@@ -54,13 +56,19 @@ Fit on other source days, recomputing the plaza profile inside each fold. The ev
 
 **Production comparison.** Recreate the [G61](../paper/data/saturday_tests.csv) 10-LightGBM plus 3-CatBoost ensemble on the same labelled Camera D rows. Use identical masks, seed lists, target transforms, weighting, and cutoffs for both arms. Add only the live-phase features to the candidate. Include the established Friday 18 Camera D proxy if its predictions and inputs can be reconstructed. The bank can identify labelled rows and references, but its generic GBM column should not be assumed to contain G61. Verify the baseline against the G61 recipe and rebuild it if needed. Report pooled, per-mask, and equal-source-day results. Require a reduction greater than 0.01 on the matching hidden-future comparisons and improvement on most Saturday-style masks before proposing a change to the finals.
 
+**G61 direct-ensemble follow-up.** On 772 rows across the original Fri18, B, C, and F cohorts, the refitted 10-LightGBM plus 3-CatBoost baseline reproduced all four logged G61 L10C3 scores. The five features improved two of four masks and reduced the mean ratio by 0.0008. The original G61 rehearsal scores the direct component. The submitted model also blends in a 30% forecast-mapped component and weights the direct fit by the square root of one plus the count.
+
+**Production-recipe follow-up.** Refit the weighted direct 10-LightGBM plus 3-CatBoost component and held the 30% forecast-mapped component fixed across both arms. The matched mean ratio moved from 0.55455 to 0.55408 (−0.00047), with two of four masks improving. The mean gain on B/C/F was 0.00062 and only B improved. Equal source-day weighting gave a delta of −0.00007. The candidate failed the 0.01 threshold and the mask consistency check, so there is no basis to change the hedge. [Refitted 70/30 scores](../../logs/g61_live_phase_blend.csv)
+
+[Paired G61 script](../../experiments/exp_g61_live_phase.py) · [Direct-ensemble scores](../../logs/g61_live_phase.csv)
+
 [Experiment script for both CPU screens](../../experiments/exp_saturday_cpu.py) · [Per-mask results](../../logs/saturday_hidden_future_live_phase_cpu.csv)
 
 ## Inputs, reproduction, and handoff
 
 - Kaggle provided `data/raw/{train,test,recordings,sample_submission}.csv`. The workspace had the raw inputs and regenerated A–F masks when these results were measured. A fresh checkout needs the Kaggle files again. Keep competition data and credentials out of Git.
 - The missing cache is **`data/cache/bank_v2.pkl`** from the original experiment checkout. It contains labels, baseline references and many model prediction columns. Transfer it privately under that exact path. Use only a pickle from the trusted original workspace because loading pickle can execute code. [Bank builder](../../scripts/bank_v2.py)
-- The Hugging Face weights repository's `main` tree was checked on November 20. It contained 1,339 files and no `bank_v2.pkl`. Its four G68 pickle files are hidden-camera rehearsal outputs. The weights and model checkpoints can help reconstruct members, but they do not supply the combined validation table.
+- The validation bank is available in the private Hugging Face weights repository under `data/cache/bank_v2.pkl`. The download from [commit 4a4dc73](https://huggingface.co/FatimahEmadEldin/mda-crowdcount-weights/commit/4a4dc73ac6c1134df0ff3afa9b4723b31b3f5d50) was verified at 11,039,992 bytes and read using pandas 3 and PyArrow.
 - Keep prediction comparisons paired on identical rows. Drop unlabelled or unscorable rows before scoring, report coverage, and do not drop difficult rows from only one arm. Keep masks from the same source day together when fitting or summarizing a held-out-day result.
 
 From the repository root, with NumPy, pandas, SciPy, and scikit-learn installed:
@@ -70,4 +78,6 @@ python scripts/make_replica.py --tags A B C D E F
 python experiments/exp_saturday_cpu.py
 # After restoring the trusted validation bank:
 python experiments/exp_prayer_transition.py
+# Requires LightGBM and CatBoost:
+python experiments/exp_g61_live_phase.py --blend
 ```
