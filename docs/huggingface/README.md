@@ -31,7 +31,7 @@ MAE; 1.0 = reference, lower is better.
 | hidden-future | GBM alone: 10 LightGBM + 3 CatBoost seeds (`models/<version>/`) |
 
 Public leaderboard (Friday): modelling 1.000 -> **0.712**; with Friday leaderboard probing **0.621** (final picks
-`v67s10final`, `v68hedge`). Private (Saturday) estimate from rehearsals: **0.64-0.66**. Full story, code and experiment
+`v67s10final`, `v70hedge`). Private (Saturday) estimate from rehearsals: **0.64-0.66**. Full story, code and experiment
 log: the GitHub repository above.
 
 ## Loading
@@ -48,8 +48,8 @@ snapshot_download("FatimahEmadEldin/mda-crowdcount-weights", allow_patterns=["mo
 # then, from the GitHub repo:  python run.py gbm --config configs/v10.yaml --infer
 ```
 
-The final picks (`v67s10final`, `v68hedge`) are not retrained models: they are assembled from earlier versions'
-prediction files by `scripts/build_v67.py` / `scripts/build_v68hedge.py` (their `models/<name>/` folders hold only the
+The final picks (`v67s10final`, `v70hedge`) are not retrained models: they are assembled from earlier versions'
+prediction files by `scripts/build_v67.py` / `scripts/build_v68hedge.py` → `build_v69hedge.py` → `build_v70hedge.py` (their `models/<name>/` folders hold only the
 format check).
 
 ## Contents
@@ -86,7 +86,7 @@ format check).
   `<rehearsal>.pkl` = its rehearsal predictions (log1p).
 - `tabpfn_ft_g68/ckpt_v69_Sat/` — the same fine-tune run for the REAL Saturday (19 Sep; pool of 17,597 rows, Saturday
   camera D never in it): `checkpoint_17K_best.pth` and `final_state_dict.pt`. It is the 7th member of the Saturday
-  camera D hidden rows of the hedge pick `v69hedge` (experiment G76: 0.5777 vs 0.5831 on rehearsals, below the 0.01
+  camera D hidden rows of the hedge pick `v70hedge` (built in the `v69hedge` step) (experiment G76: 0.5777 vs 0.5831 on rehearsals, below the 0.01
   bar, so pick 2 only). Built by `scripts/build_v69hedge.py`.
 
 ## Licences and attribution (read before any reuse)

@@ -1,4 +1,5 @@
 id,kind,idea,delta_vs_prod,cells_better,cells_total,source
+G45,missing,six TabPFN generations as the missing-blend TabPFN member,-0.003,6,8,ablation_log.md G45 (11 Nov; pick 2 only)
 G61,hidden-future,10 LightGBM + 3 CatBoost seeds for camera D hf GBM,-0.004,3,4,ablation_log.md G61 (adopted; seed rule: better than a typical run)
 G63,hidden,LimiX-16M as a 7th hidden member,+0.008,4,12,saturday_scorecard.md (0.690 -> 0.698)
 G64,hidden,weighted (not equal) mean of six TabPFN generations,-0.002,2,4,ablation_log.md G64
@@ -11,6 +12,6 @@ G70,hidden-future,level anchor from the hidden model at now,+0.039,0,4,ablation_
 G72,forecast,TimesFM-3 replacing TimesFM-2.5 in the zero-shot slot,-0.0008,4,8,ablation_log.md G72
 G73,forecast,Timestral-209M (with covariates) in the zero-shot slot,-0.0018,5,8,ablation_log.md G73
 G74,hidden,median instead of mean of six TabPFN generations,+0.0023,1,4,ablation_log.md G74
-G76,hidden,G66 neighbour columns + G68 fine-tuned TabPFN combined,-0.0054,3,4,ablation_log.md G76
 G75,forecast,TabPFN-TS-3 (own history; +prayer covariates) in the zero-shot slot,-0.0058,6,8,ablation_log.md G75
+G76,hidden,G66 neighbour columns + G68 fine-tuned TabPFN combined,-0.0054,3,4,ablation_log.md G76
 G77,forecast,TabPFN-TS-3 as 4th zero-shot member on the hedge recipe (v28_23d),-0.0045,7,8,ablation_log.md G77

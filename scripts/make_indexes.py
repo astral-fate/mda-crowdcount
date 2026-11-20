@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 GROUPS = {
     "scripts": [
-        ("Final submissions and their builders", r"^build_v\d|^rebuild_finals|^build_v68hedge"),
+        ("Final submissions and their builders", r"^build_v\d|^rebuild_finals|^build_v6[89]hedge|^build_v70hedge"),
         ("Leaderboard probes (public rank only, never finals)", r"^build_lb|^build_decision|^build_probe"),
         ("Rehearsals / replica validation", r"replica|backtest|validation|make_replica|cv"),
         ("GPU jobs (local RTX 2060 or Modal)", r"local_gpu|modal|chronos|tabpfn|gen"),
@@ -16,7 +16,7 @@ GROUPS = {
         ("Other", r".*"),
     ],
     "experiments": [
-        ("Saturday / camera D tests (final week, G61-G75)", r"_D\b|_D\.py|seeds_d|seedbag|weighted_gens|median_gens|peak_calib|neighbour|hf_anchor|ft_pooled"),
+        ("Saturday / camera D tests (final week, G61-G77)", r"_D\b|_D\.py|seeds_d|seedbag|weighted_gens|median_gens|peak_calib|neighbour|hf_anchor|ft_pooled"),
         ("Forecast", r"fc|forecast|timesfm|newfm|tabpfnts|chronos|sameday|bridge"),
         ("Hidden cameras", r"hidden|gen|pooled|partner|transfer|specialist|limix|tabicl"),
         ("Missing gaps", r"missing|gap|impute|seeds_missing"),

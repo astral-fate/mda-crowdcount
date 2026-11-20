@@ -101,7 +101,8 @@ inputs ($-0.024$), and smaller ensemble steps. From v54 on (red), gains came fro
 rows by a factor, reading the public score, and keeping the better direction (Fig.~\ref{fig:probes}). Probing took
 the public score from 0.712 to 0.621, about 24\% of the total improvement. Because the public board scores Friday rows only,
 these corrections do not transfer to Saturday: test G49 showed that the hidden model's bias per time block changes sign
-from day to day. Every final file shares the same Saturday rows, which last changed on 14 November.
+from day to day. The first final pick keeps the Saturday rows that last changed on 14 November; the second pick differs on Saturday only
+(Section~\ref{sec:sat}).
 
 \begin{figure}[!htbp]
 \centering
@@ -119,18 +120,27 @@ Public scores are rounded to 0.001 (grey band). Only a few origins moved the sco
 \label{fig:probes}
 \end{figure}
 
-\subsection{Saturday: what passed and what did not}
-Figure~\ref{fig:sat} lists the Saturday tests of the final week. Only the seed increase G61 was adopted. Foundation-model
+\subsection{Saturday: what passed and what did not}\label{sec:sat}
+Figure~\ref{fig:sat} lists the Saturday tests. Only the seed increase G61 was adopted for the first pick. Foundation-model
 swaps (TimesFM-3, Timestral-209M), weighting or median-combining the six TabPFN generations, fine-tuning TabPFN on the pooled
 table, and calibration or anchoring tricks all stayed inside the $\pm0.005$ that rehearsals cannot resolve, or made
 things worse. Echoing the forecast-combination puzzle~\cite{smith2009puzzle}, equal weights over diverse pretrained members were
 not beaten by learned weights with this few validation days.
 
+\paragraph{The second pick as a hedge.} Kaggle scores the better of two selected files, so the second pick can carry changes
+that are too small to trust in the first. We fixed a separate rule for it before testing: better on the rehearsal mean, in
+most cells, and on the Saturday fold. Three changes met it, one per hole kind: neighbour-estimate columns plus a pooled
+fine-tuned TabPFN~v2 for camera D hidden (G76, $0.5831 \rightarrow 0.5777$, 3/4 cells); TabPFN-TS-3 as a fourth zero-shot
+forecaster (G77, $0.5751 \rightarrow 0.5706$, 7/8 folds); and the six-generation mean as the TabPFN member of the missing
+blend (G45, $0.7307 \rightarrow 0.7278$, 6/8 rounds). The second pick, \texttt{v70hedge}, applies all three to Saturday rows
+only; its Friday rows equal the first pick's. If all three hold, the total improves by about 0.003. Hidden-future is unchanged.
+
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.92\linewidth]{figures/fig5_saturday_tests.pdf}
 \caption{Pre-registered Saturday tests (\texttt{docs/paper/data/saturday\_tests.csv}). Bars: change in the rehearsal score
-versus production; numbers: rehearsal cells improved. Pass bar: better by more than 0.01 (green band) and in most cells.}
+versus production; numbers: rehearsal cells improved. Pass bar: better by more than 0.01 (green band) and in most cells.
+Tests marked ``pick 2 only'' are below the bar and are used in the hedge pick alone.}
 \label{fig:sat}
 \end{figure}
 

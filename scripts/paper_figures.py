@@ -128,15 +128,16 @@ def fig_probes(k):
 def fig_saturday():
     t = pd.read_csv(DATA / "saturday_tests.csv")
     t = t.iloc[::-1].reset_index(drop=True)
-    fig, ax = plt.subplots(figsize=(9.2, 5.0))
+    fig, ax = plt.subplots(figsize=(9.6, 5.8))
     ax.axvspan(-0.05, -0.01, color=P["green2"], alpha=0.45, lw=0)
     ax.axvline(-0.01, color=P["green"], lw=1.6, ls="--")
     ax.axvline(0, color=P["ink"], lw=1)
-    kc = {"hidden": P["blue"], "hidden-future": P["teal"], "forecast": P["violet"]}
+    kc = {"hidden": P["blue"], "hidden-future": P["teal"], "forecast": P["violet"], "missing": P["red2"]}
+    tag = {"G61": "  [adopted, seed rule]", "G45": "  [pick 2 only]", "G76": "  [pick 2 only]", "G77": "  [pick 2 only]"}
     for i, r in t.iterrows():
         ax.barh(i, r.delta_vs_prod, color=kc[r.kind], height=0.6)
         ax.text(max(r.delta_vs_prod, 0) + 0.0012, i, f"{r.cells_better}/{r.cells_total}", va="center", fontsize=8.5)
-    lab = [f"{r.id}  {r.idea}" + ("  [adopted, seed rule]" if r.id == "G61" else "") for r in t.itertuples()]
+    lab = [f"{r.id}  {r.idea}" + tag.get(r.id, "") for r in t.itertuples()]
     ax.set_yticks(range(len(t)), lab, fontsize=8.5)
     ax.set_xlim(-0.016, 0.046)
     ax.set_xlabel("rehearsal score change vs production (left = better)")

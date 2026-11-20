@@ -39,7 +39,10 @@ that only `20260918` (Friday) rows changed vs its parent and that probe rows tak
 ## The two final picks
 
 1. **Pick 1: v67s10final** (public 0.621, submitted 2026-11-20).
-2. **Pick 2 (hedge): v68hedge** (public 0.621, submitted 2026-11-20) = v67 with the Saturday forecast rows from the
+2. **Pick 2 (hedge): v70hedge** (built 2026-11-20, NOT yet submitted; the user submits it from `final_sub/`, steps in
+   `final_sub/README.md`; must read 0.621) = v68hedge + three sub-bar Saturday changes: camera D hidden G76, forecast
+   TabPFN-TS-3 G77, missing six-generation G45. Fallback if it does not read 0.621: **v68hedge** (public 0.621,
+   submitted 2026-11-20) = v67 with the Saturday forecast rows from the
    v28_23d recipe. Kaggle keeps the BETTER of the two picks, so pick 2 must be a different bet with the same expected
    score. v28_23d tied v22fm on Friday's real forecast holes (0.716 = 0.716); its Saturday rows differ 4-6%.
    (v36shr, the earlier hedge, has Saturday forecast + missing rows identical to v67 — almost no hedge value.)
@@ -47,7 +50,7 @@ that only `20260918` (Friday) rows changed vs its parent and that probe rows tak
 Rules for picks: never a probe (`lb*`, `lbf_*`, `lbg_*`, `lbm_*`, `lbh_*`, `dp_*`, `probe_*`), never the leak files
 (`v35lk*`). Selection is done by the user on the Kaggle website ("Submissions" tab → tick 2 → save) before
 **21 Nov 23:59 Madinah**. If nothing is ticked, Kaggle auto-selects the best public scores, which would be our
-`s10final` files (fine for pick 1, but it would not pick the v68hedge hedge reliably).
+`s10final` files (fine for pick 1, but it would not pick the hedge reliably).
 
 ## Private (Saturday) estimate
 
