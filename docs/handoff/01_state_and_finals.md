@@ -39,9 +39,9 @@ that only `20260918` (Friday) rows changed vs its parent and that probe rows tak
 ## The two final picks
 
 1. **Pick 1: v67s10final** (public 0.621, submitted 2026-11-20).
-2. **Pick 2 (hedge): v70hedge** (built 2026-11-20, NOT yet submitted; the user submits it from `final_sub/`, steps in
+2. **Pick 2 (hedge): v71hedge** (built 2026-11-20, NOT yet submitted; the user submits it from `final_sub/`, steps in
    `final_sub/README.md`; must read 0.621) = v68hedge + three sub-bar Saturday changes: camera D hidden G76, forecast
-   TabPFN-TS-3 G77, missing six-generation G45. Fallback if it does not read 0.621: **v68hedge** (public 0.621,
+   TabPFN-TS-3 G77 + G78, missing six-generation G45. Fallback if it does not read 0.621: **v68hedge** (public 0.621,
    submitted 2026-11-20) = v67 with the Saturday forecast rows from the
    v28_23d recipe. Kaggle keeps the BETTER of the two picks, so pick 2 must be a different bet with the same expected
    score. v28_23d tied v22fm on Friday's real forecast holes (0.716 = 0.716); its Saturday rows differ 4-6%.

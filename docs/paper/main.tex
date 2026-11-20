@@ -130,9 +130,9 @@ not beaten by learned weights with this few validation days.
 \paragraph{The second pick as a hedge.} Kaggle scores the better of two selected files, so the second pick can carry changes
 that are too small to trust in the first. We fixed a separate rule for it before testing: better on the rehearsal mean, in
 most cells, and on the Saturday fold. Three changes met it, one per hole kind: neighbour-estimate columns plus a pooled
-fine-tuned TabPFN~v2 for camera D hidden (G76, $0.5831 \rightarrow 0.5777$, 3/4 cells); TabPFN-TS-3 as a fourth zero-shot
-forecaster (G77, $0.5751 \rightarrow 0.5706$, 7/8 folds); and the six-generation mean as the TabPFN member of the missing
-blend (G45, $0.7307 \rightarrow 0.7278$, 6/8 rounds). The second pick, \texttt{v70hedge}, applies all three to Saturday rows
+fine-tuned TabPFN~v2 for camera D hidden (G76, $0.5831 \rightarrow 0.5777$, 3/4 cells); two TabPFN-TS-3 variants as fourth and fifth
+zero-shot forecasters (G77 and G78, $0.5751 \rightarrow 0.5690$); and the six-generation mean as the TabPFN member of the missing
+blend (G45, $0.7307 \rightarrow 0.7278$, 6/8 rounds). The second pick, \texttt{v71hedge}, applies all three to Saturday rows
 only; its Friday rows equal the first pick's. If all three hold, the total improves by about 0.003. Hidden-future is unchanged.
 
 \begin{figure}[!htbp]

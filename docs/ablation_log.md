@@ -548,3 +548,13 @@ people, ratio p5-p95 0.980-1.022. Friday rows = v67s10final exactly; check ok.
 Pick 2 now stacks three sub-bar Saturday changes, one per kind: hidden D (G76 -0.0054), forecast (G77 -0.0045),
 missing (G45 -0.003). Sum if all hold: ~-0.003 on the total. Hidden-future D: no unused positive result (G60, G70
 fail; G61 seeds already in pick 1), left as is. Pick 1 stays v67s10final.
+
+### G78 two free add-ons for pick 2, from saved predictions (2026-11-20, experiments/exp_hedge_extras.py, no GPU)
+Measured against the CURRENT pick-2 recipe, hedge rule fixed before running.
+- (a) camera D hidden, pool_plain (plain TabPFN v2 on a 10k pooled context) as 8th member: combo8 0.5776 vs combo7
+  0.5777, 2/4 cells -> NO. (Fine-tuned member counted twice: 0.5780 -> NO.)
+- (b) forecast, both TabPFN-TS-3 variants (tfu + tfc) as 4th and 5th zero-shot members: 0.5690 vs 0.5706 (tfu only),
+  6/8 folds, Sat19 fold better (0.5894 vs 0.5903), Fri18 worse (0.6321 vs 0.6314) -> HEDGE-OK.
+**v71hedge built** (scripts/build_v71hedge.py) = v70hedge + (b) on the 1,430 Saturday forecast rows: mean |delta| 0.27
+people, ratio p5-p95 0.992-1.011; Friday rows = v67s10final exactly; check ok. NOT yet submitted (user submits from
+final_sub/). Pick 2 = v71hedge; fallback v68hedge.

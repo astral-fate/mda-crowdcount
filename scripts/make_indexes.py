@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 GROUPS = {
     "scripts": [
-        ("Final submissions and their builders", r"^build_v\d|^rebuild_finals|^build_v6[89]hedge|^build_v70hedge"),
+        ("Final submissions and their builders", r"^build_v\d|^rebuild_finals|^build_v6[89]hedge|^build_v7[01]hedge"),
         ("Leaderboard probes (public rank only, never finals)", r"^build_lb|^build_decision|^build_probe"),
         ("Rehearsals / replica validation", r"replica|backtest|validation|make_replica|cv"),
         ("GPU jobs (local RTX 2060 or Modal)", r"local_gpu|modal|chronos|tabpfn|gen"),

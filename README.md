@@ -51,22 +51,22 @@ private board. Pick 1 keeps the Saturday rows last changed on 14 Nov; pick 2 dif
 [`docs/paper/data/public_chain.csv`](docs/paper/data/public_chain.csv), computed from
 [`docs/ablation_log.json`](docs/ablation_log.json) and the Kaggle export.
 
-### Saturday: one pre-registered test passed, sixteen did not
+### Saturday: one pre-registered test passed, eighteen did not
 
-<img src="docs/paper/figures/fig5_saturday_tests.png" alt="Saturday rehearsal tests: only G61 adopted; no other test reached the -0.01 bar; G45, G76 and G77 are used in pick 2 only" width="860">
+<img src="docs/paper/figures/fig5_saturday_tests.png" alt="Saturday rehearsal tests: only G61 adopted; no other test reached the -0.01 bar; G45, G76, G77 and G78b are used in pick 2 only" width="860">
 
 Each test wrote its pass bar before running: **better than production by more than 0.01 on the rehearsal mean, and in
 most rehearsal cells**. Newer foundation models (TimesFM-3, Timestral-209M), learned or median combination of the six
 TabPFN generations, pooled fine-tuning of TabPFN and calibration tricks all stayed inside the ±0.005 that rehearsals
 cannot resolve, or made things worse. Three results that were positive but under the bar (G45, G76, G77) go into pick 2
-only. Data: [`docs/paper/data/saturday_tests.csv`](docs/paper/data/saturday_tests.csv).
+only (with G78, a second TabPFN-TS-3 variant). Data: [`docs/paper/data/saturday_tests.csv`](docs/paper/data/saturday_tests.csv).
 
 ### Final submissions
 
 | Pick | File | Public | Saturday rows |
 |---|---|---|---|
 | 1 | [`submissions/v67s10final.csv`](submissions/v67s10final.csv) | 0.621 | G61 recipe (validated on rehearsals) |
-| 2 (hedge) | [`submissions/v70hedge.csv`](submissions/v70hedge.csv) | 0.621 expected (Friday rows identical to pick 1) | three sub-bar Saturday changes, one per kind (table below) |
+| 2 (hedge) | [`submissions/v71hedge.csv`](submissions/v71hedge.csv) | 0.621 expected (Friday rows identical to pick 1) | three sub-bar Saturday changes, one per kind (table below) |
 
 Kaggle keeps the better of the two picks, so pick 2 carries changes too small to trust in pick 1. Its rule, fixed
 before testing: better on the rehearsal mean, in most cells, and on the Saturday fold.
@@ -74,13 +74,13 @@ before testing: better on the rehearsal mean, in most cells, and on the Saturday
 | Hole kind | Change in pick 2 | Rehearsal score | Test |
 |---|---|---|---|
 | Hidden (camera D) | six TabPFN generations with neighbour-estimate columns + pooled fine-tuned TabPFN v2 | 0.5831 → 0.5777 (3/4 cells) | G76 |
-| Forecast | v28_23d weights + TabPFN-TS-3 as a 4th zero-shot forecaster | 0.5751 → 0.5706 (7/8 folds) | G77 |
+| Forecast | v28_23d weights + two TabPFN-TS-3 variants as 4th and 5th zero-shot forecasters | 0.5751 → 0.5690 | G77, G78 |
 | Missing | six-generation mean as the blend's TabPFN member | 0.7307 → 0.7278 (6/8 rounds) | G45 |
 | Hidden-future | unchanged | – | – |
 
 If all three hold on Saturday the total improves by about 0.003. Builders: [`scripts/build_v67.py`](scripts/build_v67.py),
 then [`build_v68hedge.py`](scripts/build_v68hedge.py) → [`build_v69hedge.py`](scripts/build_v69hedge.py) →
-[`build_v70hedge.py`](scripts/build_v70hedge.py). The files to submit and the steps are in [`final_sub/`](final_sub).
+[`build_v70hedge.py`](scripts/build_v70hedge.py) → [`build_v71hedge.py`](scripts/build_v71hedge.py). The files to submit and the steps are in [`final_sub/`](final_sub).
 
 ## How it works
 
