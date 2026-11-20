@@ -508,3 +508,35 @@ Rationale: the score is an absolute-error ratio, so a median combiner is MAE-opt
 objectives and TabPFN already predicts output_type="median", so the members are already median-targeted.)
 D cells (mean / median / trim): 0.5831 / 0.5854 / 0.5837; median better in 1/4, trim 2/4 -> **FAIL**. B/G (reported):
 0.7436 / 0.7392 / 0.7418, 4/8 -> noise. Equal mean stays.
+
+### G76 combine G66 neighbour columns + G68 fine-tuned TabPFN, camera D hidden (2026-11-20, experiments/exp_combo_D.py, Modal A10G x4 on own credits) — FAIL (near miss)
+Six generations refit WITH the neighbour columns (Modal reproduced G66 within 0.001) + G68 ft_pool as a 7th member.
+| cell | prod6 | ne6 | combo7 | g68_7 |
+|---|---|---|---|---|
+| B | 0.6240 | 0.6151 | 0.6145 | 0.6230 |
+| F | 0.6591 | 0.6581 | 0.6616 | 0.6620 |
+| C | 0.5443 | 0.5383 | 0.5366 | 0.5420 |
+| Fri18 | 0.5049 | 0.5068 | 0.4980 | 0.4956 |
+| mean | 0.5831 | 0.5796 | **0.5777** | 0.5806 |
+combo7 vs prod6 **-0.0054, 3/4** -> FAIL (bar -0.01, 3/4). The two gains add (-0.0034 + -0.0024). Worth ~-0.0014 on the
+overall score (hidden = 25%). Candidate for the pick-2 slot only (Kaggle keeps the better pick), never pick 1.
+
+### G75 TabPFN-TS-3 in the forecast zero-shot slot (2026-11-20, experiments/exp_tabpfnts_fc.py, local RTX 2060) — FAIL
+tabpfn-time-series 1.4.0 (TabPFN v3.5 checkpoint), zero-shot. tfu = own history only; tfc = + prayer clock as known
+covariates. rep_ = replaces TimesFM-2.5 in the slot; add_ = 4th slot member. 8 folds (6 rehearsals + Fri18 + Sat19).
+| variant | mean | vs v22fm 0.6269 | folds better | Fri18 | Sat19 |
+|---|---|---|---|---|---|
+| rep_tfu | 0.6223 | -0.0047 | 5/8 | worse | better |
+| add_tfu | 0.6211 | -0.0058 | 6/8 | worse (0.6601 vs 0.6584) | better |
+| rep_tfc | 0.6229 | -0.0040 | – | worse | better |
+| add_tfc | 0.6221 | -0.0048 | – | worse | better |
+Alone: tfc 0.949 beats TimesFM-2.5 alone (0.975), tfu 1.000. No variant reaches the bar (< -0.01, >= 6/8, both test
+days); all are worse on the real Friday fold. Not adopted.
+
+### G77 TabPFN-TS-3 as 4th zero-shot member on the HEDGE forecast recipe v28_23d (2026-11-20, experiments/exp_tabpfnts_hedge.py) — below the bar; HEDGE-OK (pick 2 only)
+Pre-registered hedge rule (not the adoption bar): better on the 8-fold mean, >= 5/8 folds, and the Sat19 fold.
+| variant | mean | vs v28_23d 0.5751 | folds better | Fri18 | Sat19 |
+|---|---|---|---|---|---|
+| add_tfu | 0.5706 | -0.0045 | 7/8 | worse (0.6314 vs 0.6299) | better (0.5903 vs 0.5933) |
+| add_tfc | 0.5715 | -0.0036 | 6/8 | worse | better |
+add_tfu goes into v69hedge's Saturday forecast rows only (scripts/build_v69hedge.py). Pick 1 (v67s10final) untouched.
