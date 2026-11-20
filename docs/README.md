@@ -47,4 +47,5 @@ the competition (dates in each file).
 | [`handoff/`](handoff) | State, rules, submission runbook, model choices, next steps, file map |
 | [`HANDOFF.md`](HANDOFF.md), [`MADINAH_HANDBOOK.md`](MADINAH_HANDBOOK.md) | Running project log and handbook |
 | [`competition_audit_20261107.md`](competition_audit_20261107.md) + [`audit_20261107/`](audit_20261107) | External audit of submissions and fixes |
+| [`huggingface/README.md`](huggingface/README.md) | Model card of the Hugging Face weights repository |
 | [`overnight_report.md`](overnight_report.md), [`superpowers/`](superpowers) | Automated overnight runs; design specs and plans |
