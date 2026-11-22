@@ -35,3 +35,7 @@ Check `logs/clean_horizon_window.csv` for the forecast ablation, `logs/profile_t
 ## Next session
 
 Start from the clean multiplier and G61. To close the hidden-D comparison, recover or regenerate per-row predictions from the production six-generation TabPFN ensemble with slot phase on Fri18, B, C and F. Align camera and minute with bank truth, reproduce the ensemble baseline, then score the fixed 80/20 blend. Aggregate scores alone cannot reconstruct that blend. Record a separate leaderboard result only if the clean candidate is actually submitted.
+
+## Friday hidden-camera follow-up
+
+On A/E the cached v27ms normalized errors averaged 0.841 hidden, 0.818 missing, 0.676 hidden-future and 0.592 forecast. Run `python experiments/exp_friday_visible_analogs.py` to reproduce `logs/friday_visible_analogs.csv`. Hide both B and G, compare smoothed log counts on shared visible cameras and time of day, and take the median target count of the 15 closest labeled minutes on other recordings. A fixed 25% analog blend with v27ms improved A 0.8728 → 0.8555, E 0.8091 → 0.7819, D 0.6356 → 0.6139 and Sep19 0.5981 → 0.5954. A and E share one Friday. Verify against the production B/G ensemble on aligned rows before building a candidate. No leaderboard measurement for this change.
