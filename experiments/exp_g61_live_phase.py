@@ -43,7 +43,7 @@ def predict(train, test, columns, cfg=T.SMALL, nl=10, nc=3, weight=None, residua
     return 0.5 * np.mean(light, axis=0) + 0.5 * np.mean(cat, axis=0)
 
 
-def blended(raw, recording, truth):
+def blended(raw, recording, truth, baseline_only=False):
     training, observations, rec = tables(raw, recording)
     original_train = pd.read_csv(raw / "train.csv")
     profile = plaza_profile(wide(original_train[original_train.recording != recording], rec))
@@ -74,9 +74,14 @@ def blended(raw, recording, truth):
     columns = hidden_future_feats(visible)
     paired = pd.DataFrame({"now": valid.now, "h": valid.h})
     for name, features in (("baseline", columns), ("candidate", columns + LIVE)):
+        if baseline_only and name == "candidate":
+            break
         pred = np.expm1(predict(direct, valid, features, weight=np.sqrt(direct.y + 1)))
         paired[name] = np.maximum(.7 * pred + .3 * common, 0)
     matched = truth[["now", "h", "y", "ref"]].merge(paired, on=["now", "h"], how="left", validate="one_to_one")
+    if baseline_only:
+        assert len(matched) == len(truth) and np.isfinite(matched.baseline).all()
+        return matched.baseline.to_numpy()
     assert len(matched) == len(truth) and np.isfinite(matched[["baseline", "candidate"]]).all().all()
     den = (matched.y - matched.ref).abs().sum()
     return [(matched[name] - matched.y).abs().sum() / den for name in ("baseline", "candidate")]

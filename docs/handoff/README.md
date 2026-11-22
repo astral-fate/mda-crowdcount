@@ -1,5 +1,6 @@
 # Handoff folder: start here
 
+Latest checkpoint: [November 22 modeling results, reproduction commands and open comparison](09_post_deadline_models.md).
 Written 2026-11-19 ~12:00 Madinah (09:00 UTC). This folder is everything a new session needs to continue the
 MDA Ethical AI (KAUST Academy) Kaggle competition without the old conversation. Read the files in this order:
 

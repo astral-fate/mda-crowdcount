@@ -1,6 +1,6 @@
 # Saturday CPU experiments and production comparison
 
-Recorded November 20, 2026. Two candidates passed CPU screening. The cached production forecast comparison failed the adoption threshold. The Camera D live-phase candidate also failed on the refitted production recipe. The missing-gap candidate still requires a matched production comparison.
+Recorded November 20, 2026. Two candidates passed CPU screening. The cached production forecast comparison failed the adoption threshold. The Camera D live-phase candidate also failed on the refitted production recipe. The missing-gap donor and forecast-disagreement candidates also failed on the cached production recipes.
 
 ## Competition context
 
@@ -81,3 +81,16 @@ python experiments/exp_prayer_transition.py
 # Requires LightGBM and CatBoost:
 python experiments/exp_g61_live_phase.py --blend
 ```
+
+## Cached production follow-up
+
+The donor residual test regenerated the original simulated gaps on September 18 and 19 using the documented seeds. Each scored row matched the stored gap geometry, target count, and reference. The A–F comparison used the original released replica masks and matched their scored targets to the bank. Both arms used the same rows, including rows with no usable donor. The correction was fitted outside the held-out clock hour and capped at 15% of the production prediction.
+
+| Candidate | Equal-source-day mean delta | Sep 19 proxy delta | Masks improved |
+|---|---:|---:|---:|
+| Production missing-gap blend plus donor residual | +0.00416 | +0.01225 | 3 of 8 |
+| Forecast shrinkage toward persistence on disagreement | +0.03335 | +0.03576 | 0 of 8 |
+
+For forecast disagreement, the fixed rule moved 15% toward the last observed count when the range across the four blend slots exceeded 30% of their median (with a 10-person floor on that median). No thresholds were retuned after scoring. The donor result did not justify a follow-up with time-varying donor coefficients. Both experiments support keeping the existing primary and hedge.
+
+[Experiment code](../../experiments/exp_cached_saturday.py) · [Missing-gap scores](../../logs/missing_donor_production.csv) · [Forecast scores](../../logs/forecast_disagreement_shrink.csv)
