@@ -12,7 +12,8 @@
 \captionsetup{font=small,labelfont=bf}
 \hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black}
 
-\title{Filling the Gaps in Madinah Plaza Crowd Counts:\\Foundation-Model Ensembles, Pre-registered Rehearsals,\\and an Honest Account of Leaderboard Probing}
+\title{Forecasting and Reconstructing Crowd Counts in Madinah Plaza under Four Observation Patterns}
+
 \author{Fatimah Emad Eldin\\[2pt]\small MDA Ethical AI Competition (KAUST Academy), Kaggle, November 2026}
 \date{}
 
@@ -20,21 +21,15 @@
 \maketitle
 
 \begin{abstract}
-Thirteen CCTV cameras around the Prophet's Mosque plaza in Madinah report a per-minute people count from 11:00 to 21:14.
-Two test days contain four kinds of holes: short-horizon \emph{forecasts} (1--15 minutes after a cut-off), \emph{missing}
-gaps of 5--20 minutes, a \emph{hidden} camera that is dark all day, and \emph{hidden-future} minutes of that camera after
-the cut-off. Each kind is scored by its mean absolute error divided by that of the host's simple reference, and the four
-ratios are averaged (1.0 = reference, lower is better). We combine gradient-boosted trees, the tabular foundation model
-TabPFN, and time-series foundation models (Chronos-2, TimesFM-2.5, Moirai-2) into one model per hole kind, and adopt a
-change only if it passes a pre-registered test on \emph{rehearsals}: past days cut in the exact pattern of the test.
-Modelling took the public score from 1.000 to 0.712; leaderboard probing of Friday rows took it further to 0.621, a gain we
-show is worth nothing on the private (Saturday) board. Our rehearsal estimate for Saturday is 0.64--0.66. We report all
-217 logged experiments and probes, including the many that failed, and the lessons that transferred.
+A short gap in a camera record can be interpolated from both ends. A camera that is dark for an entire day requires an estimate from other sensors. We study how this difference affects prediction of minute-level crowd counts across thirteen cameras in Madinah Plaza. We evaluate ensembles of gradient-boosted trees, tabular predictors and time-series models under four observation patterns. On the competition's Friday split, model development reduced reference-normalized error from 1.000 to 0.712. Subsequent use of leaderboard feedback yielded 0.621. The same selected file scored 0.753 on Saturday, outside our pre-deadline estimate of 0.64--0.66. In retrospective experiments holding out whole source days, fitting a forecast-window multiplier to minute-level absolute error reduced forecast error from 0.5803 to 0.5528. Conditioning a historical hidden-camera profile on visible counts also improved its standalone hidden-future score, yet blending it into the production predictor increased error. These results illustrate why an improvement over a reference predictor warrants a second comparison against the deployed ensemble.
 \end{abstract}
+
+\section{Introduction}
+A forecaster near the Prophet's Mosque can use a camera's own recent counts until the observation cutoff. If that camera has been unavailable all day, even its current level is unknown. The same prayer schedule provides context in both settings, but the information available to estimate the size and timing of a crowd surge differs. The Madinah competition places both settings in a single evaluation alongside gap filling and same-minute reconstruction. We ask which improvements survive a change of recording day and how closely rehearsals approximate performance on the held-out Saturday.
 
 \section{Task and data}
 The released table has four training days (4, 5, 11 and 12 September 2026; two Fridays, two Saturdays) and two test days:
-Friday 18 September (public leaderboard) and Saturday 19 September (private leaderboard, which decides the ranking).
+Friday 18 September (public leaderboard) and Saturday 19 September (private leaderboard).
 Cameras A--H have counts on the training days; cameras I--M appear on the test days only. Table~\ref{tab:holes} lists the
 4{,}457 scored rows. Friday hides cameras B and G; Saturday hides camera D. Every camera is blanked for 30 minutes after
 each of 11 forecast cut-offs (``now''), so a forecast may use only rows up to its own cut-off.
@@ -89,8 +84,7 @@ All GBM members use an L1 objective and TabPFN predicts its median, matching the
 \subsection{Rehearsals and the pre-registered bar}
 Offline validation was the main risk. Small offline gains repeatedly failed on the leaderboard, so every change had to
 pass a test written \emph{before} it was run: on rehearsals (training days cut exactly like the test, plus the two test days'
-own released rows), the change must beat production by more than 0.01 on the mean and in most rehearsal cells. Extra
-model seeds were exempt (they cannot hurt on average) and only had to beat a typical run. The bar, the cells and the
+own released rows), the change must beat production by more than 0.01 on the mean and in most rehearsal cells. For additional model seeds, the comparison was with a typical single run. The bar, the cells and the
 verdict of every test are in \texttt{docs/ablation\_log.md}.
 
 \section{Results}
@@ -144,30 +138,39 @@ Tests marked ``pick 2 only'' are below the bar and are used in the hedge pick al
 \label{fig:sat}
 \end{figure}
 
-\subsection{Expected private score}
-On camera-D rehearsals the hidden model scores 0.583 (equal mean of six generations; 0.604 for the single best generation).
-The missing model matched the real Friday holes exactly offline (0.707). The forecast blend scored 0.716 on the real Friday
-holes. Combining the four kinds, we expect a Saturday score of about 0.64--0.66, with a realistic range up to 0.70
-because offline forecast scores were optimistic on Friday.
+\subsection{Observed Saturday result}
+The submission record for \texttt{v71hedge.csv} reports 0.621 on Friday and 0.753 on Saturday. Their arithmetic mean is 0.687. The private score exceeded the upper end of our pre-deadline estimate by 0.093. The forecast in Fig.~\ref{fig:chain} documents that earlier expectation. A post-deadline submission that changed Saturday forecast windows alone retained 0.621 on Friday and reached 0.742 on Saturday.
 
-\section{Lessons}
-\begin{enumerate}
-\item \textbf{Offline validation cannot see gains below about 0.005.} With six test-like days, every change chosen by a small
-offline margin failed on the board. A bar of 0.01 on most cells removed those false wins.
-\item \textbf{Own-history models transfer; cross-day models do not.} Zero-shot forecasters that read only a camera's own history
-scored the same on real holes as offline; models that learn from other days looked better offline than on real holes.
-\item \textbf{The remaining error is the crowd's shape around each prayer on that particular day.} Even knowing a hidden
-camera's true daily total would move its score only from 0.884 to 0.859.
-\item \textbf{Probing improves rank, not the model.} We report both numbers so the two are not confused.
-\end{enumerate}
+\section{Retrospective experiments}
+For each observation pattern and mask we compute $\sum_i |y_i-\hat y_i|/\sum_i |y_i-r_i|$, where $r_i$ is the host reference. We average masks within each source day and then give each day equal weight. Multiple masks of the same recording share crowd events. We report descriptive paired comparisons because independent days are scarce.
 
-\section*{Reproducibility and integrity}
-Code, configurations, rehearsal harnesses, every experiment script and the full ablation log are in the repository;
-trained weights are in the Hugging Face repository \texttt{FatimahEmadEldin/mda-crowdcount-weights}. No hand labelling or
-human prediction of test rows was used. A public forum post suggested recovering some missing counts from the sample
-submission; we tested it once (v35lk, public 0.804, worse) and never used it for a final file. Leaderboard probes are
-named \texttt{lb*}/\texttt{p5\_*} and were never selected as finals. AI-assisted tools (Claude Code) were used for coding and
-analysis; all results come from logged runs.
+\paragraph{Forecast-window calibration.}
+For complete 15-minute windows, we sum each component forecast over the window and express its difference from the base total relative to the base total (with a floor of 15). A linear function of these features and a persistence reference predicts a proportional correction, clipped to $\pm15\%$. The ridge baseline fits a window-total residual. The alternative fits a shared multiplier by minimizing smoothed minute-level absolute error with quadratic shrinkage. Both retain the base prediction for ineligible windows. The outer split holds out one of four source days, covering eight masks in total.
+
+\begin{table}[htbp]\centering
+\begin{tabular}{lr}\toprule
+Forecast correction & Normalized forecast error \\ \midrule
+Ridge fit to window totals & 0.5803 \\
+Absolute-error fit to minutes & 0.5528 \\
+Separate corrections for minutes 1--5 and 6--15 & 0.5508 \\
+Absolute-error fit with timing shift & 0.5560 \\
+Absolute-error fit with disagreement gate & 0.5528 \\
+\bottomrule\end{tabular}
+\caption{Held-out forecast scores. The two-horizon fit shrinks each segment's coefficients toward the shared multiplier. The last two rows are separate extensions of the shared fit.}\end{table}
+The shared fit improved on ridge in every mask. Splitting by horizon improved seven masks relative to the shared fit, with an additional mean reduction of 0.0020. Shifting the forecast curve according to the recent trend raised raw MAE from 16.97 to 17.08 people. During rising periods the normalized score increased from 0.658 to 0.669. The disagreement gate retained the full correction in every outer fold.
+
+\paragraph{Hidden cameras.}
+For camera D we constructed a historical minute-of-day profile across other recordings and rescaled it using the median relative level of visible cameras. For hidden-future queries the scale used observations through the cutoff. Adjustment reduced standalone hidden-future error from 0.9151 to 0.8670 across three held-out days. The production ensemble scored 0.5698. Giving the adjusted profile a fixed 20\% weight increased that error to 0.5840 and raw MAE from 6.97 to 7.06 people.
+
+For cameras B and G we tested a second estimator. We matched each query to 15 historical minutes using smoothed log counts on visible cameras and a time-of-day penalty, then took the median observed target count. A 25\% blend with the cached hidden-camera predictor reduced error from 0.8728 to 0.8555 and from 0.8091 to 0.7819 on two masks of the same Friday. The two Saturday rehearsals improved by 0.0217 and 0.0027. Comparison with the full production B/G ensemble remains open.
+
+\section{Discussion}
+The most consistent forecast improvement came from aligning the training loss with the minute-level evaluation while retaining a single degree of adjustment per window. For camera D, visible-camera counts carried information about the level of the hidden stream, yet that information added little to an ensemble already using those inputs. The two findings motivate different evaluation choices: compare forecast losses on identical windows, and compare proposed hidden-camera predictors both alone and as additions to the operational model.
+
+The small number of recording days limits inference about future Fridays, other seasons and other sites. Repeated development on the same masks also permits selection bias across experiments despite source-day holdouts within fits. The competition scores incorporate adaptive feedback on Friday. The retrospective ablations above use held-out recordings and measure individual observation patterns. Their values cannot establish a new leaderboard score for a complete submission.
+
+\section*{Data and reproducibility}
+The private project repository records configurations, ablations and submission history. Its November 22 handoff lists reproduction commands, checks and artifact locations. Machine-readable results include \texttt{clean\_horizon\_window.csv}, \texttt{profile\_timing\_gate.csv} and \texttt{friday\_visible\_analogs.csv} under \texttt{logs/}. Reproduction requires the competition data, matching replica masks and the cached predictions. The analysis uses released numeric counts. A sample-submission recovery experiment was excluded from the final system. Friday block scalings selected using leaderboard feedback were incorporated into the selected file. Claude Code and Codex assisted with implementation, analysis and manuscript preparation.
 
 \begin{thebibliography}{9}\small
 \bibitem{hollmann2025tabpfn} N. Hollmann et al. Accurate predictions on small data with a tabular foundation model. \emph{Nature} 637, 2025.
