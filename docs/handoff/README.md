@@ -27,9 +27,9 @@ Older, longer records (still valid, more history): `docs/HANDOFF.md`, `docs/abla
 - 20 Nov tests, all logged in `docs/ablation_log.md`: G71 Saturday plausibility audit (`docs/saturday_audit.md`, no bug
   found), G72 TimesFM-3, G73 Timestral-209M + t0-gamma (all FAIL the >0.01 bar; the zero-shot forecast slot is
   saturated after 12 forecasters).
-- Weights: public HF repo (made public 2026-11-29) `FatimahEmadEldin/mda-crowdcount-weights` (all production checkpoints). The HF storage quota
-  stopped the last 5 experiment checkpoints; they, the PyPOTS deep-impute models and the Chronos I/O pickles are in
-  `data/cache/modal_backup/`. Modal competition volumes are **deleted**; don't look for them there.
+- Weights: public HF repo (made public 2026-11-29) `FatimahEmadEldin/mda-crowdcount-weights` (all production checkpoints). The 5 experiment checkpoints once blocked by the HF
+  storage quota, the PyPOTS deep-impute models (`deep_impute/`) and the Chronos I/O pickles (`chronos_io/`) were uploaded
+  there on 2026-11-29; a local copy stays in `data/cache/modal_backup/`. Modal competition volumes are **deleted**; don't look for them there.
 
 ## Status in one screen (2026-11-19 09:00 UTC)
 
