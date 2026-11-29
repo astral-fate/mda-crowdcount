@@ -1,0 +1,29 @@
+an error occurred during closing of asynchronous generator <async_generator object Synchronizer._run_generator_async at 0x000001EF1062E8A0>
+asyncgen: <async_generator object Synchronizer._run_generator_async at 0x000001EF1062E8A0>
+Traceback (most recent call last):
+  File "C:\Users\Toooo\AppData\Roaming\Python\Python314\site-packages\modal\_utils\async_utils.py", line 856, in __iter__
+    yield from run_async_gen(runner, self._async_iterable)
+GeneratorExit
+
+During handling of the above exception, another exception occurred:
+
+RuntimeError: aclose(): asynchronous generator is already running
+an error occurred during closing of asynchronous generator <async_generator object async_merge at 0x000001EF107E98B0>
+asyncgen: <async_generator object async_merge at 0x000001EF107E98B0>
+Traceback (most recent call last):
+  File "C:\Users\Toooo\AppData\Roaming\Python\Python314\site-packages\modal\_utils\async_utils.py", line 856, in __iter__
+    yield from run_async_gen(runner, self._async_iterable)
+GeneratorExit
+
+During handling of the above exception, another exception occurred:
+
+RuntimeError: aclose(): asynchronous generator is already running
+generations done ['slot', 'slot_ne']
+fine-tune done 849s peak 9.3GB
+wrote D:\Madinah Ethical AI Competition\data\cache\v69_pred.pkl
+Task was destroyed but it is pending!
+task: <Task cancelling name='Task-21' coro=<async_merge.<locals>.producer() done, defined at C:\Users\Toooo\AppData\Roaming\Python\Python314\site-packages\modal\_utils\async_utils.py:1084> wait_for=<Future pending cb=[shield.<locals>._outer_done_callback() at C:\Python314\Lib\asyncio\tasks.py:991, Task.task_wakeup()]> cb=[gather.<locals>._done_callback() at C:\Python314\Lib\asyncio\tasks.py:810]>
+Task was destroyed but it is pending!
+task: <Task pending name='Task-601' coro=<<async_generator_athrow without __name__>()> wait_for=<Future pending cb=[shield.<locals>._outer_done_callback() at C:\Python314\Lib\asyncio\tasks.py:991, Task.task_wakeup()]>>
+Task was destroyed but it is pending!
+task: <Task pending name='Task-609' coro=<Synchronizer._run_function_async() done, defined at C:\Users\Toooo\AppData\Roaming\Python\Python314\site-packages\synchronicity\synchronizer.py:499> wait_for=<Future pending cb=[shield.<locals>._outer_done_callback() at C:\Python314\Lib\asyncio\tasks.py:991, Task.task_wakeup()]> cb=[shield.<locals>._clear_awaited_by_callback() at C:\Python314\Lib\asyncio\tasks.py:975, shield.<locals>._inner_done_callback() at C:\Python314\Lib\asyncio\tasks.py:978]>

@@ -1,0 +1,28 @@
+tfu 20260918_1100 685 tasks 418s
+tfu 20260919_1100 771 tasks 916s
+wrote fm_tfu.pkl
+tfu A 66 tasks 40s
+tfu B 77 tasks 89s
+tfu C 77 tasks 136s
+tfu D 66 tasks 176s
+tfu E 66 tasks 216s
+tfu F 77 tasks 266s
+tfu S1 16 tasks 275s
+tfu S2 18 tasks 285s
+tfu S3 12 tasks 291s
+tfu S4 12 tasks 297s
+wrote fm_tfu_replica.pkl
+tfc 20260918_1100 685 tasks 436s
+tfc 20260919_1100 771 tasks 941s
+wrote fm_tfc.pkl
+tfc A 66 tasks 40s
+tfc B 77 tasks 89s
+tfc C 77 tasks 139s
+tfc D 66 tasks 182s
+tfc E 66 tasks 226s
+tfc F 77 tasks 276s
+tfc S1 16 tasks 284s
+tfc S2 18 tasks 295s
+tfc S3 12 tasks 301s
+tfc S4 12 tasks 307s
+wrote fm_tfc_replica.pkl
