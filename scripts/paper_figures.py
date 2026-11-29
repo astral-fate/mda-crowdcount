@@ -169,36 +169,85 @@ def fig_data():
     save(fig, "fig1_data_day")
 
 
-def box(ax, x, y, w, h, text, fc, fs=9.5, tc="white"):
-    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02,rounding_size=0.06", fc=fc, ec="none"))
-    ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=fs, color=tc, wrap=True)
+def box(ax, x, y, w, h, text, fc, fs=9.5, tc="white", ec="none", weight="normal"):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.08", fc=fc, ec=ec, lw=1.0))
+    if text:
+        ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=fs, color=tc, weight=weight,
+                linespacing=1.35)
 
 
-def arrow(ax, a, b):
-    ax.annotate("", b, a, arrowprops=dict(arrowstyle="-|>", color="#555", lw=1.2))
+def arrow(ax, a, b, color="#555"):
+    ax.annotate("", b, a, arrowprops=dict(arrowstyle="-|>", color=color, lw=1.3, shrinkA=0, shrinkB=0,
+                                          mutation_scale=11))
+
+
+# model families, one colour each (same colour wherever the family appears)
+FAM = {"GBM": "#6B6B6B", "Chronos-2 (fine-tuned)": P["blue2"], "Zero-shot forecasters": P["teal"],
+       "TabPFN": P["violet"], "Chronos gap filler": "#8FB3DD"}
 
 
 def fig_arch():
-    fig, ax = plt.subplots(figsize=(12, 5.2))
-    ax.set_xlim(0, 12); ax.set_ylim(0, 5.4); ax.axis("off")
-    box(ax, 0.1, 2.1, 1.9, 1.2, "13 cameras\nper-minute counts\n+ prayer clock\n(Umm al-Qura)", P["ink"])
-    kinds = [("Forecast\n1-15 min after now", "GBM .10 + fine-tuned Chronos-2 .125\n+ zero-shot slot .375 (Chronos-2,"
-              " TimesFM-2.5, Moirai-2)\n+ TabPFN v2 .40"),
-             ("Missing\n5-20 min gaps", "GBM .4 + TabPFN .4 + Chronos gap filler .2\ntrained on simulated gaps of the"
-              " test day itself"),
-             ("Hidden\ncamera dark all day", "equal mean of six TabPFN generations\n(v2, 2.5, 2.6, 3, 3.5, auto)"
-              " + Rawdah 20-min slot rhythm"),
-             ("Hidden-future\ndark camera,\nafter now", "GBM alone: 10 LightGBM + 3 CatBoost seeds\n(L1 objective)")]
-    for i, (k, m) in enumerate(kinds):
-        y = 4.2 - i * 1.3
-        box(ax, 2.6, y, 1.9, 1.0, k, P["blue"])
-        box(ax, 4.9, y, 4.9, 1.0, m, "#EEF3FA", fs=8.6, tc=P["ink"])
-        arrow(ax, (2.0, 2.7), (2.6, y + 0.5))
-        arrow(ax, (4.5, y + 0.5), (4.9, y + 0.5))
-        arrow(ax, (9.8, y + 0.5), (10.2, 2.7))
-    box(ax, 10.2, 2.1, 1.7, 1.2, "submission\nscore = mean over\n4 kinds of\nMAE / host MAE", P["teal"], fs=9)
-    ax.text(6.0, 0.05, "Every component passed a pre-registered rehearsal test (better by > 0.01 on most held-out days)"
-            " before it entered the Saturday file.", ha="center", fontsize=9, color="#555")
+    fig, ax = plt.subplots(figsize=(12.6, 5.9))
+    ax.set_xlim(0, 12.6); ax.set_ylim(-0.75, 5.75); ax.axis("off")
+    line = dict(color="#555", lw=1.3, solid_capstyle="butt")
+    # column headers
+    for x, t in [(1.05, "Input"), (3.4, "Hole kind"), (7.375, "Model and blend weights"), (11.6, "Output")]:
+        ax.text(x, 5.55, t, ha="center", va="center", fontsize=10.5, weight="bold", color=P["ink"])
+    ax.plot([0.1, 12.5], [5.3, 5.3], color="#BBB", lw=0.8)
+    rows = [  # kind, sub, description, [(family, weight, label)]
+        ("Forecast", "1–15 min after now", "zero-shot trio = Chronos-2, TimesFM-2.5 and Moirai-2, averaged",
+         [("GBM", .10, "10%"), ("Chronos-2 (fine-tuned)", .125, "12.5%"),
+          ("Zero-shot forecasters", .375, "zero-shot trio 37.5%"),
+          ("TabPFN", .40, "TabPFN v2 40%")]),
+        ("Missing", "5–20 min gaps", "all three trained on simulated gaps of the test day itself",
+         [("GBM", .4, "GBM 40%"), ("TabPFN", .4, "TabPFN 40%"), ("Chronos gap filler", .2, "20%")]),
+        ("Hidden", "camera dark all day", "six TabPFN generations, 1/6 each, + Rawdah 20-min slot rhythm",
+         [("TabPFN", 1 / 6, g) for g in ("v2", "2.5", "2.6", "3", "3.5", "auto")]),
+        ("Hidden-future", "dark camera, after now", "GBM alone: 10 LightGBM + 3 CatBoost seeds, L1 objective",
+         [("GBM", 1.0, "GBM 100%")]),
+    ]
+    h, gap, top = 1.0, 0.27, 4.15
+    ys = [top - i * (h + gap) for i in range(4)]
+    mid = [y + h / 2 for y in ys]
+    cy = (mid[0] + mid[-1]) / 2
+    # input
+    box(ax, 0.1, cy - 0.75, 1.9, 1.5, "13 cameras\nper-minute counts\n+ prayer clock\n(Umm al-Qura)", P["ink"], fs=9.5)
+    # left bus
+    bx = 2.15
+    ax.plot([2.0, bx], [cy, cy], **line)
+    ax.plot([bx, bx], [mid[-1], mid[0]], **line)
+    mx0, mw = 4.75, 5.25
+    for i, ((k, sub, desc, parts), y, m) in enumerate(zip(rows, ys, mid)):
+        arrow(ax, (bx, m), (2.35, m))
+        box(ax, 2.35, y, 2.1, h, "", P["blue"])
+        ax.text(3.4, m + 0.16, k, ha="center", va="center", fontsize=10.5, color="white", weight="bold")
+        ax.text(3.4, m - 0.2, sub, ha="center", va="center", fontsize=8.6, color="#DCE7F5")
+        arrow(ax, (4.45, m), (mx0, m))
+        box(ax, mx0, y, mw, h, "", "#F3F6FA", ec="#D5DEEA")
+        ax.text(mx0 + 0.15, y + h - 0.2, desc, ha="left", va="center", fontsize=8.2, color=P["ink"])
+        # stacked weight bar
+        x, bw, by, bh = mx0 + 0.15, mw - 0.3, y + 0.14, 0.42
+        for fam, w, lab in parts:
+            ww = bw * w
+            ax.add_patch(plt.Rectangle((x, by), ww, bh, fc=FAM[fam], ec="white", lw=1.2))
+            ax.text(x + ww / 2, by + bh / 2, lab, ha="center", va="center", fontsize=7.6, color="white",
+                    weight="bold")
+            x += ww
+        ax.plot([mx0 + mw, 10.2], [m, m], **line)
+    # right bus -> output
+    rx = 10.2
+    ax.plot([rx, rx], [mid[-1], mid[0]], **line)
+    arrow(ax, (rx, cy), (10.7, cy))
+    box(ax, 10.7, cy - 0.75, 1.8, 1.5, "", P["teal"])
+    ax.text(11.6, cy + 0.38, "Submission", ha="center", va="center", fontsize=10.5, color="white", weight="bold")
+    ax.text(11.6, cy - 0.18, "score = mean over\n4 hole kinds of\nMAE / host MAE", ha="center", va="center",
+            fontsize=8.6, color="white", linespacing=1.3)
+    # legend + footnote
+    hs = [Patch(fc=c, ec="none", label=f) for f, c in FAM.items()]
+    ax.legend(handles=hs, loc="lower center", bbox_to_anchor=(0.5, 0.035), ncol=5, fontsize=8.6, handlelength=1.2,
+              handleheight=1.0, columnspacing=1.6, frameon=False)
+    ax.text(6.3, -0.68, "Every component passed a pre-registered rehearsal test (better by > 0.01 on most held-out "
+            "days) before it entered the Saturday file.", ha="center", fontsize=8.6, color="#555", style="italic")
     save(fig, "fig3_architecture")
 
 
