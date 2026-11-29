@@ -8,7 +8,7 @@ with foundation-model ensembles and pre-registered rehearsal tests.**
 <img src="docs/paper/figures/fig3_architecture.png" alt="Final system: four hole kinds, one model per kind, combined into one submission" width="860">
 
 [![Technical report](https://img.shields.io/badge/Docs-Technical%20report%20(PDF)-1E3A5F)](docs/paper/main.pdf)
-[![Weights](https://img.shields.io/badge/🤗%20Model-mda--crowdcount--weights%20(private)-F9D371)](https://huggingface.co/FatimahEmadEldin/mda-crowdcount-weights)
+[![Weights](https://img.shields.io/badge/🤗%20Model-mda--crowdcount--weights-F9D371)](https://huggingface.co/FatimahEmadEldin/mda-crowdcount-weights)
 [![Competition](https://img.shields.io/badge/Kaggle-MDA%20Ethical%20AI%20(KAUST%20Academy)-20BEFF)](https://www.kaggle.com/competitions/mda-ethical-ai-kaust-academy)
 [![License](https://img.shields.io/badge/Code-MIT-lightgrey)](LICENSE)
 
@@ -143,7 +143,7 @@ TimesFM-2.5 and Moirai-2 run in a separate environment (`.venv_fm`), and newer f
 library folders (`.lib_*`), so the main environment stays fixed. Secrets go in `.env` (`KAGGLE_API_TOKEN`,
 `KAGGLE_COMPETITION`, `HF_TOKEN`, `TABPFN_TOKEN`), never in code.
 
-Trained weights (LightGBM / CatBoost per version, fine-tuned Chronos-2, fine-tuned TabPFN) are in the private Hugging
+Trained weights (LightGBM / CatBoost per version, fine-tuned Chronos-2, fine-tuned TabPFN) are in the public Hugging
 Face repository [`FatimahEmadEldin/mda-crowdcount-weights`](https://huggingface.co/FatimahEmadEldin/mda-crowdcount-weights);
 download them into `models/` to rebuild a version without retraining.
 

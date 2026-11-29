@@ -68,7 +68,7 @@ Fit on other source days, recomputing the plaza profile inside each fold. The ev
 
 - Kaggle provided `data/raw/{train,test,recordings,sample_submission}.csv`. The workspace had the raw inputs and regenerated A–F masks when these results were measured. A fresh checkout needs the Kaggle files again. Keep competition data and credentials out of Git.
 - The missing cache is **`data/cache/bank_v2.pkl`** from the original experiment checkout. It contains labels, baseline references and many model prediction columns. Transfer it privately under that exact path. Use only a pickle from the trusted original workspace because loading pickle can execute code. [Bank builder](../../scripts/bank_v2.py)
-- The validation bank is available in the private Hugging Face weights repository under `data/cache/bank_v2.pkl`. The download from [commit 4a4dc73](https://huggingface.co/FatimahEmadEldin/mda-crowdcount-weights/commit/4a4dc73ac6c1134df0ff3afa9b4723b31b3f5d50) was verified at 11,039,992 bytes and read using pandas 3 and PyArrow.
+- The validation bank is available in the public Hugging Face weights repository under `data/cache/bank_v2.pkl`. The download from [commit 4a4dc73](https://huggingface.co/FatimahEmadEldin/mda-crowdcount-weights/commit/4a4dc73ac6c1134df0ff3afa9b4723b31b3f5d50) was verified at 11,039,992 bytes and read using pandas 3 and PyArrow.
 - Keep prediction comparisons paired on identical rows. Drop unlabelled or unscorable rows before scoring, report coverage, and do not drop difficult rows from only one arm. Keep masks from the same source day together when fitting or summarizing a held-out-day result.
 
 From the repository root, with NumPy, pandas, SciPy, and scikit-learn installed:

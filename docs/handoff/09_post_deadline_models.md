@@ -18,7 +18,7 @@ Lower scores are better. For each mask and hole type, divide total absolute erro
 
 ## Reproduce from the repository root
 
-Restore the competition train, test and recording CSVs under `data/raw/` and the matching replica layouts under `data/replica/{A,B,C,D,E,F}/raw/`. The repo's replica builders are in `scripts/`. Download the trusted private bank from `FatimahEmadEldin/mda-crowdcount-weights` at `data/cache/bank_v2.pkl` into that same relative path. Use the repository Python environment with NumPy, pandas, PyArrow, SciPy, scikit-learn, LightGBM and CatBoost.
+Restore the competition train, test and recording CSVs under `data/raw/` and the matching replica layouts under `data/replica/{A,B,C,D,E,F}/raw/`. The repo's replica builders are in `scripts/`. Download the bank from `FatimahEmadEldin/mda-crowdcount-weights` at `data/cache/bank_v2.pkl` into that same relative path. Use the repository Python environment with NumPy, pandas, PyArrow, SciPy, scikit-learn, LightGBM and CatBoost.
 
 ```bash
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2
