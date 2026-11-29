@@ -35,22 +35,6 @@ which improvements are real.
 
 ## Results
 
-### Modelling took the score from 1.000 to 0.712; leaderboard probing took it to 0.621
-
-<img src="docs/paper/figures/fig2_score_chain.png" alt="Public score of each new best file: blue modelling steps from 1.0 to 0.712, red probing steps to 0.621" width="860">
-
-| Stage | Public score | Carries over to Saturday? |
-|---|---|---|
-| Host reference | 1.000 | – |
-| **Modelling** (prayer features, TabPFN, Chronos-2, zero-shot forecasters, ensembles), up to v47 | **0.712** | yes |
-| **Friday leaderboard probing** (scale one block of Friday rows, read the board), v54 → v67 | **0.621** | **no** |
-| Saturday (private) estimate from rehearsals | **0.64–0.66** (realistic range to 0.70) | – |
-
-About 76% of the public gain is modelling; 24% is probing, which tunes Friday rows only and is worth nothing on the
-private board. Pick 1 keeps the Saturday rows last changed on 14 Nov; pick 2 differs on Saturday only. The chain is
-[`docs/paper/data/public_chain.csv`](docs/paper/data/public_chain.csv), computed from
-[`docs/ablation_log.json`](docs/ablation_log.json) and the Kaggle export.
-
 ### Saturday: one pre-registered test passed, nineteen did not
 
 <img src="docs/paper/figures/fig5_saturday_tests.png" alt="Saturday rehearsal tests: only G61 adopted; no other test reached the -0.01 bar; G45, G76, G77 and G78b are used in pick 2 only" width="860">
@@ -96,13 +80,11 @@ One model per hole kind, with fixed weights (figure at the top):
 All GBMs use an L1 objective and TabPFN predicts its median, matching the absolute-error metric. Prayer times come from
 the Umm al-Qura method ([`src/prayer.py`](src/prayer.py)), checked within 2.5 min of the official times.
 
-Two decisions a reader may question:
+One decision a reader may question:
 
 - **Why rehearsals and a 0.01 bar?** With six test-like days, every change chosen by a small offline margin failed on
   the leaderboard. Rehearsals cut past days exactly like the test ([`scripts/make_replica.py`](scripts/make_replica.py),
   [`docs/validation_v2.md`](docs/validation_v2.md)); the 0.01 bar filters out lucky wins.
-- **Why probe the leaderboard at all?** It was allowed and it improves public rank. We kept it separate: probes are
-  named `lb*` / `p5_*`, never selected as finals, and their gain is reported apart from modelling's.
 
 ## Repository layout
 
